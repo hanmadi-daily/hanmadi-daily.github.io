@@ -132,6 +132,9 @@ test('rotation starts on config date, no mid-cycle reshuffle', () => {
   assert.equal(themesForDay(0, THEMES).list.some(t => t.id === 'sokgosokineunsegye'), false);
   assert.ok(second.list.some(t => t.id === 'sokgosokineunsegye'));
   assert.equal(themesForDay(n + n + 8, THEMES).theme.id, 'sokgosokineunsegye');
+  assert.equal(themesForDay(0, THEMES).list.some(t => t.id === 'dwichyeojijineunmarayaji'), false);
+  assert.ok(second.list.some(t => t.id === 'dwichyeojijineunmarayaji'));
+  assert.equal(themesForDay(n + n + 9, THEMES).theme.id, 'dwichyeojijineunmarayaji');
   // a late-added theme waits for the next cycle
   const extra = { id: 'extra-test', title: '추가', order: 99, since: `${sy}-${String(sm).padStart(2, '0')}-${String(sd + 1).padStart(2, '0')}`, items: [{ o: 'x', p: 'y', source: 'z' }] };
   // since = start+1, if start is day 0, since day is 1, still mid first cycle
@@ -257,7 +260,7 @@ test('full field keeps the quote as a verbatim-normalized substring, button only
       assert.equal(theme.items.some(it => it.full), false, theme.id + ' older theme untouched');
     }
   }
-  assert.equal(withFull, 15);
+  assert.equal(withFull, 19);
   const segeum = THEMES.find(t => t.id === 'segeumnara');
   const tiger = segeum.items.find(it => (it.o || '').includes('苛政猛於虎也'));
   assert.ok(tiger && tiger.full);
