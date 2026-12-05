@@ -135,7 +135,7 @@ test('standalone page: separate sw scope and cache, CSP, no inline script', () =
   assert.ok(/script-src 'self'/.test(html) && !/<script>[^<]/.test(html));
   const sw = fs.readFileSync(path.join(dir, 'sw.js'), 'utf8');
   assert.match(sw, /const CACHE = 'kkokko-\d{8}[a-z]?'/);
-  for (const f of ['kk.js', 'kk.css', 'kk-standalone.css', 'kk-page.js', 'entries.json']) assert.ok(sw.includes('./' + f), `${f} precached`);
+  for (const f of ['kk.js', 'kk-game.js', 'kk.css', 'kk-standalone.css', 'kk-page.js', 'entries.json', 'game.json']) assert.ok(sw.includes('./' + f), `${f} precached`);
 });
 
 test('hero and gallery: today shows images, future image alts and words stay hidden', () => {
@@ -160,4 +160,76 @@ test('connection line names yesterday and the ? node stays hint-free', () => {
   assert.ok(r.html.includes('kk-next') && r.html.includes('내일'));
   const later = entries.filter(e => e.date > '2026-12-06').map(e => e.word);
   for (const w of later) assert.ok(!r.html.includes(w), `hint ${w} on tomorrow node`);
+});
+
+const Game = require(path.join(dir, 'kk-game.js'));
+const gamePath = path.join(dir, 'game.json');
+const game = JSON.parse(fs.readFileSync(gamePath, 'utf8'));
+
+test('game.json: hashes match the next day word, and no entry word appears in plaintext', async () => {
+  const raw = fs.readFileSync(gamePath, 'utf8');
+  for (const e of entries) {
+    assert.ok(!raw.includes(e.word), `entry word leaked in game.json`);
+  }
+  assert.ok(game.salt && typeof game.salt === 'string');
+  assert.ok(game.days && typeof game.days === 'object');
+  assert.ok(!game.days['2026-12-11'], 'last day with no next entry should have no game');
+
+  const byDate = new Map(entries.map((e) => [e.date, e]));
+  const dates = Object.keys(game.days).sort();
+  assert.ok(dates.includes('2026-12-05'));
+  for (const date of dates) {
+    const day = game.days[date];
+    assert.ok(Array.isArray(day.hints) && day.hints.length >= 6 && day.hints.length <= 8, `${date} hint count`);
+    assert.ok(day.hints.every((h) => typeof h === 'string' && h.trim()), `${date} empty hint`);
+    assert.ok(Array.isArray(day.hashes) && day.hashes.length >= 1, `${date} hashes`);
+    for (const h of day.hashes) assert.match(h, /^[0-9a-f]{64}$/);
+    const next = byDate.get(addDay(date));
+    assert.ok(next, `${date} should have a next entry`);
+    const hashed = await Game.hashAnswer(game.salt, next.word);
+    assert.ok(day.hashes.includes(hashed), `${date} hash must accept the next word`);
+    const spaced = await Game.hashAnswer(game.salt, next.word.split('').join(' '));
+    assert.equal(spaced, hashed, 'spaces are stripped before hashing');
+  }
+});
+
+test('game normalize and checkAnswer: trim, spaces, NFC, lower case', async () => {
+  const salt = 'kkokko-test-salt';
+  const h = await Game.hashAnswer(salt, '에펠탑');
+  assert.equal(h, await Game.hashAnswer(salt, '  에펠 탑  '));
+  assert.equal(h, await Game.hashAnswer(salt, '에펠탑'.normalize('NFD')));
+  assert.equal(await Game.hashAnswer(salt, 'Radio'), await Game.hashAnswer(salt, 'radio'));
+  assert.equal(true, await Game.checkAnswer(salt, [h], '에펠탑'));
+  assert.equal(false, await Game.checkAnswer(salt, [h], '라디오'));
+  assert.equal(false, await Game.checkAnswer(salt, [h], ''));
+});
+
+test('스무고개 규칙: first hint is free, later hints and misses cost a turn, win message, out of turns', () => {
+  let s = Game.freshState();
+  assert.equal(s.left, 20);
+  assert.equal(s.hintCount, 1);
+  Game.revealHint(s, 7);
+  assert.equal(s.left, 19);
+  assert.equal(s.hintCount, 2);
+  Game.applyWrong(s);
+  assert.equal(s.left, 18);
+  Game.applyWin(s, '연습');
+  assert.equal(s.won, true);
+  assert.equal(s.used, 2);
+  assert.ok(Game.winMessage(s).includes('2고개 만에'));
+  const first = Game.applyWin(Game.freshState(), '연습');
+  assert.match(Game.winMessage(first), /한 고개도 안 쓰고/);
+  const last = Game.freshState();
+  last.left = 1;
+  Game.applyWrong(last);
+  assert.equal(last.left, 0);
+  assert.equal(last.fail, true);
+});
+
+test('home shows a game slot today, day view and missing tomorrow hide the game', () => {
+  const home = KK.render(entries, { now: at('2026-12-05T03:00:00Z'), hash: '#kkokko' });
+  assert.ok(home.html.includes('kk-game-slot'));
+  const past = KK.render(entries, { now: at('2026-12-06T03:00:00Z'), hash: '#kkokko/1' });
+  assert.equal(past.view, 'day');
+  assert.ok(!past.html.includes('kk-game-slot'));
 });
