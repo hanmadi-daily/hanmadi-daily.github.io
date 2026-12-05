@@ -18,14 +18,30 @@
     navigator.serviceWorker.register('sw.js', { scope: './' }).catch(function () {});
   }
 
-  fetch('entries.json', { cache: 'no-store' })
-    .then(function (r) { if (!r.ok) throw new Error('entries ' + r.status); return r.json(); })
-    .then(function (data) {
+  function loadJson(url, fallback) {
+    return fetch(url, { cache: 'no-store' }).then(function (r) {
+      if (!r.ok) throw new Error(url + ' ' + r.status);
+      return r.json();
+    }).catch(function (err) {
+      if (fallback) return fallback;
+      throw err;
+    });
+  }
+
+  Promise.all([
+    loadJson('entries.json'),
+    loadJson('game.json', { salt: '', days: {} })
+  ]).then(function (pair) {
+      var data = pair[0];
+      var game = pair[1] || { salt: '', days: {} };
       var entries = Array.isArray(data) ? data : data.entries;
       // 단독 페이지에서는 주소에 해시가 없어도 홈으로 본다.
       var view = KKokko.mount(root, entries, {
         showTitle: false, // 단독 페이지는 위 머리글에 이름이 이미 있다
-        getHash: function () { return location.hash || KKokko.ROUTE; }
+        getHash: function () { return location.hash || KKokko.ROUTE; },
+        afterDraw: function (el, r) {
+          if (typeof KKokkoGame !== 'undefined') KKokkoGame.attach(el, game, r);
+        }
       });
       window.addEventListener('hashchange', function () { view.draw(); window.scrollTo(0, 0); });
       // 자정이 지났을 때 열어 둔 화면이 새 날짜로 바뀌도록

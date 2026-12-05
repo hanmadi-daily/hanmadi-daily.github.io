@@ -182,6 +182,7 @@
     var homePrev = list.length >= 2 ? list[list.length - 2] : null;
     result.html = '<div class="kk-root">' + head + notice +
       cardHtml(cur, { badge: isToday ? '오늘의 단어' : shortDate(cur.date) + '의 단어', isToday: isToday, prev: homePrev, assetBase: assetBase }) +
+      (isToday ? '<div class="kk-game-slot" hidden></div>' : '') +
       chainHtml(list, cur, { expanded: !!opts.expanded, isToday: isToday }) + creditHtml() + '</div>';
     return result;
   }
@@ -215,6 +216,7 @@
         r = render(entries, { now: opts.now ? opts.now() : new Date(), hash: r.redirect, expanded: state.expanded, showTitle: opts.showTitle, assetBase: opts.assetBase });
       }
       el.innerHTML = r.html + '<div class="kk-zoom" hidden role="dialog" aria-modal="true" aria-label="그림 크게 보기"><img alt=""><p class="kk-zoom-cap"></p></div>';
+      if (typeof opts.afterDraw === 'function') opts.afterDraw(el, r);
       return r;
     }
     el.addEventListener('click', function (ev) {

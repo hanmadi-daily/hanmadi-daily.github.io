@@ -11,20 +11,23 @@
 
 - 주소(단독 페이지): <https://hanmadi-daily.github.io/kkokko/>
 - 위치: 저장소 `hanmadi-daily/hanmadi-daily.github.io` 의 `kkokko/` 폴더
-- 데이터: `kkokko/entries.json` — 이것만 늘려 가면 됩니다.
+- 데이터: `kkokko/entries.json`(이야기)와 `kkokko/game.json`(내일 단어 스무고개). 매주 둘 다 늘립니다.
 
 ## 폴더
 
 | 파일 | 역할 |
 |---|---|
 | `entries.json` | 날마다 한 항목. 미래 날짜 항목이 들어 있어도 화면은 오늘(한국 시간)까지만 보여 줍니다. |
+| `game.json` | 내일 단어 스무고개. 오늘 날짜를 열쇠로, 실마리(평문)와 정답의 소금 친 SHA-256 해시만 둡니다. 정답 글자는 넣지 않습니다. |
 | `img/` | 대표 그림·갤러리 그림(webp). |
 | `kk.js` | 그리는 모듈(전역 이름 `KKokko` 하나). 오늘 카드 + 꼬리 길 + 지난 날 보기. |
+| `kk-game.js` | 스무고개 모듈(전역 이름 `KKokkoGame`). 오늘 카드 아래에만 붙습니다. |
 | `kk.css` | 모듈 CSS. 클래스는 모두 `kk-` 로 시작. 색은 `--kk-*` 토큰, 글자 크기는 `--fz`. |
 | `index.html`, `kk-standalone.css`, `kk-page.js` | 단독 페이지용 껍데기(한마디에 붙일 땐 안 씀). |
 | `sw.js` | 이 페이지 전용 서비스워커(범위 `/kkokko/`, 캐시 이름 `kkokko-…`). |
+| `tools/make_game.mjs` | `tools/game-src.json`(정답·별칭, 저장소에 안 올림)을 읽어 `game.json` 해시를 만듭니다. |
 | `AUTHORING.md`, `MERGE.md` | 이 문서들. |
-| `../test/kkokko.test.js` | 형식·공개 규칙 시험. |
+| `../test/kkokko.test.js` | 형식·공개 규칙·스무고개 해시 시험. |
 
 ## entries.json 형식
 
@@ -97,6 +100,25 @@
 - 그래도 `entries.json` 은 공개 저장소의 파일이라 미래 항목이 **파일에는** 보입니다. 쌤이 이를 알고 허용한 구조입니다. 그래서 문장 속에 미래 날짜의 단어를 쓰지 않습니다(`link_from` 은 오직 어제를 가리킴).
 - 오늘 항목이 없으면(데이터가 떨어졌을 때) 가장 최근 항목을 「아직 준비 중」 안내와 함께 보여 줍니다.
 
+## 내일 단어 스무고개
+
+오늘 카드 아래에, **내일 단어**를 맞히는 스무고개가 열립니다. 서버나 AI 호출은 없고, 브라우저에서 해시만 비교합니다.
+
+- 시작은 20고개. 첫 실마리는 공짜, 그다음 실마리와 틀린 답은 고개 1개씩 깎입니다.
+- 20고개 안에 맞히면 「딩동댕! ○고개 만에」를 보여 주고, 맞힌 단어는 보여도 됩니다. **내일 카드의 본문·그림은 0시가 되기 전에는 열지 않습니다.**
+- 고개를 다 쓰면 「내일 0시에 정답이 열려요」. 진행은 날짜마다 `localStorage`에 남습니다.
+- 다음날 항목이 아직 없으면 상자를 숨깁니다(한 주의 마지막 날처럼).
+
+### 매주 실마리와 해시를 쓰는 법
+
+1. `kkokko/tools/game-src.example.json`을 복사해 `kkokko/tools/game-src.json`을 만듭니다(이 파일은 `.gitignore`라 저장소에 올리지 않습니다).
+2. **게임을 하는 날**(오늘)을 열쇠로 적습니다. 정답은 **그 다음 날** `entries.json`의 `word`입니다. 띄어쓰기만 다른 표기는 정규화(앞뒤·사이 공백 제거, NFC, 영문 소문자)로 같은 답이 되니 따로 적지 않아도 됩니다. 다른 별칭(예: 널리 쓰는 다른 이름)만 `answers`에 더합니다.
+3. 실마리는 단어마다 6~8개, 넓은 것에서 좁은 것으로. 친구가 답해 주듯 쉬운 해요체로. 첫 줄은 범위만 말해 주고, 뒤로 갈수록 좁힙니다. **어느 실마리에도 `entries.json`의 단어(정답은 물론 다른 날 단어)를 글자 그대로 적지 않습니다.**
+4. 저장소 뿌리에서 `node kkokko/tools/make_game.mjs`를 실행합니다. `kkokko/game.json`이 새로 쓰입니다. 해시는 손으로 계산하지 않습니다.
+5. 한 주의 마지막 날(다음 항목이 아직 없는 날)은 `game-src`에 넣지 않습니다. 그때는 상자가 숨겨집니다. 다음 주에 7일치를 더할 때, 지난 주의 마지막 날 게임 데이터도 함께 채웁니다.
+
+`game.json`에는 소금(`salt`)과 날짜별 `hints`·`hashes`만 둡니다. 화면용 스크립트는 이 파일만 읽습니다.
+
 ## 매주 7일치 더하는 순서
 
 1. 최신 `main` 을 받고, `entries.json` 의 마지막 `day`·`date`·`word`·`link_from` 과 모든 `word` 를 읽는다.
@@ -104,9 +126,10 @@
 3. 각 단어의 사실을 웹으로 확인하고 출처를 모은다. 확인된 것만으로 `text` 를 3~4문장(최대 6)으로 쓴다.
 4. **그날의 놀라운 포인트를 보여 주는 대표 그림 1장**을 같은 화풍으로 만들어 `kkokko/img/hero-YYYYMMDD.webp` 로 둔다. `hero`, `hero_alt` 를 항목에 적는다.
 5. `entries.json` 끝에 7개 항목을 덧붙인다(`day`·`date` 는 마지막 항목에서 이어서). 기존 항목은 고치지 않는다(오류를 발견했을 때만 고치고 보고).
-6. 시험: `node --test test/kkokko.test.js` (형식·반복·문장 수·공개 규칙). 가능하면 `node --test test/themes.test.js test/corpus.test.js` 도.
-7. `kkokko/sw.js` 의 `CACHE` 를 바꾼다: `kkokko-YYYYMMDD`(같은 날 또 올리면 뒤에 `b`, `c`…). 정규식 `kkokko-\d{8}[a-z]?` 를 지킨다.
-8. 올린다(아래 「올리는 법」). 올린 뒤 실제 주소에서 오늘 항목만 보이는지 확인한다. 보고할 때 미래 단어는 말하지 않는다.
+6. 위 「매주 실마리와 해시를 쓰는 법」대로 새 날의 스무고개를 만들고 `node kkokko/tools/make_game.mjs`로 `game.json`을 갱신한다.
+7. 시험: `node --test test/kkokko.test.js` (형식·반복·문장 수·공개 규칙·스무고개 해시). 가능하면 `node --test test/themes.test.js test/corpus.test.js` 도.
+8. `kkokko/sw.js` 의 `CACHE` 를 바꾼다: `kkokko-YYYYMMDD`(같은 날 또 올리면 뒤에 `b`, `c`…). 정규식 `kkokko-\d{8}[a-z]?` 를 지킨다.
+9. 올린다(아래 「올리는 법」). 올린 뒤 실제 주소에서 오늘 항목만 보이는지, 오늘 카드 아래에 스무고개가 뜨는지 확인한다. 보고할 때 미래 단어는 말하지 않는다.
 
 ## 올리는 법(한마디와 같은 방식: PR + 스쿼시 병합)
 
@@ -114,9 +137,9 @@
 cd <저장소>
 git checkout main && git pull --ff-only origin main
 git checkout -b cursor/kkokko-YYYYMMDD
-# entries.json, img/, sw.js CACHE 수정 후
+# entries.json, game.json, img/, sw.js CACHE 수정 후
 node --test test/kkokko.test.js
-git add kkokko/entries.json kkokko/sw.js kkokko/img
+git add kkokko/entries.json kkokko/game.json kkokko/sw.js kkokko/img
 git commit -m "매일 꼬꼬상식 N일째~M일째를 더한다"
 git push -u origin cursor/kkokko-YYYYMMDD
 gh pr create --base main --head cursor/kkokko-YYYYMMDD --title "매일 꼬꼬상식 N일째~M일째를 더한다" --body "…"
@@ -135,5 +158,6 @@ gh pr merge <번호> --squash --delete-branch --subject "매일 꼬꼬상식 N�
 - [ ] 각 날에 대표 그림이 있고, 그림이 그날의 놀라운 포인트를 보여 준다.
 - [ ] `link_from` 이 「어제 ‘…’에서 이어졌어요 — …」 꼴이고 1일째만 비어 있다. 고리가 한 줄로 납득된다.
 - [ ] `text` 가 3~6문장(되도록 3~4), 쉬운 해요체, 재미진 어조다. 미래 단어를 말하지 않는다.
+- [ ] 새 날의 스무고개 실마리(6~8개)와 해시를 넣었고, 마지막 날(다음 항목 없음)은 게임을 숨긴다. 실마리에 항목 단어가 없다.
 - [ ] `node --test test/kkokko.test.js` 통과. `sw.js` 의 `CACHE` 를 바꿨다.
 - [ ] 한마디 쪽 파일(`index.html`, 루트 `sw.js`, `data/themes/*`)은 건드리지 않았다.
