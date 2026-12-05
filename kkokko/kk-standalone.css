@@ -10,7 +10,10 @@ html,body{margin:0;background:var(--kk-bg);color:var(--kk-ink)}
 body{font-family:"Noto Serif KR","Noto Serif CJK KR","Nanum Myeongjo","AppleMyungjo","Batang",serif;-webkit-text-size-adjust:100%;line-height:1.6;padding-bottom:40px}
 .kks-header{position:sticky;top:0;z-index:5;background:rgba(10,61,66,.96);border-bottom:1px solid #083236;padding:10px 12px 8px;text-align:center}
 .kks-brand{font-size:22px;letter-spacing:2px;font-weight:700;color:#fff}
-.kks-back{display:inline-block;margin-top:2px;padding:6px 10px;font-size:16px;color:#b9e8e2;text-decoration:none}
+.kks-nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0 8px;margin-top:2px}
+.kks-back,.kks-news-jump{display:inline-block;padding:6px 8px;font-size:16px;line-height:1.35;color:#b9e8e2;text-decoration:none;word-break:keep-all}
+.kks-news-jump{margin-left:auto;text-align:right}
+.kks-news-jump[hidden]{display:none}
 .kks-main{max-width:640px;margin:0 auto;padding:12px}
 .kks-tools{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:18px 0 6px}
 .kks-tools button{font:inherit;font-size:18px;border:1px solid #7ab0aa;background:#fff;color:var(--kk-ink);border-radius:12px;padding:8px 14px;min-height:44px;cursor:pointer}

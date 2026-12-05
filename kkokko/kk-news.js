@@ -66,7 +66,7 @@
     var img = item.image
       ? '<div class="kk-news-hero"><img src="' + esc(assetUrl(item.image, opts.assetBase)) + '" alt="' + esc(item.image_alt || item.title || '') + '" width="1200" height="675"></div>'
       : '';
-    return '<section class="kk-news" aria-label="' + esc(label) + '">' +
+    return '<section class="kk-news" id="kk-news" aria-label="' + esc(label) + '">' +
       '<h3 class="kk-news-title">' + esc(label) + '</h3>' +
       img +
       (item.title ? '<h4 class="kk-news-head">' + esc(item.title) + '</h4>' : '') +
@@ -78,6 +78,27 @@
       '</section>';
   }
 
+  function setJumpVisible(on) {
+    if (typeof document === 'undefined') return;
+    var a = document.querySelector('.kks-news-jump');
+    if (!a) return;
+    if (on) a.removeAttribute('hidden');
+    else a.setAttribute('hidden', '');
+  }
+
+  var jumpBound = false;
+  function bindJump() {
+    if (jumpBound || typeof document === 'undefined') return;
+    jumpBound = true;
+    document.addEventListener('click', function (ev) {
+      var a = ev.target && ev.target.closest ? ev.target.closest('a.kks-news-jump') : null;
+      if (!a) return;
+      ev.preventDefault();
+      var t = document.getElementById('kk-news');
+      if (t && t.scrollIntoView) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }
+
   function attach(el, data, result, opts) {
     if (!el) return null;
     var old = el.querySelector('.kk-news');
@@ -87,15 +108,20 @@
       cardDate: result && result.cardDate,
       view: result && result.view
     });
-    if (!item) return null;
+    if (!item) {
+      setJumpVisible(false);
+      return null;
+    }
     var box = document.createElement('div');
     box.innerHTML = html(item, { today: result && result.today, assetBase: (opts && opts.assetBase) || (result && result.assetBase) || '' });
     var node = box.firstElementChild;
     var card = el.querySelector('.kk-card');
     if (card && card.parentNode) card.insertAdjacentElement('afterend', node);
     else el.appendChild(node);
+    setJumpVisible(true);
+    bindJump();
     return item;
   }
 
-  return { pick: pick, html: html, attach: attach, shortDate: shortDate };
+  return { pick: pick, html: html, attach: attach, shortDate: shortDate, setJumpVisible: setJumpVisible };
 });
