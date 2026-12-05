@@ -1,4 +1,4 @@
-const CACHE = 'kkokko-20261205f';
+const CACHE = 'kkokko-20261205g';
 const PRECACHE = ['./', './index.html', './kk.css', './kk-standalone.css', './kk.js', './kk-news.js', './kk-history.js', './kk-game.js', './kk-page.js', './entries.json', './game.json', './news.json', './history.json'];
 
 self.addEventListener('install', event => {
