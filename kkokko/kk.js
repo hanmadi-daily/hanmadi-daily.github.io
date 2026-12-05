@@ -153,7 +153,7 @@
     var title = opts.showTitle === false ? '' : '<h2 class="kk-title">매일 꼬꼬상식<small>꼬리에 꼬리를 무는 상식</small></h2>';
     var head = '<header class="kk-top">' + title + '<div class="kk-date">' + esc(dateLabel(today)) + '</div></header>';
     var assetBase = opts.assetBase || '';
-    var result = { view: route.view, today: today, count: list.length, redirect: null, html: '' };
+    var result = { view: route.view, today: today, cardDate: null, assetBase: assetBase, count: list.length, redirect: null, html: '' };
 
     if (!list.length) {
       result.view = 'empty';
@@ -173,6 +173,7 @@
           (prev ? '<a class="kk-btn" href="' + ROUTE + '/' + prev.day + '">← ' + esc(prev.word) + '</a>' : '<span></span>') +
           '<a class="kk-btn kk-btn-main" href="' + ROUTE + '">꼬리 길로</a>' +
           (next ? '<a class="kk-btn" href="' + ROUTE + '/' + next.day + '">' + esc(next.word) + ' →</a>' : '<span></span>') + '</nav>';
+        result.cardDate = e.date;
         result.html = '<div class="kk-root">' + head + nav +
           cardHtml(e, { badge: (e.day === cur.day && isToday) ? '오늘의 단어' : shortDate(e.date) + '의 단어', isToday: e.day === cur.day && isToday, prev: prev, assetBase: assetBase }) + nav + creditHtml() + '</div>';
         return result;
@@ -180,6 +181,7 @@
     }
     var notice = isToday ? '' : '<p class="kk-notice">오늘 이야기는 아직 준비 중이에요. 가장 최근 이야기를 보여 드려요.</p>';
     var homePrev = list.length >= 2 ? list[list.length - 2] : null;
+    result.cardDate = cur.date;
     result.html = '<div class="kk-root">' + head + notice +
       cardHtml(cur, { badge: isToday ? '오늘의 단어' : shortDate(cur.date) + '의 단어', isToday: isToday, prev: homePrev, assetBase: assetBase }) +
       (isToday ? '<div class="kk-game-slot" hidden></div>' : '') +
