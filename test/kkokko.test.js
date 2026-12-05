@@ -135,7 +135,7 @@ test('standalone page: separate sw scope and cache, CSP, no inline script', () =
   assert.ok(/script-src 'self'/.test(html) && !/<script>[^<]/.test(html));
   const sw = fs.readFileSync(path.join(dir, 'sw.js'), 'utf8');
   assert.match(sw, /const CACHE = 'kkokko-\d{8}[a-z]?'/);
-  for (const f of ['kk.js', 'kk-news.js', 'kk-game.js', 'kk.css', 'kk-standalone.css', 'kk-page.js', 'entries.json', 'game.json', 'news.json']) assert.ok(sw.includes('./' + f), `${f} precached`);
+  for (const f of ['kk.js', 'kk-news.js', 'kk-history.js', 'kk-game.js', 'kk.css', 'kk-standalone.css', 'kk-page.js', 'entries.json', 'game.json', 'news.json', 'history.json']) assert.ok(sw.includes('./' + f), `${f} precached`);
 });
 
 test('hero and gallery: today shows images, future image alts and words stay hidden', () => {
@@ -331,4 +331,144 @@ test('header jump link and news typography follow the card', () => {
   const first = newsEntries.find((e) => e.date === '2026-12-05');
   const h = News.html(first, { today: '2026-12-05' });
   assert.ok(h.includes('id="kk-news"'));
+});
+
+
+const History = require(path.join(dir, 'kk-history.js'));
+const historyPath = path.join(dir, 'history.json');
+const history = JSON.parse(fs.readFileSync(historyPath, 'utf8'));
+const historyEntries = Array.isArray(history) ? history : history.entries;
+const ERAS = new Set(['삼국', '고려', '조선', '근현대']);
+
+test('history.json: world 3, korea 3-5, eras, sources, 1-2 sentences, pre-1900', () => {
+  assert.ok(Array.isArray(historyEntries) && historyEntries.length >= 1);
+  const seen = new Set();
+  for (const e of historyEntries) {
+    assert.match(e.date, /^\d{4}-\d{2}-\d{2}$/);
+    assert.ok(!seen.has(e.date), `duplicate history date ${e.date}`);
+    seen.add(e.date);
+    assert.ok(Array.isArray(e.world) && e.world.length === 3, `${e.date} world must be 3`);
+    assert.ok(Array.isArray(e.korea) && e.korea.length >= 3 && e.korea.length <= 5, `${e.date} korea 3-5`);
+    for (const it of e.world) {
+      assert.ok(Number.isInteger(it.year) && it.year >= 1, `${e.date} world year`);
+      const n = String(it.text || '').trim().split(/(?<=[.!?])\s+/).filter(Boolean).length;
+      assert.ok(n >= 1 && n <= 2, `${e.date} world text has ${n} sentences`);
+      assert.match(it.source_url, /^https:\/\//);
+    }
+    let pre = 0;
+    for (const it of e.korea) {
+      assert.ok(Number.isInteger(it.year) && it.year >= 1, `${e.date} korea year`);
+      assert.ok(ERAS.has(it.era), `${e.date} bad era ${it.era}`);
+      assert.equal(typeof it.approx, 'boolean');
+      const n = String(it.text || '').trim().split(/(?<=[.!?])\s+/).filter(Boolean).length;
+      assert.ok(n >= 1 && n <= 2, `${e.date} korea ${it.year} text has ${n} sentences`);
+      assert.match(it.source_url, /^https:\/\//);
+      if (it.year < 1900) pre++;
+    }
+    assert.ok(pre >= 1, `${e.date} needs a pre-1900 korea item`);
+  }
+});
+
+test('history pick: today, fallback to latest past, hide future, past day exact only', () => {
+  const sample = [
+    { date: '2026-12-03', korea: [], world: [] },
+    { date: '2026-12-05', korea: [], world: [] },
+    { date: '2026-12-07', korea: [], world: [] }
+  ];
+  const home = History.pick(sample, { today: '2026-12-05', view: 'home' });
+  assert.equal(home && home.date, '2026-12-05');
+  const fallback = History.pick(sample, { today: '2026-12-06', view: 'home' });
+  assert.equal(fallback && fallback.date, '2026-12-05');
+  const early = History.pick(sample, { today: '2026-12-04', view: 'home' });
+  assert.equal(early && early.date, '2026-12-03');
+  const none = History.pick(sample, { today: '2026-12-01', view: 'home' });
+  assert.equal(none, null);
+  const past = History.pick(sample, { today: '2026-12-06', view: 'day', cardDate: '2026-12-03' });
+  assert.equal(past && past.date, '2026-12-03');
+  const missingDay = History.pick(sample, { today: '2026-12-06', view: 'day', cardDate: '2026-12-04' });
+  assert.equal(missingDay, null);
+  const futureDay = History.pick(sample, { today: '2026-12-05', view: 'day', cardDate: '2026-12-07' });
+  assert.equal(futureDay, null);
+  assert.equal(History.pick({ entries: [] }, { today: '2026-12-05', view: 'home' }), null);
+});
+
+test('history html: korea first, era chip, 이즈음, year bold, sources; fallback label; no future leak', () => {
+  const first = historyEntries.find((e) => e.date === '2026-12-05');
+  assert.ok(first);
+  const todayHtml = History.html(first, { today: '2026-12-05' });
+  assert.ok(todayHtml.includes('오늘의 소사'));
+  assert.ok(todayHtml.includes('id="kk-history"'));
+  assert.ok(todayHtml.includes('우리 역사'));
+  assert.ok(todayHtml.includes('세계'));
+  assert.ok(todayHtml.indexOf('우리 역사') < todayHtml.indexOf('세계'), 'korea group first');
+  assert.ok(todayHtml.includes('kk-history-era'));
+  assert.ok(todayHtml.includes('이즈음'));
+  assert.ok(todayHtml.includes('음력 10월'));
+  assert.ok(todayHtml.includes('<strong>660년</strong>'));
+  assert.ok(todayHtml.includes('출처'));
+  assert.ok(todayHtml.includes(first.korea[0].source_url));
+  const years = first.korea.map((it) => it.year);
+  const positions = years.map((y) => todayHtml.indexOf('<strong>' + y + '년</strong>'));
+  const sorted = positions.filter((i) => i >= 0);
+  assert.equal(sorted.length, years.length);
+  for (let i = 1; i < sorted.length; i++) assert.ok(sorted[i] > sorted[i - 1], 'korea chronological');
+  const fallHtml = History.html(first, { today: '2026-12-06' });
+  assert.ok(fallHtml.includes('12월 5일의 소사'));
+  assert.ok(!fallHtml.includes('오늘의 소사'));
+  const r = KK.render(entries, { now: at('2026-12-05T03:00:00Z'), hash: '#kkokko' });
+  assert.ok(!r.html.includes('kk-history'), 'history is attached after render, not inside kk.js html');
+  const dec5 = History.pick(historyEntries, { today: '2026-12-05', view: 'home' });
+  assert.equal(dec5 && dec5.date, '2026-12-05');
+  const homeOn6 = History.pick(historyEntries, { today: '2026-12-06', view: 'home' });
+  assert.equal(homeOn6 && homeOn6.date, '2026-12-06');
+  const dayView = History.pick(historyEntries, { today: '2026-12-06', view: 'day', cardDate: '2026-12-05' });
+  assert.equal(dayView && dayView.date, '2026-12-05');
+  assert.ok(!History.html(dec5, { today: '2026-12-05' }).includes('기벌포'), '12-06 korea item must not leak on 12-05 html');
+});
+
+test('standalone page loads the history module', () => {
+  const html = fs.readFileSync(path.join(dir, 'index.html'), 'utf8');
+  assert.ok(html.includes('kk-history.js'));
+  const page = fs.readFileSync(path.join(dir, 'kk-page.js'), 'utf8');
+  assert.ok(page.includes('history.json'));
+  assert.ok(page.includes('KKokkoHistory.attach'));
+});
+
+test('header jump link and history typography follow the card', () => {
+  const page = fs.readFileSync(path.join(dir, 'index.html'), 'utf8');
+  assert.ok(page.includes('kks-history-jump'));
+  assert.ok(page.includes('오늘의 소사 →'));
+  assert.match(page, /kks-history-jump[^>]*\bhidden\b/);
+  const shell = fs.readFileSync(path.join(dir, 'kk-standalone.css'), 'utf8');
+  assert.ok(shell.includes('.kks-history-jump'));
+  assert.ok(shell.includes('.kks-jumps'));
+  const css = fs.readFileSync(path.join(dir, 'kk.css'), 'utf8');
+  assert.ok(css.includes('font-family:inherit') && css.includes('.kk-history-title'));
+  assert.ok(css.includes('scroll-margin-top'));
+  assert.match(css, /\.kk-history-item p\{[^}]*font-size:calc\(19px\*var\(--fz,1\)\)/);
+  const first = historyEntries.find((e) => e.date === '2026-12-05');
+  const h = History.html(first, { today: '2026-12-05' });
+  assert.ok(h.includes('id="kk-history"'));
+});
+
+test('add_history.mjs validates the committed file and rejects a bad entry', async () => {
+  const { spawnSync } = require('node:child_process');
+  const ok = spawnSync(process.execPath, [path.join(dir, 'tools', 'add_history.mjs')], { encoding: 'utf8' });
+  assert.equal(ok.status, 0, ok.stderr || ok.stdout);
+  assert.match(ok.stdout, /통과/);
+  const tmp = path.join(__dirname, 'fixtures', 'history-bad.json');
+  fs.mkdirSync(path.dirname(tmp), { recursive: true });
+  fs.writeFileSync(tmp, JSON.stringify({
+    date: '2026-12-08',
+    korea: [{ year: 2000, era: '근현대', approx: false, text: '최근 일만 있어요.', source_url: 'https://example.com' }],
+    world: [
+      { year: 1, text: '하나.', source_url: 'https://example.com' },
+      { year: 2, text: '둘.', source_url: 'https://example.com' },
+      { year: 3, text: '셋.', source_url: 'https://example.com' }
+    ]
+  }));
+  const bad = spawnSync(process.execPath, [path.join(dir, 'tools', 'add_history.mjs'), tmp], { encoding: 'utf8' });
+  fs.unlinkSync(tmp);
+  assert.notEqual(bad.status, 0);
+  assert.match(bad.stderr, /3~5|1900/);
 });
