@@ -1,14 +1,18 @@
-/* 단독 페이지 전용 껍데기 — 한마디 index.html 의 변수·글꼴·머리글·버튼을 그대로 옮겨 왔습니다.
-   한마디 안에 붙일 때는 이 파일은 쓰지 않습니다(kk.css 만 필요). */
-:root{--bg:#f4ecdc;--card:#fffaf0;--ink:#3b2f24;--sub:#7a6a58;--accent:#8a4b2a;--line:#e6d8bf;--seal:#b03a2e;--fz:1}
+/* 단독 페이지 전용 껍데기 — 꼬꼬상식 고유 색(청록·산호). 한마디에 붙일 때는 이 파일을 쓰지 않습니다. */
+:root{
+  --kk-bg:#e7f4f2;--kk-card:#fff;--kk-ink:#102f36;--kk-sub:#3a6670;
+  --kk-accent:#0b7a72;--kk-coral:#e24a3b;--kk-line:#c5e0dc;--kk-header:#0a3d42;
+  --bg:var(--kk-bg);--card:var(--kk-card);--ink:var(--kk-ink);--sub:var(--kk-sub);
+  --accent:var(--kk-accent);--line:var(--kk-line);--seal:var(--kk-coral);--fz:1
+}
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--ink)}
+html,body{margin:0;background:var(--kk-bg);color:var(--kk-ink)}
 body{font-family:"Noto Serif KR","Noto Serif CJK KR","Nanum Myeongjo","AppleMyungjo","Batang",serif;-webkit-text-size-adjust:100%;line-height:1.6;padding-bottom:40px}
-.kks-header{position:sticky;top:0;z-index:5;background:rgba(244,236,220,.97);border-bottom:1px solid var(--line);padding:10px 12px 8px;text-align:center}
-.kks-brand{font-size:22px;letter-spacing:2px;font-weight:700;color:var(--accent)}
-.kks-back{display:inline-block;margin-top:2px;padding:6px 10px;font-size:16px;color:var(--accent);text-decoration:none}
+.kks-header{position:sticky;top:0;z-index:5;background:rgba(10,61,66,.96);border-bottom:1px solid #083236;padding:10px 12px 8px;text-align:center}
+.kks-brand{font-size:22px;letter-spacing:2px;font-weight:700;color:#fff}
+.kks-back{display:inline-block;margin-top:2px;padding:6px 10px;font-size:16px;color:#b9e8e2;text-decoration:none}
 .kks-main{max-width:640px;margin:0 auto;padding:12px}
 .kks-tools{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:18px 0 6px}
-.kks-tools button{font:inherit;font-size:18px;border:1px solid #c9b48f;background:#fffaf0;color:var(--ink);border-radius:12px;padding:8px 14px;min-height:44px;cursor:pointer}
+.kks-tools button{font:inherit;font-size:18px;border:1px solid #7ab0aa;background:#fff;color:var(--kk-ink);border-radius:12px;padding:8px 14px;min-height:44px;cursor:pointer}
 .kks-tools button:active{transform:scale(.97)}
-.kks-foot{font-size:13px;color:var(--sub);text-align:center;margin:10px 0 0;line-height:1.5}
+.kks-foot{font-size:13px;color:var(--kk-sub);text-align:center;margin:10px 0 0;line-height:1.5}

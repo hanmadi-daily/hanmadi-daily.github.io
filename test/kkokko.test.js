@@ -77,9 +77,9 @@ test('date reveal: only entries up to today (Asia/Seoul) are rendered', () => {
   // 12-06 에는 2일째가 오늘, 1일째는 지난 마디
   const d2 = KK.render(entries, { now: at('2026-12-05T15:00:00Z'), hash: '#kkokko' });
   assert.equal(d2.count, 2);
-  assert.ok(d2.html.includes('울돌목') && d2.html.includes('진돗개'));
+  assert.ok(d2.html.includes('사이시옷') && d2.html.includes('진돗개'));
   assert.ok(d2.html.includes('href="#kkokko/1"'), 'past node links to its day');
-  assert.ok(!d2.html.includes('소용돌이'));
+  assert.ok(!d2.html.includes('햇살'));
 });
 
 test('hash routes: day view opens a revealed day, a future or unknown day falls back to home', () => {
@@ -91,7 +91,7 @@ test('hash routes: day view opens a revealed day, a future or unknown day falls 
   const future = KK.render(entries, { now, hash: '#kkokko/3' });
   assert.equal(future.redirect, '#kkokko');
   assert.equal(future.view, 'home');
-  assert.ok(!future.html.includes('소용돌이'));
+  assert.ok(!future.html.includes('햇살'));
   assert.equal(KK.parseHash('#kkokko/12').day, 12);
   assert.equal(KK.parseHash('#themes'), null);
   assert.equal(KK.handles('#kkokko'), true);
@@ -136,4 +136,28 @@ test('standalone page: separate sw scope and cache, CSP, no inline script', () =
   const sw = fs.readFileSync(path.join(dir, 'sw.js'), 'utf8');
   assert.match(sw, /const CACHE = 'kkokko-\d{8}[a-z]?'/);
   for (const f of ['kk.js', 'kk.css', 'kk-standalone.css', 'kk-page.js', 'entries.json']) assert.ok(sw.includes('./' + f), `${f} precached`);
+});
+
+test('hero and gallery: today shows images, future image alts and words stay hidden', () => {
+  const r = KK.render(entries, { now: at('2026-12-05T03:00:00Z'), hash: '#kkokko' });
+  assert.ok(r.html.includes('img/hero-20261205.webp'), 'today hero');
+  assert.ok(r.html.includes('img/jindo-hwanggu.webp'), 'gallery thumb');
+  assert.ok(r.html.includes('kk-gal') && r.html.includes('data-kk-zoom'));
+  assert.ok(r.html.includes('출발') && r.html.includes('꼬리에 꼬리를 무는 길의 첫 단어'));
+  assert.ok(r.html.includes(KK.CREDIT));
+  const futureWords = entries.slice(1).map(e => e.word);
+  for (const w of futureWords) assert.ok(!r.html.includes(w), `${w} leaked`);
+  for (const e of entries.slice(1)) {
+    assert.ok(!r.html.includes(e.hero), `future hero ${e.hero} leaked`);
+    if (e.hero_alt) assert.ok(!r.html.includes(e.hero_alt), 'future alt leaked');
+  }
+});
+
+test('connection line names yesterday and the ? node stays hint-free', () => {
+  const r = KK.render(entries, { now: at('2026-12-06T03:00:00Z'), hash: '#kkokko' });
+  assert.ok(r.html.includes('어제 ‘진돗개’에서 어떻게 여기로?'));
+  assert.ok(r.html.includes('사이시옷이 없는'));
+  assert.ok(r.html.includes('kk-next') && r.html.includes('내일'));
+  const later = entries.filter(e => e.date > '2026-12-06').map(e => e.word);
+  for (const w of later) assert.ok(!r.html.includes(w), `hint ${w} on tomorrow node`);
 });
