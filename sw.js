@@ -1,4 +1,4 @@
-const CACHE = 'hanmadi-dwichyeojijineunmarayaji-20261205b';
+const CACHE = 'hanmadi-wonsungitteoreojineunsesang-20261205';
 const PRECACHE = [
   './',
   './index.html',
