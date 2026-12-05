@@ -1,0 +1,126 @@
+{
+  "entries": [
+    {
+      "date": "2026-12-05",
+      "korea": [
+        {
+          "year": 660,
+          "era": "삼국",
+          "approx": true,
+          "lunar": "음력 10월",
+          "text": "신라 무열왕이 태자와 함께 이례성을 공격해 빼앗자, 백제 쪽에 남아 있던 스무 곳이 넘는 성이 두려워 항복했어요. 백제 땅이 사실상 신라 손으로 넘어가는 고비였어요.",
+          "source_url": "https://db.history.go.kr/ancient/level.do?levelId=sg_005_0040_0460"
+        },
+        {
+          "year": 993,
+          "era": "고려",
+          "approx": true,
+          "lunar": "윤10월",
+          "text": "서희가 거란 장수 소손녕과 담판을 벌여, 싸우지 않고도 압록강 동쪽 강동 여섯 고을을 고려 땅으로 인정받게 했어요.",
+          "source_url": "https://db.history.go.kr/goryeo/level.do?levelId=kr_094_0010_0010_0040"
+        },
+        {
+          "year": 1231,
+          "era": "고려",
+          "approx": true,
+          "lunar": "음력 11월",
+          "text": "몽골군이 처음으로 고려를 쳐들어와 예성강까지 이르고 개경 코앞을 압박했어요. 고려 조정은 소와 술을 보내 맞이하며 화친을 꾀할 수밖에 없었지요.",
+          "source_url": "https://db.history.go.kr/goryeo/level.do?levelId=cnwk_003r_0030_0020"
+        },
+        {
+          "year": 1884,
+          "era": "조선",
+          "approx": false,
+          "lunar": "음력 10월 18일",
+          "text": "갑신정변 이튿날, 개화파가 경우궁에서 김옥균·박영효·홍영식·서광범에게 요직을 맡겨 신정부를 실제로 꾸렸어요.",
+          "source_url": "https://sillok.history.go.kr/search/inspectionDayList.do?did=kza_12110018&id=kza_121100"
+        },
+        {
+          "year": 1894,
+          "era": "조선",
+          "approx": false,
+          "lunar": "음력 11월 9일",
+          "text": "동학농민군이 공주 우금치에서 관군과 일본군에 맞서 싸웠으나 화력에 밀려 크게 꺾였어요. 이 패배로 동학농민운동의 기세가 꺾였지요.",
+          "source_url": "https://db.history.go.kr/id/pry_1894_11_09_0020"
+        }
+      ],
+      "world": [
+        {
+          "year": 1933,
+          "text": "미국이 13년 동안 이어 온 금주법을 공식적으로 폐지했어요. 유타주가 수정 헌법 제21조를 비준하면서 전국의 술 금지가 풀렸지요.",
+          "source_url": "https://history.house.gov/Historical-Highlights/1901-1950/1932_12_05_Twenty-first_Amendment/"
+        },
+        {
+          "year": 1955,
+          "text": "로자 파크스가 체포된 데 맞서, 앨라배마주 몽고메리의 흑인 시민들이 시내버스 타기를 거부하는 운동을 시작했어요. 이 일이 미국 민권 운동의 큰 불씨가 되었지요.",
+          "source_url": "https://www.nps.gov/articles/montgomery-bus-boycott.htm"
+        },
+        {
+          "year": 1904,
+          "text": "러일전쟁 여순 전투에서 일본군이 203고지를 점령했어요. 항구가 내려다보이는 이 고지를 얻자 일본은 여순의 러시아 함대를 포격할 수 있게 되었고, 전세가 크게 기울었지요.",
+          "source_url": "https://www.jacar.go.jp/exhibition/nichiro2/sensoushi/rikujou08_detail.html"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-06",
+      "korea": [
+        {
+          "year": 676,
+          "era": "삼국",
+          "approx": true,
+          "lunar": "음력 11월",
+          "text": "신라 사찬 시득이 기벌포에서 당나라 설인귀의 수군과 맞서, 한 번 진 뒤에도 크고 작은 싸움을 스물두 번 이어 이겼어요. 나당전쟁의 마지막 큰 싸움으로, 신라가 삼국 통일을 사실상 마무리한 때예요.",
+          "source_url": "https://db.history.go.kr/ancient/level.do?levelId=sg_007r_0020_0590"
+        },
+        {
+          "year": 935,
+          "era": "고려",
+          "approx": true,
+          "lunar": "음력 11월",
+          "text": "신라 마지막 임금 경순왕이 백관을 거느리고 경주를 떠나 개경으로 향했어요. 며칠 뒤 태조 왕건이 교외에서 맞이했고, 천년에 가까운 신라가 고려로 합쳐지는 길이 열렸지요.",
+          "source_url": "https://db.history.go.kr/id/kr_002r_0050_0050"
+        },
+        {
+          "year": 1884,
+          "era": "조선",
+          "approx": false,
+          "lunar": "음력 10월 19일",
+          "text": "갑신정변 사흘째, 청군이 궁문으로 들이닥쳐 총포를 쏘았어요. 개화파의 신정부는 사흘 만에 무너지고, 김옥균·박영효 등은 일본 공사와 함께 궁을 떠났지요.",
+          "source_url": "https://sillok.history.go.kr/id/kza_12110019_001"
+        },
+        {
+          "year": 1971,
+          "era": "근현대",
+          "approx": false,
+          "text": "박정희 대통령이 북한의 남침 위협을 내세워 국가비상사태를 선포했어요. 언론과 집회의 자유가 크게 줄었고, 이듬해 유신으로 가는 문이 열렸지요.",
+          "source_url": "https://encykorea.aks.ac.kr/Article/E0067797"
+        },
+        {
+          "year": 1995,
+          "era": "근현대",
+          "approx": false,
+          "text": "유네스코가 석굴암·불국사, 해인사 장경판전, 종묘를 세계유산에 올렸어요. 우리나라 문화유산이 처음으로 세계유산이 된 날이었어요.",
+          "source_url": "https://www.imaeil.com/page/view/2022120514564381061"
+        }
+      ],
+      "world": [
+        {
+          "year": 1865,
+          "text": "미국 조지아주가 수정 헌법 제13조를 비준해, 노예제를 폐지하는 조항이 성립했어요.",
+          "source_url": "https://www.archives.gov/milestone-documents/13th-amendment"
+        },
+        {
+          "year": 1905,
+          "text": "청나라가 교육을 맡은 중앙 관청인 학부를 설치하고 학부상서에 영경을 임명했어요. 같은 해 과거제를 폐지한 뒤, 학교 교육으로 옮기는 나라 기구가 마련된 셈이지요.",
+          "source_url": "https://zh.wikipedia.org/wiki/%E5%AD%B8%E9%83%A8_(%E6%B8%85%E6%9C%9D)"
+        },
+        {
+          "year": 1917,
+          "text": "핀란드 의회가 러시아 제국으로부터 독립한다는 선언을 채택했어요. 이날이 핀란드의 독립기념일이 되었지요.",
+          "source_url": "https://valtioneuvosto.fi/en/-/one-hundred-years-since-declaration-of-independence"
+        }
+      ]
+    }
+  ]
+}

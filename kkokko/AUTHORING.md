@@ -11,7 +11,7 @@
 
 - 주소(단독 페이지): <https://hanmadi-daily.github.io/kkokko/>
 - 위치: 저장소 `hanmadi-daily/hanmadi-daily.github.io` 의 `kkokko/` 폴더
-- 데이터: `kkokko/entries.json`(이야기), `kkokko/game.json`(내일 단어 스무고개), `kkokko/news.json`(오늘의 별난 뉴스). 이야기는 매주, 별난 뉴스는 매일 늘립니다.
+- 데이터: `kkokko/entries.json`(이야기), `kkokko/game.json`(내일 단어 스무고개), `kkokko/news.json`(오늘의 별난 뉴스), `kkokko/history.json`(오늘의 소사). 이야기는 매주, 별난 뉴스와 소사는 매일 늘립니다.
 
 ## 폴더
 
@@ -20,17 +20,20 @@
 | `entries.json` | 날마다 한 항목. 미래 날짜 항목이 들어 있어도 화면은 오늘(한국 시간)까지만 보여 줍니다. |
 | `game.json` | 내일 단어 스무고개. 오늘 날짜를 열쇠로, 실마리(평문)와 정답의 소금 친 SHA-256 해시만 둡니다. 정답 글자는 넣지 않습니다. |
 | `news.json` | 오늘의 별난 뉴스. 날짜별 항목. 화면은 오늘(한국 시간)까지만 보여 줍니다. |
+| `history.json` | 오늘의 소사. 날짜별 우리 역사·세계 항목. 화면은 오늘(한국 시간)까지만 보여 줍니다. |
 | `img/` | 대표 그림·갤러리 그림·별난 뉴스 삽화(webp). |
 | `kk.js` | 그리는 모듈(전역 이름 `KKokko` 하나). 오늘 카드 + 꼬리 길 + 지난 날 보기. |
 | `kk-news.js` | 별난 뉴스 모듈(전역 이름 `KKokkoNews`). 오늘 카드 아래, 스무고개 위에 붙습니다. |
-| `kk-game.js` | 스무고개 모듈(전역 이름 `KKokkoGame`). 오늘 카드(와 별난 뉴스) 아래에만 붙습니다. |
+| `kk-history.js` | 소사 모듈(전역 이름 `KKokkoHistory`). 별난 뉴스 아래, 스무고개 위에 붙습니다. |
+| `kk-game.js` | 스무고개 모듈(전역 이름 `KKokkoGame`). 오늘 카드(와 별난 뉴스·소사) 아래에만 붙습니다. |
 | `kk.css` | 모듈 CSS. 클래스는 모두 `kk-` 로 시작. 색은 `--kk-*` 토큰, 글자 크기는 `--fz`. |
 | `index.html`, `kk-standalone.css`, `kk-page.js` | 단독 페이지용 껍데기(한마디에 붙일 땐 안 씀). |
 | `sw.js` | 이 페이지 전용 서비스워커(범위 `/kkokko/`, 캐시 이름 `kkokko-…`). |
 | `tools/make_game.mjs` | `tools/game-src.json`(정답·별칭, 저장소에 안 올림)을 읽어 `game.json` 해시를 만듭니다. |
 | `tools/add_news.mjs` | 별난 뉴스 항목 JSON을 검사하고, 새 파일을 주면 `news.json`에 더합니다. |
+| `tools/add_history.mjs` | 소사 항목 JSON을 검사하고, 새 파일을 주면 `history.json`에 더합니다. |
 | `AUTHORING.md`, `MERGE.md` | 이 문서들. |
-| `../test/kkokko.test.js` | 형식·공개 규칙·스무고개 해시·별난 뉴스 시험. |
+| `../test/kkokko.test.js` | 형식·공개 규칙·스무고개 해시·별난 뉴스·소사 시험. |
 
 ## entries.json 형식
 
@@ -179,6 +182,76 @@ node --test test/kkokko.test.js
 6. 올리는 법은 아래 「올리는 법」과 같습니다. 커밋·PR 제목은 「매일 꼬꼬상식에 별난 뉴스(YYYY-MM-DD)를 더한다」처럼 짧게. 한마디 쪽 파일은 건드리지 않습니다.
 7. 올린 뒤 실제 주소에서 오늘 카드 아래, 스무고개 위에 뉴스 칸이 보이는지, 412px 화면에서도 그림이 잘 드는지 확인합니다.
 
+
+
+## 오늘의 소사
+
+꼬리물기 사슬·카드·스무고개·별난 뉴스는 그대로 두고, 별난 뉴스 아래(스무고개 위)에 **그날의 우리 역사와 세계 소사**를 따로 올립니다. 우리 역사를 공부하는 칸이며, 사슬 단어와는 연결하지 않습니다.
+
+### 매일 고르는 규칙
+
+1. **우리 역사를 먼저.** 한국 항목을 세계 항목보다 앞에 둡니다.
+2. **한국은 3–5가지**, 가능하면 삼국·고려·조선·근현대를 아우르게 합니다. **1900년 이전 일이 하나 이상은 있어야** 합니다.
+3. **날짜는 양력(그레고리력)** 입니다. 실록·삼국사기·고려사 등 음력 기록은 한국천문연구원 음양력으로 바꿉니다. 1582년 이전은 계산법에 따라 열흘쯤 어긋날 수 있으니, 그 즈음에 그 일이 있었다는 것이 중요합니다. 열흘 안팎이면 넣고 `approx: true` 로 「이즈음」을 붙입니다. 음력 날짜를 알면 `lunar` 에도 적습니다.
+4. **죽음·출생은 그 자체가 역사를 바꾼 경우만** 넣습니다. 그냥 죽음(부고)은 빼 둡니다. 모차르트처럼 위대한 사람의 죽음만으로는 안 됩니다.
+5. **세계는 정확히 3가지**, 동아시아와 서양을 섞습니다. 한국에서 일어난 일은 세계 칸이 아니라 우리 역사 칸에 둡니다.
+6. **모든 항목에 확인된 출처 URL** 을 답니다. 실록(`sillok.history.go.kr`), 국사편찬위원회(`db.history.go.kr`), 한국민족문화대백과(`encykorea`), 연합뉴스 오늘의 역사, 역사 렌즈 등을 씁니다. 확인하지 못한 일은 지어내지 않습니다.
+7. **글은 우리 말로.** 한두 문장, 쉬운 해요체. 연도는 화면에서 굵게 나갑니다.
+
+### history.json 형식
+
+```json
+{
+  "entries": [
+    {
+      "date": "2026-12-05",
+      "korea": [
+        {
+          "year": 660,
+          "era": "삼국",
+          "approx": true,
+          "lunar": "음력 10월",
+          "text": "한두 문장. 쉬운 해요체로 우리 말로 다시 쓴 이야기.",
+          "source_url": "https://db.history.go.kr/…"
+        }
+      ],
+      "world": [
+        {
+          "year": 1933,
+          "text": "한두 문장.",
+          "source_url": "https://…"
+        }
+      ]
+    }
+  ]
+}
+```
+
+- `date`: `YYYY-MM-DD`(한국 날짜). 하루에 하나. 미래 날짜 항목이 파일에 있어도 화면은 오늘까지만 보여 줍니다.
+- `korea`: 3–5개. `era` 는 `삼국` · `고려` · `조선` · `근현대` 중 하나. `approx` 는 반드시 true/false. `lunar` 는 선택(예: `음력 10월 18일`, `윤10월`).
+- `world`: 정확히 3개. `year`, `text`, `source_url`.
+- 홈(오늘 화면)에서는 오늘 날짜 항목을 보여 주고, 없으면 **가장 최근 지난 항목**을 그 날짜 이름(예: 「12월 5일의 소사」)으로 보여 줍니다. 항목이 하나도 없으면 칸을 숨깁니다.
+- 지난 날 보기(`#kkokko/N`)에서는 **그날 날짜의 소사만** 보여 줍니다. 그날에 없으면 숨깁니다.
+- 화면에서는 우리 역사를 먼저, 옛일에서 가까운 일 순으로 하고, `approx: true` 이면 「이즈음」과 음력 날짜를 붙입니다. `source_url` 은 `https://` 로만.
+
+### 매일 검사하고 올리는 법
+
+1. 최신 `main` 을 받고, 새 가지를 엽니다(`cursor/kkokko-history-YYYYMMDD`).
+2. 그날의 우리 역사 3–5가지와 세계 3가지를 고르고, 출처 URL을 확인한 뒤, 우리 말로 한두 문장씩 씁니다.
+3. 항목 JSON 파일을 하나 만들고 검사·추가합니다.
+
+```bash
+cd <저장소>
+node kkokko/tools/add_history.mjs path/to/history-YYYYMMDD.json
+# 이미 history.json 에 손으로 넣었다면 검사만:
+node kkokko/tools/add_history.mjs
+node --test test/kkokko.test.js
+```
+
+4. `kkokko/sw.js` 의 `CACHE` 를 바꿉니다(`kkokko-YYYYMMDD`, 같은 날 또 올리면 `b`, `c`…).
+5. 올리는 법은 아래 「올리는 법」과 같습니다. 커밋·PR 제목은 「매일 꼬꼬상식에 오늘의 소사(YYYY-MM-DD)를 더한다」처럼 짧게. 한마디 쪽 파일과 사슬·카드·스무고개·별난 뉴스 파일은 건드리지 않습니다.
+6. 올린 뒤 실제 주소에서 별난 뉴스 아래, 스무고개 위에 소사 칸이 보이는지, 412px 화면에서도 글이 잘 읽히는지 확인합니다.
+
 ## 매주 7일치 더하는 순서
 
 1. 최신 `main` 을 받고, `entries.json` 의 마지막 `day`·`date`·`word`·`link_from` 과 모든 `word` 를 읽는다.
@@ -197,10 +270,11 @@ node --test test/kkokko.test.js
 cd <저장소>
 git checkout main && git pull --ff-only origin main
 git checkout -b cursor/kkokko-YYYYMMDD
-# entries.json, game.json, news.json, img/, sw.js CACHE 수정 후
+# entries.json, game.json, news.json, history.json, img/, sw.js CACHE 수정 후
 node kkokko/tools/add_news.mjs
+node kkokko/tools/add_history.mjs
 node --test test/kkokko.test.js
-git add kkokko/entries.json kkokko/game.json kkokko/news.json kkokko/sw.js kkokko/img kkokko/kk-news.js
+git add kkokko/entries.json kkokko/game.json kkokko/news.json kkokko/history.json kkokko/sw.js kkokko/img kkokko/kk-news.js kkokko/kk-history.js
 git commit -m "매일 꼬꼬상식 N일째~M일째를 더한다"
 git push -u origin cursor/kkokko-YYYYMMDD
 gh pr create --base main --head cursor/kkokko-YYYYMMDD --title "매일 꼬꼬상식 N일째~M일째를 더한다" --body "…"
@@ -221,5 +295,6 @@ gh pr merge <번호> --squash --delete-branch --subject "매일 꼬꼬상식 N�
 - [ ] `text` 가 3~6문장(되도록 3~4), 쉬운 해요체, 재미진 어조다. 미래 단어를 말하지 않는다.
 - [ ] 새 날의 스무고개 실마리(6~8개)와 해시를 넣었고, 마지막 날(다음 항목 없음)은 게임을 숨긴다. 실마리에 항목 단어가 없다.
 - [ ] 별난 뉴스를 올리는 날이면: 두 곳 이상에서 확인, 우리 말 2~4문장, 원문 링크, 원래 삽화(`news-YYYYMMDD.webp`), `node kkokko/tools/add_news.mjs` 통과.
+- [ ] 소사를 올리는 날이면: 우리 역사 3–5(가능하면 삼국·고려·조선·근현대, 1900년 이전 하나 이상), 세계 3(동아시아·서양), 출처 URL 확인, 한두 문장 해요체, `node kkokko/tools/add_history.mjs` 통과. 죽음은 역사를 바꾼 경우만.
 - [ ] `node --test test/kkokko.test.js` 통과. `sw.js` 의 `CACHE` 를 바꿨다.
 - [ ] 한마디 쪽 파일(`index.html`, 루트 `sw.js`, `data/themes/*`)은 건드리지 않았다.
