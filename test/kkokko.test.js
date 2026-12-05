@@ -313,3 +313,22 @@ test('standalone page loads the news module', () => {
   assert.ok(page.includes('news.json'));
   assert.ok(page.includes('KKokkoNews.attach'));
 });
+
+test('header jump link and news typography follow the card', () => {
+  const page = fs.readFileSync(path.join(dir, 'index.html'), 'utf8');
+  assert.ok(page.includes('kks-news-jump'));
+  assert.ok(page.includes('오늘의 별난 뉴스 →'));
+  assert.ok(page.includes('← 오늘의 한마디'));
+  assert.match(page, /kks-news-jump[^>]*\bhidden\b/);
+  const shell = fs.readFileSync(path.join(dir, 'kk-standalone.css'), 'utf8');
+  assert.ok(shell.includes('flex-wrap'));
+  assert.ok(shell.includes('.kks-news-jump'));
+  const css = fs.readFileSync(path.join(dir, 'kk.css'), 'utf8');
+  assert.ok(css.includes('.kk-news-title,.kk-news-head,.kk-news-text,.kk-news-text p,.kk-news-punch,.kk-news-src{font-family:inherit}'));
+  assert.ok(css.includes('scroll-margin-top'));
+  assert.match(css, /\.kk-news-text p\{[^}]*font-size:calc\(19px\*var\(--fz,1\)\)/);
+  assert.match(css, /\.kk-news-punch\{[^}]*font-size:calc\(19px\*var\(--fz,1\)\)/);
+  const first = newsEntries.find((e) => e.date === '2026-12-05');
+  const h = News.html(first, { today: '2026-12-05' });
+  assert.ok(h.includes('id="kk-news"'));
+});
