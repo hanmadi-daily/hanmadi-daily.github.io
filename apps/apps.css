@@ -93,6 +93,16 @@ h1 {
 
 .emoji { font-size: 2.15rem; line-height: 1; margin-bottom: 10px; }
 
+.thumb {
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: 16px;
+  margin-bottom: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  background: rgba(255, 255, 255, 0.2);
+}
+
 .name {
   font-size: 1.45rem;
   font-weight: 800;

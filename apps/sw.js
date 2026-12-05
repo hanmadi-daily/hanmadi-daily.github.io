@@ -1,4 +1,4 @@
-const CACHE = 'apps-hub-20261205';
+const CACHE = 'apps-hub-20261205b';
 const PRECACHE = [
   './',
   './index.html',
@@ -9,7 +9,10 @@ const PRECACHE = [
   './icon-512.png',
   './icon-maskable-192.png',
   './icon-maskable-512.png',
-  './apple-touch-icon.png'
+  './apple-touch-icon.png',
+  './img/hanmadi-icon.png',
+  './img/jindo-bus.webp',
+  './img/pocheon-siwoe.webp'
 ];
 
 self.addEventListener('install', event => {
