@@ -326,8 +326,8 @@ test('header jump link and news typography follow the card', () => {
   const css = fs.readFileSync(path.join(dir, 'kk.css'), 'utf8');
   assert.ok(css.includes('.kk-news-title,.kk-news-head,.kk-news-text,.kk-news-text p,.kk-news-punch,.kk-news-src{font-family:inherit}'));
   assert.ok(css.includes('scroll-margin-top'));
-  assert.match(css, /\.kk-news-text p\{[^}]*font-size:calc\(19px\*var\(--fz,1\)\)/);
-  assert.match(css, /\.kk-news-punch\{[^}]*font-size:calc\(19px\*var\(--fz,1\)\)/);
+  assert.match(css, /\.kk-news-text p\{[^}]*font-size:calc\(20px\*var\(--fz,1\)\)/);
+  assert.match(css, /\.kk-news-punch\{[^}]*font-size:calc\(20px\*var\(--fz,1\)\)/);
   const first = newsEntries.find((e) => e.date === '2026-12-05');
   const h = News.html(first, { today: '2026-12-05' });
   assert.ok(h.includes('id="kk-news"'));
@@ -445,7 +445,7 @@ test('header jump link and history typography follow the card', () => {
   const css = fs.readFileSync(path.join(dir, 'kk.css'), 'utf8');
   assert.ok(css.includes('font-family:inherit') && css.includes('.kk-history-title'));
   assert.ok(css.includes('scroll-margin-top'));
-  assert.match(css, /\.kk-history-item p\{[^}]*font-size:calc\(19px\*var\(--fz,1\)\)/);
+  assert.match(css, /\.kk-history-item p\{[^}]*font-size:calc\(20px\*var\(--fz,1\)\)/);
   const first = historyEntries.find((e) => e.date === '2026-12-05');
   const h = History.html(first, { today: '2026-12-05' });
   assert.ok(h.includes('id="kk-history"'));
