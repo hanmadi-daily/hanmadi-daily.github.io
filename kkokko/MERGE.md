@@ -5,7 +5,9 @@
 ## 붙이기 쉬운 이유
 
 - 모듈은 `kk.js`(전역 `KKokko` 하나)와 `kk.css`(클래스 모두 `kk-` 접두)뿐이고, 데이터는 `entries.json`입니다.
-- 색·글꼴·글자 크기는 한마디의 변수(`--bg --card --ink --sub --accent --line --seal --fz`)를 그대로 씁니다. 글자 크기 값은 한마디와 같은 저장소 키(`hanmadi_fz`)를 씁니다.
+- 글자 크기는 한마디의 `--fz` 와 같은 저장소 키(`hanmadi_fz`)를 씁니다. 색은 꼬꼬상식 고유 토큰(`--kk-ink` `--kk-accent` 등, 청록·산호)을 `.kk-root` 안에 두어, 한마디의 황토색에 물들지 않습니다.
+- 대표 그림 경로는 상대 경로(`img/…`)입니다. 한마디 루트에 붙일 때는 `KKokko.mount(..., { assetBase: 'kkokko/' })` 를 줍니다.
+- 카드 아래 작은 저작권 한 줄(`kk-credit`)은 모듈이 그립니다.
 - 날짜는 한마디의 `ymdInSeoul` 과 같은 방식(Asia/Seoul)으로 계산합니다.
 - 경로는 `#kkokko`(오늘 카드 + 꼬리 길)와 `#kkokko/N`(N일째 이야기). 한마디의 `#YYYY-MM-DD`, `#themes`, `#theme/…`, `#theme-day/…` 와 겹치지 않습니다.
 - 서비스워커·캐시 이름은 따로(`kkokko-…`)라 지금은 한마디 캐시와 섞이지 않습니다.

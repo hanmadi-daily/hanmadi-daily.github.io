@@ -4,7 +4,41 @@
       "day": 1,
       "date": "2026-12-05",
       "word": "진돗개",
-      "text": "진돗개가 사는 전남 진도군은 군 전체가 ‘진도개 보호지구’예요. 법에 따라 진도개를 섬 밖으로 마음대로 데려갈 수 없고, 등록된 진도개가 아닌 개를 섬에 들이는 것도 제한돼요. 이렇게 혈통을 지켜 온 덕에 1962년 천연기념물(옛 제53호)이 되었고, 2005년에는 국제애견연맹(FCI)에 334번 공인 견종으로 올랐어요. 그런데 문화유산으로 등록된 공식 이름은 ‘진돗개’가 아니라 ‘진도개’랍니다. 한글맞춤법으로는 ‘진돗개’가 맞는 표기인데도요!",
+      "hero": "img/hero-20261205.webp",
+      "hero_alt": "진돗개가 진도 선창에 남아 있고, 여객선은 바다 멀리로 떠나는 그림",
+      "gallery": [
+        {
+          "src": "img/jindo-hwanggu.webp",
+          "alt": "황구",
+          "caption": "온몸이 노란 황토빛이에요. 가슴과 배는 등보다 조금 옅은 게 이상형이에요."
+        },
+        {
+          "src": "img/jindo-baekgu.webp",
+          "alt": "백구",
+          "caption": "온몸이 하얀색이에요. 귀나 정강이 끝에만 노란 털이 있어도 괜찮아요."
+        },
+        {
+          "src": "img/jindo-heukgu.webp",
+          "alt": "흑구",
+          "caption": "온몸이 새까만 흑색이에요. 빛에 검붉은 기운이 살짝 비치기도 해요."
+        },
+        {
+          "src": "img/jindo-jaegu.webp",
+          "alt": "재구",
+          "caption": "늑대처럼 잿빛의 회색이에요. 등 쪽이 더 짙고 다리는 옅어요."
+        },
+        {
+          "src": "img/jindo-hogu.webp",
+          "alt": "호구",
+          "caption": "노란 바탕에 호랑이 같은 검은 줄무늬가 있어요. 호반·범구라고도 불러요."
+        },
+        {
+          "src": "img/jindo-neunbakyi.webp",
+          "alt": "네눈박이",
+          "caption": "검은 몸에 눈 위 노란 점 두 개가 네 눈처럼 보여요. 턱·가슴·다리도 황색이에요."
+        }
+      ],
+      "text": "진돗개가 사는 전남 진도군은 군 전체가 ‘진도개 보호지구’예요. 법에 따라 진도개를 섬 밖으로 마음대로 데려갈 수 없고, 등록되지 않은 개를 섬에 들이는 것도 제한돼요. 이렇게 혈통을 지켜 1962년 천연기념물이 되었고, 2005년에는 국제애견연맹(FCI) 334번 공인 견종이 되었어요. 그런데 문화유산의 공식 이름은 맞춤법의 ‘진돗개’가 아니라 ‘진도개’랍니다.",
       "link_from": "",
       "sources": [
         {
@@ -16,8 +50,8 @@
           "url": "https://www.jindo.go.kr/home/sub.cs?m=196"
         },
         {
-          "title": "디지털진도문화대전 · 진도의 진도개",
-          "url": "https://jindo.grandculture.net/jindo/toc/GC00501421"
+          "title": "진도군청 · 외모",
+          "url": "https://www.jindo.go.kr/home/sub.cs?m=188"
         },
         {
           "title": "FCI · Korea Jindo Dog (334)",
@@ -28,118 +62,118 @@
     {
       "day": 2,
       "date": "2026-12-06",
-      "word": "울돌목",
-      "text": "진도와 육지(해남) 사이에는 ‘울돌목’이라는 좁은 바다 길목이 있어요. 가장 좁은 곳은 폭이 약 293m인데, 물살이 센 때에는 시속 약 21km(11.5노트)로 흘러요. 해양수산부는 이곳을 우리나라에서 물살이 가장 빠른 곳, 세계에서는 네 번째로 빠른 해역이라고 소개해요. 이름은 ‘울다 + 돌다 + 목’으로, 물이 울고 도는 좁은 길목이라는 뜻이에요. 1597년에는 이순신 장군의 명량해전이 벌어졌고, 2009년에는 이 물살로 전기를 만드는 우리나라 첫 조류발전소가 들어섰어요.",
-      "link_from": "어제 ‘진돗개’에서 이어졌어요 — 진돗개가 사는 섬 진도와 육지 사이엔 물살로 유명한 바다 길목이 있거든요.",
+      "word": "사이시옷",
+      "hero": "img/hero-20261206.webp",
+      "hero_alt": "나무와 잎 사이에, 나뭇가지로 만든 한글 ㅅ이 빛나는 그림",
+      "text": "사이시옷은 두 말이 합쳐질 때 가운데 적어 넣는 ‘ㅅ’이에요. ‘나무’와 ‘잎’이 만나 ‘나뭇잎’이 되는 것이 바로 그 예예요. 재미있게도 ‘나뭇잎’의 발음은 ‘나무입’이 아니라 [나문닙]이랍니다. ‘깻잎’도 [깬닙]으로 읽어요.",
+      "link_from": "어제 ‘진돗개’에서 이어졌어요 — 문화유산 공식 이름은 사이시옷이 없는 ‘진도개’인데, 맞춤법 이름은 ‘진돗개’거든요.",
       "sources": [
         {
-          "title": "한국민족문화대백과사전 · 명량",
-          "url": "https://encykorea.aks.ac.kr/Article/E0018249"
+          "title": "국립국어원 온라인가나다 · 나뭇잎의 발음",
+          "url": "https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=97&pageIndex=1&qna_seq=335182"
         },
         {
-          "title": "해양수산부 보도자료(2018) · 명량(울돌목) 조류",
-          "url": "https://www.mof.go.kr/doc/ko/selectDoc.do?bbsSeq=10&docSeq=23431&menuSeq=971"
-        },
-        {
-          "title": "디지털해남문화대전 · 명량해협",
-          "url": "https://www.grandculture.net/haenam/toc/GC07300029"
-        },
-        {
-          "title": "국토해양부 보도자료(2009) · 진도 울돌목 조류발전소 준공",
-          "url": "https://epts.kdi.re.kr/archive/frwdHist/view2?EPIC_NUM=101298"
+          "title": "국립국어원 온라인가나다 · 사이시옷 발음(표준 발음법 제30항)",
+          "url": "https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=216&pageIndex=1&qna_seq=323292"
         }
       ]
     },
     {
       "day": 3,
       "date": "2026-12-07",
-      "word": "소용돌이",
-      "text": "욕조 마개를 뽑으면 물이 빙글빙글 돌며 빠지죠. 북반구에선 반시계, 남반구에선 시계 방향이라는 이야기, 들어 보셨나요? 지구 자전의 힘(코리올리 효과)은 태풍처럼 아주 크고 오래가는 소용돌이에는 실제로 영향을 줘요. 하지만 욕조나 세면대는 너무 작고 물이 몇 초 만에 빠져서, 물이 들어온 방향·배수구 모양·마개를 뽑는 손길 같은 작은 차이가 방향을 정해요. 그래서 같은 욕조도 어떤 날은 시계, 어떤 날은 반시계로 빠질 수 있답니다. 지구 자전의 영향은 1962년, 아주 조심스럽게 준비한 큰 탱크 실험에서야 확인됐어요.",
-      "link_from": "어제 ‘울돌목’에서 이어졌어요 — 울돌목은 ‘물이 울고 도는 곳’인데, 도는 물의 대표 선수가 소용돌이거든요.",
+      "word": "햇살",
+      "hero": "img/hero-20261207.webp",
+      "hero_alt": "태양에서 지구로 아직 도착 중인 햇살 줄기를, 지구 위 사람이 올려다보는 그림",
+      "text": "우리가 보는 햇살은 지금 막 떠난 빛이 아니에요. 태양에서 지구까지 빛이 오는 데 약 8분 20초가 걸려요. 그래서 하늘을 올려다보면, 여덟 분 전의 태양을 보고 있는 셈이에요. 태양이 지금 꺼진다 해도, 그 사실은 8분이 지나야 우리에게 닿습니다.",
+      "link_from": "어제 ‘사이시옷’에서 이어졌어요 — 사이시옷이 들어가는 말 가운데 ‘햇살’이 있거든요.",
       "sources": [
         {
-          "title": "Live Science · Does water drain in different directions in the Northern and Southern hemispheres?",
-          "url": "https://www.livescience.com/physics-mathematics/does-water-drain-in-different-directions-in-the-northern-and-southern-hemispheres"
+          "title": "NASA Space Place · All About the Sun",
+          "url": "https://spaceplace.nasa.gov/all-about-the-sun/en/"
         },
         {
-          "title": "The Conversation · Debunking the Coriolis effect in your sink",
-          "url": "https://theconversation.com/does-the-direction-water-rotates-down-the-drain-depend-on-which-hemisphere-youre-in-debunking-the-coriolis-effect-in-your-sink-208761"
+          "title": "NASA JPL · Astrodynamic Parameters (light time for 1 au)",
+          "url": "https://ssd.jpl.nasa.gov/astro_par.html"
         }
       ]
     },
     {
       "day": 4,
       "date": "2026-12-08",
-      "word": "지문",
-      "text": "지문은 태어나기 전, 엄마 배 속에서 이미 만들어져요. 태아 약 13주쯤부터 손끝에 능선이 생기기 시작하고, 모양은 크게 소용돌이 모양의 ‘와상문’, 말발굽 모양의 ‘제상문’, 활 모양의 ‘궁상문’ 세 가지로 나뉘어요. 한 번 생긴 지문의 모양은 평생 변하지 않는 것으로 알려져 있어요. 재미있게도 일란성 쌍둥이도 지문은 서로 달라요. 유전자가 같아도 손가락 모양과 피부가 자라는 타이밍의 미세한 차이가 세부 무늬를 바꾸기 때문이에요.",
-      "link_from": "어제 ‘소용돌이’에서 이어졌어요 — 소용돌이 모양이 우리 손끝 지문에도 들어 있거든요.",
+      "word": "해시계",
+      "hero": "img/hero-20261208.webp",
+      "hero_alt": "오목한 무쇠 가마처럼 생긴 조선 해시계 앞에 사람들이 모여 그림자를 읽는 그림",
+      "text": "조선 세종 16년(1434)에 만들어진 해시계 ‘앙부일구(仰釜日晷)’는 하늘을 우러르는 무쇠 가마 모양이에요. 해 그림자가 오목한 판 위를 지나가며 시각을 알려 주고, 가로선으로는 24절기도 읽을 수 있어요. 글을 모르는 백성을 위해 열두 지신을 그림으로 그려, 혜정교와 종묘 앞 길가에 우리나라 첫 공동 시계로 세워졌답니다.",
+      "link_from": "어제 ‘햇살’에서 이어졌어요 — 햇살의 그림자로 시간을 읽던 시계가 있거든요.",
       "sources": [
         {
-          "title": "Science · Why don’t identical twins have the same fingerprints?",
-          "url": "https://www.science.org/content/article/why-don-t-identical-twins-have-same-fingerprints-new-study-provides-clues"
+          "title": "국가유산청 · 앙부일구",
+          "url": "https://digital.khs.go.kr/heri/heriDetail.do?ctptNo=1121108450000&ctptUid=13903520028848000067"
         },
         {
-          "title": "KISTI 과학향기 · 쌍둥이들은 지문도 같을까?",
-          "url": "https://scent.kisti.re.kr/site/main/archive/article/%EC%8C%8D%EB%91%A5%EC%9D%B4%EB%93%A4%EC%9D%80-%EC%A7%80%EB%AC%B8%EB%8F%84-%EA%B0%99%EC%9D%84%EA%B9%8C-%EB%88%88%EC%8D%B9-%ED%84%B8%EC%9D%80-%EC%99%9C-%ED%95%AD%EC%83%81-%EC%9D%BC%EC%A0%95%ED%95%9C-%EA%B8%B8%EC%9D%B4%EC%9D%BC%EA%B9%8C"
+          "title": "세종실록 · 세종 16년 10월 2일 앙부일구 설치",
+          "url": "https://sillok.history.go.kr/id/kda_11610002_004"
         },
         {
-          "title": "한림대강남성심병원 건강백과 · 피문(지문)",
-          "url": "https://kangnam.hallym.or.kr/ptm815.asp?Health_No=395"
+          "title": "한국민족문화대백과사전 · 앙부일구",
+          "url": "https://encykorea.aks.ac.kr/Article/E0035191"
         }
       ]
     },
     {
       "day": 5,
       "date": "2026-12-09",
-      "word": "코알라",
-      "text": "코알라는 하루에 18~22시간을 자요. 유칼립투스 잎은 열량이 적어서 에너지를 아끼려는 거예요. 그런데 이 잠꾸러기의 손끝에는 사람과 거의 똑같은 지문이 있어요. 1990년대 중반 호주 애들레이드 대학 연구에서 현미경으로 봐도 사람 지문과 가리기 어려울 만큼 비슷하다고 밝혀졌고, 영장류가 아닌 동물 중 지문이 있는 건 코알라뿐이라고 알려져 있어요. 다만 범죄 현장에서 코알라 지문이 사람 지문으로 오해받은 사례는 확인된 적이 없대요. 참, 코알라 엄마의 새끼 주머니는 캥거루와 달리 뒷다리 쪽, 아래로 열린답니다.",
-      "link_from": "어제 ‘지문’에서 이어졌어요 — 사람 지문과 가장 비슷하다는 동물이 있거든요.",
+      "word": "솥",
+      "hero": "img/hero-20261209.webp",
+      "hero_alt": "무거운 뚜껑 아래 김이 갇히고, 가마솥 속 밥이 익는 단면 그림",
+      "text": "한국 가마솥의 뚜껑은 몹시 무거워요. 뚜껑이 무거우면 속 수증기가 잘 안 빠져 압력이 올라가고, 물의 끓는점도 100도보다 높아져요. 그래서 밥이 더 잘 익고 맛있어진다는 설명이 있어요. 오늘날 압력솥이 뚜껑을 잠그는 것도, 이 무거운 솥뚜껑과 같은 이치랍니다.",
+      "link_from": "어제 ‘해시계’에서 이어졌어요 — 세종의 앙부일구가 하늘을 우러르는 가마솥 모양이거든요.",
       "sources": [
         {
-          "title": "NOVA(PBS) · Koalas have fingerprints almost identical to ours",
-          "url": "https://www.pbs.org/wgbh/nova/article/koala-fingerprints/"
+          "title": "국가유산진흥원 · 가마솥에 숨겨진 과학",
+          "url": "https://www.kh.or.kr/brd/board/741/L/menu/740?bbIdx=100952&brdType=R"
         },
         {
-          "title": "Snopes · Koala fingerprints and crime scenes",
-          "url": "https://www.snopes.com/fact-check/koala-fingerprints-crime-scene/"
-        },
-        {
-          "title": "San Diego Zoo · Koala",
-          "url": "https://animals.sandiegozoo.org/animals/koala"
+          "title": "국가유산청 · 앙부일구(이름과 가마솥 모양)",
+          "url": "https://digital.khs.go.kr/heri/heriDetail.do?ctptNo=1121108450000&ctptUid=13903520028848000067"
         }
       ]
     },
     {
       "day": 6,
       "date": "2026-12-10",
-      "word": "호주머니",
-      "text": "옷에 달린 ‘호주머니’는 풀어 보면 ‘오랑캐 주머니’라는 말이에요. 국립국어원은 호고추·호떡·호배추·호콩처럼, ‘호(胡)’가 중국에서 들어온 물건 이름에 붙던 글자라고 설명해요. 옛 우리 옷에는 옷에 붙은 주머니가 없었고, 물건은 허리에 따로 차는 ‘주머니’에 넣었다고 해요. 옷에 붙어 있는 낯선 주머니가 들어오면서 ‘호’를 붙여 ‘호주머니’라 불렀다는 설명이 있어요. 그래서 옷에 붙은 것은 호주머니, 따로 차는 것은 주머니로 구별하기도 한답니다.",
-      "link_from": "어제 ‘코알라’에서 이어졌어요 — 코알라의 뒤로 열리는 새끼 주머니에서 우리 옷 주머니로 건너왔어요.",
+      "word": "에펠탑",
+      "hero": "img/hero-20261210.webp",
+      "hero_alt": "철제 에펠탑은 우뚝 서 있고, 주변 박람회 건물은 철거되고 있는 그림",
+      "text": "파리의 에펠탑은 1889년 만국박람회를 위해 철(연철)로 세운 탑이에요. 그런데 처음에는 20년만 서 있기로 한 가설 건축에 가까웠어요. 허가 기한은 1909년 말까지였고, 기한이 끝나면 파리 시에 넘어가 다른 박람회 건물처럼 헐릴 수도 있었답니다.",
+      "link_from": "어제 ‘솥’에서 이어졌어요 — 가마솥도, 더 거대한 어떤 탑도, 철로 만들었거든요.",
       "sources": [
         {
-          "title": "국립국어원 새국어소식 · 양(洋)-, 당(唐)-, 호(胡)-, 왜(倭)-",
-          "url": "https://www.korean.go.kr/nkview/nknews/200507/84_2.html"
+          "title": "Eiffel Tower official · What metal the Eiffel Tower is made of",
+          "url": "https://www.toureiffel.paris/en/news/130-years/what-eiffel-tower-made"
         },
         {
-          "title": "충청투데이 · [낱말속 사연] 호주머니",
-          "url": "https://www.cctoday.co.kr/news/articleView.html?idxno=929654"
+          "title": "Eiffel Tower official · How radio saved the Eiffel Tower",
+          "url": "https://www.toureiffel.paris/en/news/130-years/why-was-eiffel-tower-kept"
         }
       ]
     },
     {
       "day": 7,
       "date": "2026-12-11",
-      "word": "호떡",
-      "text": "호떡의 ‘호’도 어제 그 ‘호(胡)’예요. 호떡은 원래 페르시아에서 시작돼 한나라 때 중국에 들어온 화덕 빵인데, 우리나라에는 1880년대에 화교가 전하면서 퍼졌어요. 1889년 서울에는 광둥 출신 화교가 연 호떡집 ‘푸싱빵집’이 있었고, 1930년 10월에는 전국 화교 호떡집이 1,139곳에 이르렀다고 해요. 지금 길거리에서 파는 흑설탕 호떡은 화교가 들여온 호떡을 한국식으로 바꾼 거예요. 중화권에서는 한국식 호떡을 ‘흑설탕병(黑糖餠)’이라 따로 부른답니다.",
-      "link_from": "어제 ‘호주머니’에서 이어졌어요 — 같은 ‘호(胡)’가 앞에 붙은 먹거리가 있거든요.",
+      "word": "라디오",
+      "hero": "img/hero-20261211.webp",
+      "hero_alt": "해 질 녘 에펠탑에서 라디오 전파가 퍼져 나가는 그림",
+      "text": "에펠탑이 살아남은 이유는, 무선 전신(라디오) 안테나로 쓰였기 때문이에요. 1898년에는 이 탑과 팡테옹 사이에서 모스 부호로 첫 교신이 이루어졌어요. 군사 통신에 쓸모가 커지자, 1910년부터 사용 허가가 70년 더 연장됐답니다. 철거될 뻔한 탑을 남긴 것이 라디오였던 셈이에요.",
+      "link_from": "어제 ‘에펠탑’에서 이어졌어요 — 20년만 서 있기로 한 그 탑을 살아남게 한 것이 라디오거든요.",
       "sources": [
         {
-          "title": "한국민족문화대백과사전 · 호떡",
-          "url": "https://encykorea.aks.ac.kr/Article/E0080068"
+          "title": "Eiffel Tower official · How radio saved the Eiffel Tower",
+          "url": "https://www.toureiffel.paris/en/news/130-years/why-was-eiffel-tower-kept"
         },
         {
-          "title": "국립국어원 새국어소식 · 양(洋)-, 당(唐)-, 호(胡)-, 왜(倭)-",
-          "url": "https://www.korean.go.kr/nkview/nknews/200507/84_2.html"
+          "title": "Eiffel Tower official · The Eiffel Tower and science",
+          "url": "https://www.toureiffel.paris/en/the-monument/eiffel-tower-and-science"
         }
       ]
     }
