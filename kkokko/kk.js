@@ -1,0 +1,169 @@
+/* 매일 꼬꼬상식 — 한마디 앱에 나중에 붙일 수 있게 만든 독립 모듈.
+   - 전역 이름은 KKokko 하나뿐, CSS 클래스는 모두 kk- 로 시작합니다.
+   - 데이터는 entries.json (이 폴더). 오늘(한국 시간) 이후 날짜의 항목은 화면 어디에도 그리지 않습니다.
+   - 경로(hash)는 #kkokko (오늘 카드 + 꼬리 길), #kkokko/N (N일째 이야기). */
+(function (root, factory) {
+  var api = factory();
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else root.KKokko = api;
+})(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+
+  var ROUTE = '#kkokko';
+  var FOLD_AFTER = 12; // 꼬리 길에 처음 보여 줄 마디 수(나머지는 '앞의 N개 더 보기')
+
+  /* 한마디 index.html 의 ymdInSeoul 과 같은 방식(Asia/Seoul 달력 날짜) */
+  function ymdInSeoul(t) {
+    var p = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Seoul', year: 'numeric', month: 'numeric', day: 'numeric' }).formatToParts(t);
+    var g = function (ty) { return +p.find(function (x) { return x.type === ty; }).value; };
+    return [g('year'), g('month'), g('day')];
+  }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function todayStr(now) {
+    var p = ymdInSeoul(now || new Date());
+    return p[0] + '-' + pad(p[1]) + '-' + pad(p[2]);
+  }
+  function dateLabel(str) {
+    var a = str.split('-').map(Number);
+    var dt = new Date(Date.UTC(a[0], a[1] - 1, a[2]));
+    return a[0] + '년 ' + a[1] + '월 ' + a[2] + '일 ' + ['일', '월', '화', '수', '목', '금', '토'][dt.getUTCDay()] + '요일';
+  }
+  function shortDate(str) {
+    var a = str.split('-').map(Number);
+    return a[1] + '월 ' + a[2] + '일';
+  }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function safeUrl(u) { return /^https?:\/\//i.test(u) ? u : '#'; }
+
+  /* 오늘(한국) 이전·당일 항목만 남기고 day 순으로 */
+  function revealed(entries, today) {
+    return (entries || []).filter(function (e) { return e && typeof e.date === 'string' && e.date <= today; })
+      .sort(function (a, b) { return a.day - b.day; });
+  }
+
+  function parseHash(hash) {
+    var h = String(hash || '');
+    if (h === ROUTE || h === ROUTE + '/') return { view: 'home' };
+    var m = /^#kkokko\/(\d+)$/.exec(h);
+    if (m) return { view: 'day', day: +m[1] };
+    return null;
+  }
+  function handles(hash) { return parseHash(hash) !== null; }
+
+  function cardHtml(e, opts) {
+    var paras = String(e.text || '').split(/\n{2,}/).map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('');
+    var link = e.link_from ? '<p class="kk-link"><span class="kk-lab">꼬리</span>' + esc(e.link_from) + '</p>' : '';
+    var srcs = (e.sources || []).map(function (s) {
+      return '<a href="' + esc(safeUrl(s.url)) + '" target="_blank" rel="noopener noreferrer">' + esc(s.title) + '</a>';
+    }).join('<span aria-hidden="true"> · </span>');
+    return '<article class="kk-card' + (opts.isToday ? ' kk-today' : '') + '" data-day="' + e.day + '">' +
+      '<div class="kk-chead"><span class="kk-badge">' + esc(opts.badge) + '</span><span class="kk-no">' + e.day + '일째</span></div>' +
+      '<h3 class="kk-word">' + esc(e.word) + '</h3>' + link +
+      '<div class="kk-text">' + paras + '</div>' +
+      (srcs ? '<div class="kk-src">출처 · ' + srcs + '</div>' : '') +
+      '</article>';
+  }
+
+  function chainHtml(list, cur, opts) {
+    var total = list.length;
+    var fold = !opts.expanded && total > FOLD_AFTER;
+    var from = fold ? total - FOLD_AFTER : 0;
+    var out = '<section class="kk-chain" aria-label="꼬리에 꼬리를 무는 길"><h3 class="kk-chain-title">꼬리에 꼬리를 무는 길</h3>';
+    if (fold) out += '<button type="button" class="kk-more" data-kk-more>앞의 ' + from + '개 더 보기</button>';
+    out += '<ol class="kk-path">';
+    for (var i = from; i < total; i++) {
+      var e = list[i];
+      var side = (e.day % 2 === 1) ? 'kk-left' : 'kk-right';
+      var isCur = e.day === cur.day;
+      out += '<li class="kk-row ' + side + '">';
+      if (isCur) {
+        out += '<a class="kk-node kk-now" href="' + ROUTE + '" data-kk-top aria-current="step"><span class="kk-n">' + e.day + '</span><span class="kk-w">' + esc(e.word) + '</span><span class="kk-here">현재 위치</span></a>';
+      } else {
+        out += '<a class="kk-node kk-past" href="' + ROUTE + '/' + e.day + '"><span class="kk-n">' + e.day + '</span><span class="kk-w">' + esc(e.word) + '</span></a>';
+      }
+      out += '</li>';
+      var nextSide = (e.day % 2 === 1) ? 'kk-arrow-r' : 'kk-arrow-l';
+      out += '<li class="kk-arrow ' + nextSide + '" aria-hidden="true">' + ((e.day % 2 === 1) ? '↘' : '↙') + '</li>';
+    }
+    var nextSideCls = (cur.day % 2 === 1) ? 'kk-right' : 'kk-left';
+    out += '<li class="kk-row ' + nextSideCls + '"><span class="kk-node kk-next" role="img" aria-label="다음 단어는 아직 비밀"><span class="kk-n">?</span><span class="kk-w">' + (opts.isToday ? '내일' : '다음') + '</span></span></li>';
+    out += '</ol>';
+    out += '<p class="kk-note">' + (opts.isToday ? '내일 단어는 내일 0시(한국 시간)에 열려요.' : '다음 이야기는 준비되는 대로 열려요.') + '</p>';
+    out += '</section>';
+    return out;
+  }
+
+  /* 화면 한 장의 HTML 을 만든다. 오늘 이후 항목은 이 함수 어디에서도 쓰이지 않는다. */
+  function render(entries, opts) {
+    opts = opts || {};
+    var today = todayStr(opts.now);
+    var list = revealed(entries, today);
+    var route = parseHash(opts.hash) || { view: 'home' };
+    var title = opts.showTitle === false ? '' : '<h2 class="kk-title">매일 꼬꼬상식<small>꼬리에 꼬리를 무는 상식</small></h2>';
+    var head = '<header class="kk-top">' + title + '<div class="kk-date">' + esc(dateLabel(today)) + '</div></header>';
+    var result = { view: route.view, today: today, count: list.length, redirect: null, html: '' };
+
+    if (!list.length) {
+      result.view = 'empty';
+      result.html = '<div class="kk-root">' + head + '<section class="kk-card"><h3 class="kk-word">곧 시작해요</h3><div class="kk-text"><p>첫 번째 단어가 곧 열려요. 하루에 하나씩, 꼬리에 꼬리를 물고 이어집니다.</p></div></section></div>';
+      return result;
+    }
+    var cur = list[list.length - 1];
+    var isToday = cur.date === today;
+
+    if (route.view === 'day') {
+      var e = list.filter(function (x) { return x.day === route.day; })[0];
+      if (!e) { result.redirect = ROUTE; route = { view: 'home' }; result.view = 'home'; }
+      else {
+        var i = list.indexOf(e);
+        var prev = list[i - 1], next = list[i + 1];
+        var nav = '<nav class="kk-nav">' +
+          (prev ? '<a class="kk-btn" href="' + ROUTE + '/' + prev.day + '">← ' + esc(prev.word) + '</a>' : '<span></span>') +
+          '<a class="kk-btn kk-btn-main" href="' + ROUTE + '">꼬리 길로</a>' +
+          (next ? '<a class="kk-btn" href="' + ROUTE + '/' + next.day + '">' + esc(next.word) + ' →</a>' : '<span></span>') + '</nav>';
+        result.html = '<div class="kk-root">' + head + nav +
+          cardHtml(e, { badge: (e.day === cur.day && isToday) ? '오늘의 단어' : shortDate(e.date) + '의 단어', isToday: e.day === cur.day && isToday }) + nav + '</div>';
+        return result;
+      }
+    }
+    var notice = isToday ? '' : '<p class="kk-notice">오늘 이야기는 아직 준비 중이에요. 가장 최근 이야기를 보여 드려요.</p>';
+    result.html = '<div class="kk-root">' + head + notice +
+      cardHtml(cur, { badge: isToday ? '오늘의 단어' : shortDate(cur.date) + '의 단어', isToday: isToday }) +
+      chainHtml(list, cur, { expanded: !!opts.expanded, isToday: isToday }) + '</div>';
+    return result;
+  }
+
+  /* 화면에 붙인다. host 가 hashchange 때 draw() 를 다시 부르면 된다. */
+  function mount(el, entries, opts) {
+    opts = opts || {};
+    var state = { expanded: false };
+    function currentHash() {
+      if (opts.getHash) return opts.getHash();
+      return typeof location !== 'undefined' ? location.hash : '';
+    }
+    function draw() {
+      var r = render(entries, { now: opts.now ? opts.now() : new Date(), hash: currentHash(), expanded: state.expanded, showTitle: opts.showTitle });
+      if (r.redirect && typeof history !== 'undefined' && history.replaceState) {
+        history.replaceState(null, '', r.redirect);
+        r = render(entries, { now: opts.now ? opts.now() : new Date(), hash: r.redirect, expanded: state.expanded, showTitle: opts.showTitle });
+      }
+      el.innerHTML = r.html;
+      return r;
+    }
+    el.addEventListener('click', function (ev) {
+      var t = ev.target && ev.target.closest ? ev.target.closest('[data-kk-more],[data-kk-top]') : null;
+      if (!t) return;
+      if (t.hasAttribute('data-kk-more')) { state.expanded = true; draw(); ev.preventDefault(); return; }
+      var card = el.querySelector('.kk-card');
+      if (card && card.scrollIntoView) { ev.preventDefault(); card.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    });
+    draw();
+    return { draw: draw };
+  }
+
+  return { ROUTE: ROUTE, FOLD_AFTER: FOLD_AFTER, ymdInSeoul: ymdInSeoul, todayStr: todayStr, dateLabel: dateLabel, revealed: revealed, parseHash: parseHash, handles: handles, render: render, mount: mount };
+});

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:; worker-src 'self'; connect-src 'self';">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f4ecdc">
+<title>매일 꼬꼬상식</title>
+<link rel="icon" href="../favicon.ico" sizes="any"><link rel="apple-touch-icon" href="../apple-touch-icon2.png">
+<link rel="stylesheet" href="kk-standalone.css">
+<link rel="stylesheet" href="kk.css">
+</head>
+<body>
+<header class="kks-header">
+  <div class="kks-brand">매일 꼬꼬상식</div>
+  <a class="kks-back" href="../">← 오늘의 한마디</a>
+</header>
+<main class="kks-main">
+  <div id="kk-root" aria-live="polite"></div>
+  <div class="kks-tools">
+    <button type="button" id="kks-smaller">글자 작게</button>
+    <button type="button" id="kks-bigger">글자 크게</button>
+  </div>
+  <p class="kks-foot">하루에 단어 하나. 다음 단어는 그날이 되어야 알 수 있어요.<br>출처는 카드 아래에 작게 적어 두었어요.</p>
+</main>
+<script src="kk.js"></script>
+<script src="kk-page.js"></script>
+</body>
+</html>
