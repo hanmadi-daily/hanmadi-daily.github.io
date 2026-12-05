@@ -1,5 +1,5 @@
-const CACHE = 'kkokko-20261205c';
-const PRECACHE = ['./', './index.html', './kk.css', './kk-standalone.css', './kk.js', './kk-game.js', './kk-page.js', './entries.json', './game.json'];
+const CACHE = 'kkokko-20261205d';
+const PRECACHE = ['./', './index.html', './kk.css', './kk-standalone.css', './kk.js', './kk-news.js', './kk-game.js', './kk-page.js', './entries.json', './game.json', './news.json'];
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(PRECACHE)).then(() => self.skipWaiting()));

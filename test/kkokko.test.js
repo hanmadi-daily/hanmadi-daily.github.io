@@ -135,7 +135,7 @@ test('standalone page: separate sw scope and cache, CSP, no inline script', () =
   assert.ok(/script-src 'self'/.test(html) && !/<script>[^<]/.test(html));
   const sw = fs.readFileSync(path.join(dir, 'sw.js'), 'utf8');
   assert.match(sw, /const CACHE = 'kkokko-\d{8}[a-z]?'/);
-  for (const f of ['kk.js', 'kk-game.js', 'kk.css', 'kk-standalone.css', 'kk-page.js', 'entries.json', 'game.json']) assert.ok(sw.includes('./' + f), `${f} precached`);
+  for (const f of ['kk.js', 'kk-news.js', 'kk-game.js', 'kk.css', 'kk-standalone.css', 'kk-page.js', 'entries.json', 'game.json', 'news.json']) assert.ok(sw.includes('./' + f), `${f} precached`);
 });
 
 test('hero and gallery: today shows images, future image alts and words stay hidden', () => {
@@ -232,4 +232,84 @@ test('home shows a game slot today, day view and missing tomorrow hide the game'
   const past = KK.render(entries, { now: at('2026-12-06T03:00:00Z'), hash: '#kkokko/1' });
   assert.equal(past.view, 'day');
   assert.ok(!past.html.includes('kk-game-slot'));
+});
+
+
+const News = require(path.join(dir, 'kk-news.js'));
+const newsPath = path.join(dir, 'news.json');
+const news = JSON.parse(fs.readFileSync(newsPath, 'utf8'));
+const newsEntries = Array.isArray(news) ? news : news.entries;
+
+test('news.json: required fields, unique dates, local webp, 2-4 sentences', () => {
+  assert.ok(Array.isArray(newsEntries) && newsEntries.length >= 1);
+  const seen = new Set();
+  for (const e of newsEntries) {
+    for (const k of ['date', 'title', 'body', 'punchline', 'source_name', 'source_url', 'image', 'image_alt']) {
+      assert.ok(e[k] && String(e[k]).trim(), `${e.date} lacks ${k}`);
+    }
+    assert.match(e.date, /^\d{4}-\d{2}-\d{2}$/);
+    assert.ok(!seen.has(e.date), `duplicate news date ${e.date}`);
+    seen.add(e.date);
+    assert.ok(!/\n/.test(e.title) && e.title.length <= 40);
+    assert.ok(!/\n/.test(e.punchline));
+    const bodyN = e.body.trim().split(/(?<=[.!?])\s+/).filter(Boolean).length;
+    assert.ok(bodyN >= 2 && bodyN <= 4, `${e.date} body has ${bodyN} sentences`);
+    assert.equal(e.punchline.trim().split(/(?<=[.!?])\s+/).filter(Boolean).length, 1);
+    assert.match(e.source_url, /^https:\/\//);
+    assert.match(e.image, /^img\/news-\d{8}\.webp$/);
+    assert.ok(fs.existsSync(path.join(dir, e.image)), `missing ${e.image}`);
+  }
+});
+
+test('news pick: today, fallback to latest past, hide future, past day exact only', () => {
+  const sample = [
+    { date: '2026-12-03', title: '지난 일' },
+    { date: '2026-12-05', title: '오늘 일' },
+    { date: '2026-12-07', title: '미래 일' }
+  ];
+  const home = News.pick(sample, { today: '2026-12-05', view: 'home' });
+  assert.equal(home && home.date, '2026-12-05');
+  const fallback = News.pick(sample, { today: '2026-12-06', view: 'home' });
+  assert.equal(fallback && fallback.date, '2026-12-05');
+  const early = News.pick(sample, { today: '2026-12-04', view: 'home' });
+  assert.equal(early && early.date, '2026-12-03');
+  const none = News.pick(sample, { today: '2026-12-01', view: 'home' });
+  assert.equal(none, null);
+  const past = News.pick(sample, { today: '2026-12-06', view: 'day', cardDate: '2026-12-03' });
+  assert.equal(past && past.date, '2026-12-03');
+  const missingDay = News.pick(sample, { today: '2026-12-06', view: 'day', cardDate: '2026-12-04' });
+  assert.equal(missingDay, null);
+  const futureDay = News.pick(sample, { today: '2026-12-05', view: 'day', cardDate: '2026-12-07' });
+  assert.equal(futureDay, null);
+  assert.equal(News.pick({ entries: [] }, { today: '2026-12-05', view: 'home' }), null);
+});
+
+test('news html: today label, source link, image, no future leak; fallback uses that date', () => {
+  const first = newsEntries.find((e) => e.date === '2026-12-05');
+  assert.ok(first);
+  const todayHtml = News.html(first, { today: '2026-12-05' });
+  assert.ok(todayHtml.includes('오늘의 별난 뉴스'));
+  assert.ok(todayHtml.includes('반품 상자를 탄 고양이'));
+  assert.ok(todayHtml.includes('img/news-20261205.webp'));
+  assert.ok(todayHtml.includes('출처:'));
+  assert.ok(todayHtml.includes('UPI'));
+  assert.ok(todayHtml.includes(first.source_url));
+  assert.ok(todayHtml.includes('kk-news-punch'));
+  const fallHtml = News.html(first, { today: '2026-12-06' });
+  assert.ok(fallHtml.includes('12월 5일의 별난 뉴스'));
+  assert.ok(!fallHtml.includes('오늘의 별난 뉴스'));
+  const r = KK.render(entries, { now: at('2026-12-05T03:00:00Z'), hash: '#kkokko' });
+  assert.equal(r.cardDate, '2026-12-05');
+  assert.ok(!r.html.includes('kk-news'), 'news is attached after render, not inside kk.js html');
+  const day = KK.render(entries, { now: at('2026-12-06T03:00:00Z'), hash: '#kkokko/1' });
+  assert.equal(day.view, 'day');
+  assert.equal(day.cardDate, '2026-12-05');
+});
+
+test('standalone page loads the news module', () => {
+  const html = fs.readFileSync(path.join(dir, 'index.html'), 'utf8');
+  assert.ok(html.includes('kk-news.js'));
+  const page = fs.readFileSync(path.join(dir, 'kk-page.js'), 'utf8');
+  assert.ok(page.includes('news.json'));
+  assert.ok(page.includes('KKokkoNews.attach'));
 });

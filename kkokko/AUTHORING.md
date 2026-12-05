@@ -11,7 +11,7 @@
 
 - 주소(단독 페이지): <https://hanmadi-daily.github.io/kkokko/>
 - 위치: 저장소 `hanmadi-daily/hanmadi-daily.github.io` 의 `kkokko/` 폴더
-- 데이터: `kkokko/entries.json`(이야기)와 `kkokko/game.json`(내일 단어 스무고개). 매주 둘 다 늘립니다.
+- 데이터: `kkokko/entries.json`(이야기), `kkokko/game.json`(내일 단어 스무고개), `kkokko/news.json`(오늘의 별난 뉴스). 이야기는 매주, 별난 뉴스는 매일 늘립니다.
 
 ## 폴더
 
@@ -19,15 +19,18 @@
 |---|---|
 | `entries.json` | 날마다 한 항목. 미래 날짜 항목이 들어 있어도 화면은 오늘(한국 시간)까지만 보여 줍니다. |
 | `game.json` | 내일 단어 스무고개. 오늘 날짜를 열쇠로, 실마리(평문)와 정답의 소금 친 SHA-256 해시만 둡니다. 정답 글자는 넣지 않습니다. |
-| `img/` | 대표 그림·갤러리 그림(webp). |
+| `news.json` | 오늘의 별난 뉴스. 날짜별 항목. 화면은 오늘(한국 시간)까지만 보여 줍니다. |
+| `img/` | 대표 그림·갤러리 그림·별난 뉴스 삽화(webp). |
 | `kk.js` | 그리는 모듈(전역 이름 `KKokko` 하나). 오늘 카드 + 꼬리 길 + 지난 날 보기. |
-| `kk-game.js` | 스무고개 모듈(전역 이름 `KKokkoGame`). 오늘 카드 아래에만 붙습니다. |
+| `kk-news.js` | 별난 뉴스 모듈(전역 이름 `KKokkoNews`). 오늘 카드 아래, 스무고개 위에 붙습니다. |
+| `kk-game.js` | 스무고개 모듈(전역 이름 `KKokkoGame`). 오늘 카드(와 별난 뉴스) 아래에만 붙습니다. |
 | `kk.css` | 모듈 CSS. 클래스는 모두 `kk-` 로 시작. 색은 `--kk-*` 토큰, 글자 크기는 `--fz`. |
 | `index.html`, `kk-standalone.css`, `kk-page.js` | 단독 페이지용 껍데기(한마디에 붙일 땐 안 씀). |
 | `sw.js` | 이 페이지 전용 서비스워커(범위 `/kkokko/`, 캐시 이름 `kkokko-…`). |
 | `tools/make_game.mjs` | `tools/game-src.json`(정답·별칭, 저장소에 안 올림)을 읽어 `game.json` 해시를 만듭니다. |
+| `tools/add_news.mjs` | 별난 뉴스 항목 JSON을 검사하고, 새 파일을 주면 `news.json`에 더합니다. |
 | `AUTHORING.md`, `MERGE.md` | 이 문서들. |
-| `../test/kkokko.test.js` | 형식·공개 규칙·스무고개 해시 시험. |
+| `../test/kkokko.test.js` | 형식·공개 규칙·스무고개 해시·별난 뉴스 시험. |
 
 ## entries.json 형식
 
@@ -119,6 +122,63 @@
 
 `game.json`에는 소금(`salt`)과 날짜별 `hints`·`hashes`만 둡니다. 화면용 스크립트는 이 파일만 읽습니다.
 
+
+## 오늘의 별난 뉴스
+
+꼬리물기 사슬·카드·스무고개는 그대로 두고, 오늘 카드 아래(스무고개 위)에 **그날 세계에서 실제로 벌어진 웃긴 일** 한 건을 따로 올립니다. 재미가 하나 더 붙는 칸이며, 사슬 단어와는 연결하지 않습니다.
+
+### 매일 고르는 규칙
+
+1. **진짜로 웃긴 화젯거리 하나.** 동물, 기네스 기록, 엉뚱한 발명, 황당한 법처럼 누가 다치지 않는 소재를 우선합니다.
+2. **최근 소식.** 되도록 최근 3일 안의 일을 고릅니다. 주말·연휴에는 그 주 안의 일로 넓혀도 됩니다.
+3. **사실을 두 곳 이상에서 확인합니다.** 신뢰할 수 있는 언론·통신사여야 하고, 풍자·가짜·확인 안 된 커뮤니티 글은 쓰지 않습니다. 출처가 서로 어긋나는 세부는 빼고 확실한 것만 씁니다.
+4. **웃음의 결.** 따뜻하고, 누군가를 놀리지 않습니다. 비극·부상·범죄 피해자, 정치, 실존 인물의 외모·지역·성별을 웃음거리로 삼지 않습니다. 사람 얼굴은 그리지 않습니다.
+5. **글은 우리 말로.** 기사 문장과 사진을 그대로 가져오지 않습니다. 제목은 짧고 재미나게, 본문은 2~4문장, 한 줄 웃음(`punchline`)은 문장 하나. 쉬운 해요체. 원문 링크를 반드시 달립니다.
+6. **삽화는 우리가 그립니다.** 기사 사진이 아니라 원래 그림 한 장. 화풍은 위 「그림 화풍」과 같습니다(스토리북·잡지, ‘어? 진짜?’). 16:9 webp, 가로 약 1200픽셀. 파일은 `kkokko/img/news-YYYYMMDD.webp`. 로고·상표·글자·실존 인물 얼굴은 넣지 않습니다.
+
+### news.json 형식
+
+```json
+{
+  "entries": [
+    {
+      "date": "2026-12-05",
+      "title": "반품 상자를 탄 고양이",
+      "body": "2~4문장. 쉬운 해요체로 우리 말로 다시 쓴 이야기.",
+      "punchline": "한 줄 웃음.",
+      "source_name": "UPI",
+      "source_url": "https://www.upi.com/Odd_News/…",
+      "image": "img/news-20261205.webp",
+      "image_alt": "그림이 보이는 짧은 설명"
+    }
+  ]
+}
+```
+
+- `date`: `YYYY-MM-DD`(한국 날짜). 하루에 하나. 미래 날짜 항목이 파일에 있어도 화면은 오늘까지만 보여 줍니다.
+- 홈(오늘 화면)에서는 오늘 날짜 항목을 보여 주고, 없으면 **가장 최근 지난 항목**을 그 날짜 이름(예: 「12월 5일의 별난 뉴스」)으로 보여 줍니다. 항목이 하나도 없으면 칸을 숨깁니다.
+- 지난 날 보기(`#kkokko/N`)에서는 **그날 날짜의 뉴스만** 보여 줍니다. 그날에 없으면 숨깁니다.
+- 제목은 40자 이내, 한 줄. `source_url` 은 `https://` 로만. `image` 는 로컬 `img/…webp` 경로.
+
+### 매일 검사하고 올리는 법
+
+1. 최신 `main` 을 받고, 새 가지를 엽니다(`cursor/kkokko-news-YYYYMMDD`).
+2. 화젯거리를 고르고 원문을 두 곳 이상에서 확인한 뒤, 우리 말로 제목·본문·한 줄 웃음을 씁니다.
+3. 삽화를 만들어 `kkokko/img/news-YYYYMMDD.webp` 로 둡니다.
+4. 항목 JSON 파일을 하나 만들고 검사·추가합니다.
+
+```bash
+cd <저장소>
+node kkokko/tools/add_news.mjs path/to/news-YYYYMMDD.json
+# 이미 news.json 에 손으로 넣었다면 검사만:
+node kkokko/tools/add_news.mjs
+node --test test/kkokko.test.js
+```
+
+5. `kkokko/sw.js` 의 `CACHE` 를 바꿉니다(`kkokko-YYYYMMDD`, 같은 날 또 올리면 `b`, `c`…).
+6. 올리는 법은 아래 「올리는 법」과 같습니다. 커밋·PR 제목은 「매일 꼬꼬상식에 별난 뉴스(YYYY-MM-DD)를 더한다」처럼 짧게. 한마디 쪽 파일은 건드리지 않습니다.
+7. 올린 뒤 실제 주소에서 오늘 카드 아래, 스무고개 위에 뉴스 칸이 보이는지, 412px 화면에서도 그림이 잘 드는지 확인합니다.
+
 ## 매주 7일치 더하는 순서
 
 1. 최신 `main` 을 받고, `entries.json` 의 마지막 `day`·`date`·`word`·`link_from` 과 모든 `word` 를 읽는다.
@@ -137,9 +197,10 @@
 cd <저장소>
 git checkout main && git pull --ff-only origin main
 git checkout -b cursor/kkokko-YYYYMMDD
-# entries.json, game.json, img/, sw.js CACHE 수정 후
+# entries.json, game.json, news.json, img/, sw.js CACHE 수정 후
+node kkokko/tools/add_news.mjs
 node --test test/kkokko.test.js
-git add kkokko/entries.json kkokko/game.json kkokko/sw.js kkokko/img
+git add kkokko/entries.json kkokko/game.json kkokko/news.json kkokko/sw.js kkokko/img kkokko/kk-news.js
 git commit -m "매일 꼬꼬상식 N일째~M일째를 더한다"
 git push -u origin cursor/kkokko-YYYYMMDD
 gh pr create --base main --head cursor/kkokko-YYYYMMDD --title "매일 꼬꼬상식 N일째~M일째를 더한다" --body "…"
@@ -159,5 +220,6 @@ gh pr merge <번호> --squash --delete-branch --subject "매일 꼬꼬상식 N�
 - [ ] `link_from` 이 「어제 ‘…’에서 이어졌어요 — …」 꼴이고 1일째만 비어 있다. 고리가 한 줄로 납득된다.
 - [ ] `text` 가 3~6문장(되도록 3~4), 쉬운 해요체, 재미진 어조다. 미래 단어를 말하지 않는다.
 - [ ] 새 날의 스무고개 실마리(6~8개)와 해시를 넣었고, 마지막 날(다음 항목 없음)은 게임을 숨긴다. 실마리에 항목 단어가 없다.
+- [ ] 별난 뉴스를 올리는 날이면: 두 곳 이상에서 확인, 우리 말 2~4문장, 원문 링크, 원래 삽화(`news-YYYYMMDD.webp`), `node kkokko/tools/add_news.mjs` 통과.
 - [ ] `node --test test/kkokko.test.js` 통과. `sw.js` 의 `CACHE` 를 바꿨다.
 - [ ] 한마디 쪽 파일(`index.html`, 루트 `sw.js`, `data/themes/*`)은 건드리지 않았다.
