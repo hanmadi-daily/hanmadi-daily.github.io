@@ -1,0 +1,139 @@
+'use strict';
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+
+const dir = path.join(__dirname, '..', 'kkokko');
+const KK = require(path.join(dir, 'kk.js'));
+const data = JSON.parse(fs.readFileSync(path.join(dir, 'entries.json'), 'utf8'));
+const entries = data.entries;
+const at = iso => new Date(iso); // 모두 UTC 시각으로 적고, 한국 시간으로는 +9시간
+
+function addDay(str) {
+  const a = str.split('-').map(Number);
+  const d = new Date(Date.UTC(a[0], a[1] - 1, a[2] + 1));
+  return d.getUTCFullYear() + '-' + String(d.getUTCMonth() + 1).padStart(2, '0') + '-' + String(d.getUTCDate()).padStart(2, '0');
+}
+
+test('entries: day 1 starts 2026-12-05, days and dates run without gaps', () => {
+  assert.ok(entries.length >= 7);
+  assert.equal(entries[0].day, 1);
+  assert.equal(entries[0].date, '2026-12-05');
+  assert.equal(entries[0].word, '진돗개');
+  entries.forEach((e, i) => {
+    assert.equal(e.day, i + 1);
+    if (i) assert.equal(e.date, addDay(entries[i - 1].date));
+  });
+});
+
+test('entries: required fields, no repeated word, sources with https links', () => {
+  const seen = new Set();
+  for (const e of entries) {
+    for (const k of ['day', 'date', 'word', 'text', 'link_from', 'sources']) assert.ok(k in e, `day ${e.day} lacks ${k}`);
+    const w = e.word.replace(/\s+/g, '');
+    assert.ok(w.length > 0);
+    assert.ok(!seen.has(w), `repeated word ${e.word}`);
+    seen.add(w);
+    assert.ok(Array.isArray(e.sources) && e.sources.length >= 1, `day ${e.day} needs a source`);
+    for (const s of e.sources) {
+      assert.ok(s.title && /^https:\/\//.test(s.url), `day ${e.day} bad source`);
+    }
+  }
+});
+
+test('entries: 3 to 6 sentences, link line on every day but the first', () => {
+  for (const e of entries) {
+    const sentences = e.text.split(/[.!?](?:\s|$)/).filter(s => s.trim()).length;
+    assert.ok(sentences >= 3 && sentences <= 6, `day ${e.day} has ${sentences} sentences`);
+    if (e.day === 1) assert.equal(e.link_from, '');
+    else {
+      const prev = entries[e.day - 2];
+      assert.ok(e.link_from.startsWith(`어제 ‘${prev.word}’에서`), `day ${e.day} link must start with yesterday's word`);
+      assert.ok(!e.link_from.includes('\n'));
+    }
+  }
+});
+
+test('date reveal: only entries up to today (Asia/Seoul) are rendered', () => {
+  const futureWords = entries.slice(1).map(e => e.word);
+  // 한국 2026-12-05 00:00 (= 12-04 15:00 UTC) 부터 12-05 23:59 까지는 1일째만
+  for (const iso of ['2026-12-04T15:00:00Z', '2026-12-05T03:00:00Z', '2026-12-05T14:59:59Z']) {
+    const r = KK.render(entries, { now: at(iso), hash: '#kkokko' });
+    assert.equal(r.today, '2026-12-05');
+    assert.equal(r.count, 1);
+    assert.ok(r.html.includes('진돗개'));
+    assert.ok(r.html.includes('오늘의 단어'));
+    assert.ok(r.html.includes('현재 위치'));
+    assert.ok(r.html.includes('kk-next'), 'dimmed ? node after today');
+    for (const w of futureWords) assert.ok(!r.html.includes(w), `${w} leaked on 12-05`);
+    for (const e of entries.slice(1)) assert.ok(!r.html.includes(e.text.slice(0, 12)), 'future text leaked');
+  }
+  // 12-04 23:59 KST 는 아직 시작 전: 어떤 단어도 보이지 않는다
+  const before = KK.render(entries, { now: at('2026-12-04T14:59:59Z'), hash: '#kkokko' });
+  assert.equal(before.count, 0);
+  assert.equal(before.view, 'empty');
+  for (const e of entries) assert.ok(!before.html.includes(e.word));
+  // 12-06 에는 2일째가 오늘, 1일째는 지난 마디
+  const d2 = KK.render(entries, { now: at('2026-12-05T15:00:00Z'), hash: '#kkokko' });
+  assert.equal(d2.count, 2);
+  assert.ok(d2.html.includes('울돌목') && d2.html.includes('진돗개'));
+  assert.ok(d2.html.includes('href="#kkokko/1"'), 'past node links to its day');
+  assert.ok(!d2.html.includes('소용돌이'));
+});
+
+test('hash routes: day view opens a revealed day, a future or unknown day falls back to home', () => {
+  const now = at('2026-12-06T03:00:00Z');
+  const ok = KK.render(entries, { now, hash: '#kkokko/1' });
+  assert.equal(ok.view, 'day');
+  assert.ok(ok.html.includes('진도개 보호지구'));
+  assert.ok(ok.html.includes('12월 5일의 단어'));
+  const future = KK.render(entries, { now, hash: '#kkokko/3' });
+  assert.equal(future.redirect, '#kkokko');
+  assert.equal(future.view, 'home');
+  assert.ok(!future.html.includes('소용돌이'));
+  assert.equal(KK.parseHash('#kkokko/12').day, 12);
+  assert.equal(KK.parseHash('#themes'), null);
+  assert.equal(KK.handles('#kkokko'), true);
+});
+
+test('if the data runs out, the latest entry is shown with a notice', () => {
+  const r = KK.render(entries, { now: at('2027-03-01T03:00:00Z'), hash: '#kkokko' });
+  assert.ok(r.html.includes('아직 준비 중'));
+  assert.ok(r.html.includes(entries[entries.length - 1].word));
+});
+
+test('long chains fold to the latest nodes until expanded', () => {
+  const many = [];
+  for (let i = 1; i <= 30; i++) many.push({ day: i, date: '2026-12-' + String(i).padStart(2, '0'), word: '단어' + i, text: '가. 나. 다.', link_from: i > 1 ? `어제 ‘단어${i - 1}’에서 이어졌어요` : '', sources: [{ title: 't', url: 'https://example.com' }] });
+  const now = at('2026-12-30T03:00:00Z');
+  const folded = KK.render(many, { now, hash: '#kkokko' });
+  assert.ok(folded.html.includes('앞의 18개 더 보기'));
+  assert.ok(!folded.html.includes('>단어1<'));
+  const open = KK.render(many, { now, hash: '#kkokko', expanded: true });
+  assert.ok(open.html.includes('>단어1<') && !open.html.includes('더 보기'));
+});
+
+test('module stays collision-free: kk- classes only, one global, no 한마디 files touched by name', () => {
+  const css = fs.readFileSync(path.join(dir, 'kk.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+  const classes = css.match(/\.[A-Za-z_][\w-]*/g) || [];
+  assert.ok(classes.length > 10);
+  for (const c of classes) assert.ok(c.startsWith('.kk-'), `class ${c} is not prefixed`);
+  const js = fs.readFileSync(path.join(dir, 'kk.js'), 'utf8');
+  assert.ok(!/\bwindow\.[A-Za-z]/.test(js), 'kk.js must not touch other window globals');
+  const html = KK.render(entries, { now: at('2026-12-11T03:00:00Z'), hash: '#kkokko' }).html;
+  for (const m of html.matchAll(/class="([^"]+)"/g)) for (const c of m[1].split(/\s+/)) assert.ok(c.startsWith('kk-'), `rendered class ${c}`);
+});
+
+test('ymdInSeoul follows the Korea civil date', () => {
+  assert.deepEqual(KK.ymdInSeoul(at('2026-12-05T14:59:59Z')), [2026, 12, 5]);
+  assert.deepEqual(KK.ymdInSeoul(at('2026-12-05T15:00:00Z')), [2026, 12, 6]);
+});
+
+test('standalone page: separate sw scope and cache, CSP, no inline script', () => {
+  const html = fs.readFileSync(path.join(dir, 'index.html'), 'utf8');
+  assert.ok(/script-src 'self'/.test(html) && !/<script>[^<]/.test(html));
+  const sw = fs.readFileSync(path.join(dir, 'sw.js'), 'utf8');
+  assert.match(sw, /const CACHE = 'kkokko-\d{8}[a-z]?'/);
+  for (const f of ['kk.js', 'kk.css', 'kk-standalone.css', 'kk-page.js', 'entries.json']) assert.ok(sw.includes('./' + f), `${f} precached`);
+});
