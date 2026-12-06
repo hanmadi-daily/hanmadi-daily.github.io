@@ -121,6 +121,67 @@
           "source_url": "https://valtioneuvosto.fi/en/-/one-hundred-years-since-declaration-of-independence"
         }
       ]
+    },
+    {
+      "date": "2026-12-07",
+      "korea": [
+        {
+          "year": 503,
+          "era": "삼국",
+          "approx": true,
+          "lunar": "음력 10월",
+          "text": "신하들의 건의로 사라·사로 등 여러 이름으로 불리던 나라 이름을 ‘신라’로 정하고, 임금에게 ‘신라국왕’이라는 칭호를 올렸어요. ‘신’은 덕업이 날로 새로워진다, ‘라’는 사방을 망라한다는 뜻이라고 풀었지요.",
+          "source_url": "https://db.history.go.kr/ancient/level.do?levelId=sg_004_0020_0060"
+        },
+        {
+          "year": 1254,
+          "era": "고려",
+          "approx": true,
+          "lunar": "음력 10월 19일",
+          "text": "몽골 장수 차라대(쟈릴타이)가 상주산성을 치자, 황령사 승려 홍지가 적의 제4관인을 활로 쏘아 죽였어요. 죽은 군사가 절반을 넘자 몽골군은 포위를 풀고 물러났지요.",
+          "source_url": "https://db.history.go.kr/id/kr_024_0040_0110_0020"
+        },
+        {
+          "year": 1394,
+          "era": "조선",
+          "approx": true,
+          "lunar": "음력 10월 28일",
+          "text": "태조가 새 도읍 한양에 이르러, 옛 한양부의 객사를 임시 궁궐(이궁)로 삼았어요. 사흘 전 실록에는 ‘한양으로 서울을 옮기었다’는 기록이 있어요.",
+          "source_url": "https://sillok.history.go.kr/id/kaa_10310028_001"
+        },
+        {
+          "year": 1894,
+          "era": "조선",
+          "approx": false,
+          "lunar": "음력 11월 11일",
+          "text": "공주 우금치에서 관군·일본군과 싸우던 동학농민군이 이날 오후 노성·논산 쪽으로 완전히 물러났어요. 공주를 거쳐 서울로 올라가려던 농민군의 길이 여기서 막혔지요.",
+          "source_url": "https://encykorea.aks.ac.kr/Article/E0039816"
+        },
+        {
+          "year": 1964,
+          "era": "근현대",
+          "approx": false,
+          "text": "서울 전기 중학교 입시 자연 18번에 ‘엿기름 대신 넣어도 좋은 것’을 묻는 문제가 나와, 무즙도 정답이냐를 두고 큰 논란이 시작됐어요. 이 일과 뒤이은 입시 파동이 출제 방식 논의를 불러, 1969학년도부터 서울에서 무시험 추첨 진학이 채택됐어요.",
+          "source_url": "https://encykorea.aks.ac.kr/Article/E0076178"
+        }
+      ],
+      "world": [
+        {
+          "year": 1949,
+          "text": "전세가 기울던 중화민국의 행정원이 쓰촨성 청두에서 회의를 열고, 정부를 타이베이로 옮기기로 결의했어요. 이틀 뒤부터 행정원은 타이베이에서 일을 보기 시작했지요.",
+          "source_url": "https://www.ey.gov.tw/Page/4EC2394BE4EE9DD0/596df27a-de95-4c99-8786-1770984cdd24"
+        },
+        {
+          "year": 1970,
+          "text": "서독 총리 빌리 브란트가 바르샤바 게토 영웅 기념비 앞에서 화환의 리본을 바로잡은 뒤 무릎을 꿇었어요. 나치 시대의 죄에 용서를 구한 이 몸짓은 그의 동방정책을 상징하는 장면으로 남았어요.",
+          "source_url": "https://www.dhm.de/journal/en/post/the-warsaw-genuflection-willy-brandts-historic-gesture"
+        },
+        {
+          "year": 1972,
+          "text": "달로 가던 아폴로 17호 승무원이 지중해에서 남극 얼음판까지 담긴 둥근 지구를 사진에 담았어요. 아폴로 궤도로 남극 얼음판을 처음 찍을 수 있었던 이 사진이 ‘블루 마블’이에요.",
+          "source_url": "https://science.nasa.gov/earth/earth-observatory/the-blue-marble-from-apollo-17-1133/"
+        }
+      ]
     }
   ]
 }
