@@ -182,6 +182,66 @@
           "source_url": "https://science.nasa.gov/earth/earth-observatory/the-blue-marble-from-apollo-17-1133/"
         }
       ]
+    },
+    {
+      "date": "2026-12-08",
+      "korea": [
+        {
+          "year": 668,
+          "era": "삼국",
+          "approx": true,
+          "lunar": "음력 10월 22일",
+          "text": "고구려를 무너뜨린 뒤 문무왕이 공을 따져 장수들의 관등을 올려 주었어요. 김유신은 이때 대각간보다도 높은 ‘태대각간’을 받았는데, 이 관등을 내린 첫 사례였어요.",
+          "source_url": "https://db.history.go.kr/id/sg_006r_0020_0840"
+        },
+        {
+          "year": 918,
+          "era": "고려",
+          "approx": true,
+          "lunar": "음력 11월",
+          "text": "고려를 세운 그해 11월, 태조 왕건이 처음으로 팔관회를 열고 의봉루에 나가 지켜보았어요. 이때부터 팔관회를 해마다 여는 것을 상례로 삼았지요.",
+          "source_url": "https://db.history.go.kr/id/kr_001r_0020_0060_0010"
+        },
+        {
+          "year": 1791,
+          "era": "조선",
+          "approx": false,
+          "lunar": "음력 11월 13일",
+          "text": "천주교 가르침을 따라 제사를 폐하고 신주를 불태운 진산의 선비 윤지충과 외종형 권상연이 전주 남문 밖에서 처형됐어요. 신해박해라 불리는 이 일의 순교 터는 지금 전주 전동성당 성지로 기려져요.",
+          "source_url": "https://cbck.or.kr/koreanmartyrs/124-Martyrs/1"
+        },
+        {
+          "year": 1981,
+          "era": "근현대",
+          "approx": false,
+          "text": "목포와 영암 사이 영산강 하구를 가로막는 하굿둑이 1978년 1월에 첫 삽을 뜬 뒤 준공됐어요. 농업용수를 넉넉히 얻고 강물 범람 피해가 줄었으며, 둑 위로 난 길이 목포와 영암을 이어 주었어요.",
+          "source_url": "https://encykorea.aks.ac.kr/Article/E0037416"
+        },
+        {
+          "year": 2013,
+          "era": "근현대",
+          "approx": false,
+          "text": "중국이 이어도를 넣은 방공식별구역을 일방적으로 선포한 지 보름 만에, 정부가 이어도 수역과 마라도·홍도 남쪽 상공까지 넣은 새 한국방공식별구역(KADIZ)을 선포했어요. 한국전쟁 중이던 1951년 미 태평양공군이 정한 구역을 62년 만에 고친 것이었어요.",
+          "source_url": "https://www.yna.co.kr/view/AKR20131208038000043"
+        }
+      ],
+      "world": [
+        {
+          "year": 1941,
+          "text": "일본이 미국과 영국에 선전 포고하는 조서를 내리면서, 1945년 8월 15일까지 이어지는 태평양전쟁이 시작됐어요.",
+          "source_url": "https://www.archives.go.jp/ayumi/kobetsu/s16_1941_03.html"
+        },
+        {
+          "year": 1987,
+          "text": "미국 레이건 대통령과 소련 고르바초프 서기장이 사거리 500–5,500km의 지상 발사 미사일을 모두 없애기로 한 중거리핵전력(INF) 조약에 서명했어요. 두 강대국이 핵무기 한 종류를 통째로 없애기로 합의한 첫 조약이었어요.",
+          "source_url": "https://www.armscontrol.org/factsheets/intermediate-range-nuclear-forces-inf-treaty-glance"
+        },
+        {
+          "year": 1991,
+          "text": "러시아·우크라이나·벨라루스 세 공화국의 지도자가 벨라베자 협정을 발표해, 소련을 해체하고 느슨한 연합체인 독립국가연합(CIS)으로 잇겠다고 선언했어요.",
+          "source_url": "https://archive.nytimes.com/learning.blogs.nytimes.com/2011/12/08/dec-8-1991-soviet-republics-declare-end-of-soviet-union/"
+        }
+      ]
     }
   ]
 }
