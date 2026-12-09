@@ -8,6 +8,15 @@
       "diagram_alt": "세로로 선 A4 종이를 긴 쪽 한가운데 점선에서 반으로 접으면, 가로로 누운 A5가 되고 두 종이의 가로세로 비가 모두 1 : √2인 그림",
       "source_name": "Heidelberg Laureate Foundation · Why A4?",
       "source_url": "https://www.newsroom.hlf-foundation.org/blog/article/why-a4-the-mathematical-beauty-of-paper-size/"
+    },
+    {
+      "date": "2026-12-10",
+      "title": "신용카드는 황금비일까? 거의요",
+      "body": "신용카드·체크카드와 신분증 대부분은 국제 규격 ID-1을 따라 가로 85.60mm, 세로 53.98mm예요. 가로를 세로로 나누면 약 1.59로, 황금비(약 1.618)에 꽤 가깝지만 같지는 않아요. 황금비라면 가로가 1.7mm쯤 더 길어야 해요. 이 규격은 처음에 인치 단위로 설계됐대요.",
+      "diagram": "img/math-20261210.webp",
+      "diagram_alt": "가로 85.60mm, 세로 53.98mm 카드 위에 같은 높이의 황금비 직사각형 점선을 겹쳐, 오른쪽 끝에 약 1.7mm 차이가 나는 것을 확대해 보여 주는 그림",
+      "source_name": "Wikipedia · ISO/IEC 7810",
+      "source_url": "https://en.wikipedia.org/wiki/ISO/IEC_7810"
     }
   ]
 }

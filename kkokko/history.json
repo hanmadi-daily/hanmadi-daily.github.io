@@ -295,6 +295,66 @@
           "source_url": "https://www.wired.com/2010/12/1209computer-mouse-mother-of-all-demos/"
         }
       ]
+    },
+    {
+      "date": "2026-12-10",
+      "korea": [
+        {
+          "year": 172,
+          "era": "삼국",
+          "approx": true,
+          "lunar": "음력 11월",
+          "text": "한나라 대군이 쳐들어오자 고구려 명림답부가 '성을 굳게 지키고 들을 비워 두면 적은 한 달을 못 버티고 굶주려 돌아간다'고 했어요. 그 말대로 굶주린 한군이 물러날 때 수천 기병으로 뒤쫓아 좌원에서 크게 이겼어요.",
+          "source_url": "https://db.history.go.kr/ancient/level.do?levelId=sg_016_0020_0070"
+        },
+        {
+          "year": 1361,
+          "era": "고려",
+          "approx": true,
+          "lunar": "음력 11월 14일",
+          "text": "고려에 쳐들어온 홍건적과 싸우던 이성계가 홍건적 왕원수 이하 100여 명의 목을 베고 1명을 사로잡아 바쳤어요. 조선 때 엮은 고려사는 이 장수를 '우리 태조'라고 적어 두었어요.",
+          "source_url": "https://db.history.go.kr/id/kr_039r_0060_0110_0080"
+        },
+        {
+          "year": 1801,
+          "era": "조선",
+          "approx": false,
+          "lunar": "음력 11월 5일",
+          "text": "서양 배를 불러 천주교를 펴려 한 백서를 쓴 황사영이 대역죄로 처형됐어요. 이 사건으로 장기에 귀양 가 있던 정약용은 강진으로, 형 정약전은 흑산도로 귀양지가 옮겨졌어요.",
+          "source_url": "https://sillok.history.go.kr/id/kwa_10111005_002"
+        },
+        {
+          "year": 1922,
+          "era": "근현대",
+          "approx": false,
+          "text": "비행사 안창남이 동아일보 초청 고국 방문 비행에서 금강호를 타고 서울 장안을 한 바퀴 돌고, 여의도 상공에서 묘기 비행을 보여 줬어요. 이 비행을 보려고 여의도에 5만여 명이 모였어요.",
+          "source_url": "https://encykorea.aks.ac.kr/Article/E0035048"
+        },
+        {
+          "year": 2000,
+          "era": "근현대",
+          "approx": false,
+          "text": "김대중 대통령이 노르웨이 오슬로에서 노벨 평화상을 받았어요. 한국과 동아시아의 민주주의·인권, 그리고 북한과의 평화와 화해를 위해 애쓴 공로였어요.",
+          "source_url": "https://www.nobelprize.org/prizes/peace/2000/ceremony-speech/"
+        }
+      ],
+      "world": [
+        {
+          "year": 1901,
+          "text": "첫 노벨상 시상식이 열렸어요. 날짜를 12월 10일로 잡은 것은 알프레드 노벨이 세상을 떠난 날이기 때문인데, 그 뒤로 노벨상은 해마다 이날 시상해요.",
+          "source_url": "https://www.nobelprize.org/nobel-prize-award-ceremonies/"
+        },
+        {
+          "year": 1931,
+          "text": "국제연맹 이사회가 만주 사태를 현지에서 살펴볼 5인 조사 위원회를 보내기로 만장일치로 결의했어요. 조사단을 보내자고 먼저 제안한 쪽은 일본이었고, 이 위원회가 뒷날 리튼 조사단이에요.",
+          "source_url": "https://en.wikisource.org/wiki/Report_of_the_Commission_of_Enquiry/Introduction"
+        },
+        {
+          "year": 1948,
+          "text": "유엔 총회가 파리에서 세계인권선언을 선포했어요. 모든 사람이 누려야 할 기본 인권을 처음으로 정리한 문서로, 지금은 500개가 넘는 언어로 옮겨져 있어요.",
+          "source_url": "https://www.un.org/en/about-us/universal-declaration-of-human-rights"
+        }
+      ]
     }
   ]
 }
