@@ -173,7 +173,8 @@ test('game.json: hashes match the next day word, and no entry word appears in pl
   }
   assert.ok(game.salt && typeof game.salt === 'string');
   assert.ok(game.days && typeof game.days === 'object');
-  assert.ok(!game.days['2026-12-11'], 'last day with no next entry should have no game');
+  const lastEntryDate = entries.map((e) => e.date).sort().slice(-1)[0];
+  assert.ok(!game.days[lastEntryDate], `last day ${lastEntryDate} with no next entry should have no game`);
 
   const byDate = new Map(entries.map((e) => [e.date, e]));
   const dates = Object.keys(game.days).sort();
@@ -471,4 +472,109 @@ test('add_history.mjs validates the committed file and rejects a bad entry', asy
   fs.unlinkSync(tmp);
   assert.notEqual(bad.status, 0);
   assert.match(bad.stderr, /3~5|1900/);
+});
+
+const MathMod = require(path.join(dir, 'kk-math.js'));
+const mathPath = path.join(dir, 'math.json');
+const math = JSON.parse(fs.readFileSync(mathPath, 'utf8'));
+const mathEntries = Array.isArray(math) ? math : math.entries;
+
+test('math.json: required fields, unique dates and titles, local webp diagram, 2-4 sentences', () => {
+  assert.ok(Array.isArray(mathEntries) && mathEntries.length >= 1);
+  const seen = new Set();
+  const titles = new Set();
+  for (const e of mathEntries) {
+    for (const k of ['date', 'title', 'body', 'diagram', 'diagram_alt', 'source_name', 'source_url']) {
+      assert.ok(String(e[k] || '').trim(), `${e.date} missing ${k}`);
+    }
+    assert.match(e.date, /^\d{4}-\d{2}-\d{2}$/);
+    assert.ok(!seen.has(e.date), `duplicate math date ${e.date}`);
+    seen.add(e.date);
+    const t = String(e.title).replace(/\s+/g, '');
+    assert.ok(!titles.has(t), `duplicate math title ${e.title}`);
+    titles.add(t);
+    assert.ok(e.title.length <= 40);
+    const n = String(e.body).trim().split(/(?<=[.!?])\s+/).filter(Boolean).length;
+    assert.ok(n >= 2 && n <= 4, `${e.date} math body has ${n} sentences`);
+    assert.match(e.source_url, /^https:\/\//);
+    assert.match(e.diagram, /^img\/math-\d{8}\.webp$/);
+    assert.ok(fs.existsSync(path.join(dir, e.diagram)), `${e.diagram} exists`);
+  }
+});
+
+test('math pick: today, fallback to latest past, hide future, past day exact only', () => {
+  const sample = [
+    { date: '2026-12-09' },
+    { date: '2026-12-11' },
+    { date: '2026-12-12' }
+  ];
+  assert.equal(MathMod.pick(sample, { today: '2026-12-09', view: 'home' }).date, '2026-12-09');
+  assert.equal(MathMod.pick(sample, { today: '2026-12-10', view: 'home' }).date, '2026-12-09');
+  assert.equal(MathMod.pick(sample, { today: '2026-12-08', view: 'home' }), null);
+  assert.equal(MathMod.pick(sample, { today: '2026-12-12', view: 'day', cardDate: '2026-12-11' }).date, '2026-12-11');
+  assert.equal(MathMod.pick(sample, { today: '2026-12-12', view: 'day', cardDate: '2026-12-10' }), null);
+  assert.equal(MathMod.pick(sample, { today: '2026-12-10', view: 'day', cardDate: '2026-12-11' }), null);
+});
+
+test('math html: label, title, diagram, source; fallback label; escapes', () => {
+  const first = mathEntries.find((e) => e.date === '2026-12-09');
+  assert.ok(first);
+  const h = MathMod.html(first, { today: '2026-12-09' });
+  assert.ok(h.includes('오늘의 수학 상식'));
+  assert.ok(h.includes('id="kk-math"'));
+  assert.ok(h.includes('img/math-20261209.webp'));
+  assert.ok(h.includes(first.title));
+  assert.ok(h.includes(first.source_url));
+  const f = MathMod.html(first, { today: '2026-12-10' });
+  assert.ok(f.includes('12월 9일의 수학 상식'));
+  assert.ok(!f.includes('오늘의 수학 상식'));
+  const x = MathMod.html({ date: '2026-12-09', title: '<b>x</b>', body: 'a. b.', source_url: 'javascript:alert(1)' }, { today: '2026-12-09' });
+  assert.ok(!x.includes('<b>x</b>'));
+  assert.ok(!x.includes('javascript:'));
+  const r = KK.render(entries, { now: at('2026-12-09T03:00:00Z'), hash: '#kkokko' });
+  assert.ok(!r.html.includes('kk-math'), 'math is attached after render, not inside kk.js html');
+});
+
+test('standalone page loads the math module below 소사, with top jump link and matching typography', () => {
+  const page = fs.readFileSync(path.join(dir, 'index.html'), 'utf8');
+  assert.ok(page.includes('kk-math.js'));
+  assert.ok(page.indexOf('kk-history.js') < page.indexOf('kk-math.js'));
+  assert.ok(page.includes('오늘의 수학 상식 →'));
+  assert.match(page, /kks-math-jump[^>]*\bhidden\b/);
+  assert.ok(page.indexOf('kks-history-jump') < page.indexOf('kks-math-jump'), 'math jump after 소사 jump');
+  const boot = fs.readFileSync(path.join(dir, 'kk-page.js'), 'utf8');
+  assert.ok(boot.includes('math.json'));
+  assert.ok(boot.includes('KKokkoMath.attach'));
+  assert.ok(boot.indexOf('KKokkoHistory.attach') < boot.indexOf('KKokkoMath.attach'));
+  const shell = fs.readFileSync(path.join(dir, 'kk-standalone.css'), 'utf8');
+  assert.match(shell, /\.kks-back,[^{]*\.kks-math-jump\{[^}]*font-size:16px/);
+  const css = fs.readFileSync(path.join(dir, 'kk.css'), 'utf8');
+  assert.match(css, /\.kk-math-text p\{[^}]*font-size:calc\(20px\*var\(--fz,1\)\)/);
+  assert.match(css, /\.kk-math\{[^}]*scroll-margin-top/);
+  const mod = fs.readFileSync(path.join(dir, 'kk-math.js'), 'utf8');
+  assert.ok(mod.includes("el.querySelector('.kk-history')"), 'math is placed after 소사');
+  const sw = fs.readFileSync(path.join(dir, 'sw.js'), 'utf8');
+  assert.ok(sw.includes('./kk-math.js') && sw.includes('./math.json'));
+});
+
+test('add_math.mjs validates the committed file and rejects a bad entry', () => {
+  const { spawnSync } = require('node:child_process');
+  const ok = spawnSync(process.execPath, [path.join(dir, 'tools', 'add_math.mjs')], { encoding: 'utf8' });
+  assert.equal(ok.status, 0, ok.stderr || ok.stdout);
+  assert.match(ok.stdout, /통과/);
+  const tmp = path.join(__dirname, 'fixtures', 'math-bad.json');
+  fs.mkdirSync(path.dirname(tmp), { recursive: true });
+  fs.writeFileSync(tmp, JSON.stringify({
+    date: '2026-12-10',
+    title: '한 문장뿐인 수학',
+    body: '한 문장만 있어요.',
+    diagram: 'img/math-20261210.webp',
+    diagram_alt: '그림',
+    source_name: '예시',
+    source_url: 'https://example.com'
+  }));
+  const bad = spawnSync(process.execPath, [path.join(dir, 'tools', 'add_math.mjs'), tmp], { encoding: 'utf8' });
+  fs.unlinkSync(tmp);
+  assert.notEqual(bad.status, 0);
+  assert.match(bad.stderr, /2~4|그림 파일/);
 });
