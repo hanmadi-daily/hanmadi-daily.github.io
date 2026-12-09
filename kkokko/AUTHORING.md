@@ -11,7 +11,7 @@
 
 - 주소(단독 페이지): <https://hanmadi-daily.github.io/kkokko/>
 - 위치: 저장소 `hanmadi-daily/hanmadi-daily.github.io` 의 `kkokko/` 폴더
-- 데이터: `kkokko/entries.json`(이야기), `kkokko/game.json`(내일 단어 스무고개), `kkokko/news.json`(오늘의 별난 뉴스), `kkokko/history.json`(오늘의 소사). 이야기는 매주, 별난 뉴스와 소사는 매일 늘립니다.
+- 데이터: `kkokko/entries.json`(이야기), `kkokko/game.json`(내일 단어 스무고개), `kkokko/news.json`(오늘의 별난 뉴스), `kkokko/history.json`(오늘의 소사), `kkokko/math.json`(오늘의 수학 상식). 이야기는 매주, 별난 뉴스·소사·수학 상식은 매일 늘립니다.
 
 ## 폴더
 
@@ -21,10 +21,12 @@
 | `game.json` | 내일 단어 스무고개. 오늘 날짜를 열쇠로, 실마리(평문)와 정답의 소금 친 SHA-256 해시만 둡니다. 정답 글자는 넣지 않습니다. |
 | `news.json` | 오늘의 별난 뉴스. 날짜별 항목. 화면은 오늘(한국 시간)까지만 보여 줍니다. |
 | `history.json` | 오늘의 소사. 날짜별 우리 역사·세계 항목. 화면은 오늘(한국 시간)까지만 보여 줍니다. |
-| `img/` | 대표 그림·갤러리 그림·별난 뉴스 삽화(webp). |
+| `math.json` | 오늘의 수학 상식. 날짜별 항목(제목·본문·그림·출처). 화면은 오늘(한국 시간)까지만 보여 줍니다. |
+| `img/` | 대표 그림·갤러리 그림·별난 뉴스 삽화·수학 상식 그림(webp). |
 | `kk.js` | 그리는 모듈(전역 이름 `KKokko` 하나). 오늘 카드 + 꼬리 길 + 지난 날 보기. |
 | `kk-news.js` | 별난 뉴스 모듈(전역 이름 `KKokkoNews`). 오늘 카드 아래, 스무고개 위에 붙습니다. |
 | `kk-history.js` | 소사 모듈(전역 이름 `KKokkoHistory`). 별난 뉴스 아래, 스무고개 위에 붙습니다. |
+| `kk-math.js` | 수학 상식 모듈(전역 이름 `KKokkoMath`). 오늘의 소사 바로 아래, 스무고개 위에 붙습니다. |
 | `kk-game.js` | 스무고개 모듈(전역 이름 `KKokkoGame`). 오늘 카드(와 별난 뉴스·소사) 아래에만 붙습니다. |
 | `kk.css` | 모듈 CSS. 클래스는 모두 `kk-` 로 시작. 색은 `--kk-*` 토큰, 글자 크기는 `--fz`. |
 | `index.html`, `kk-standalone.css`, `kk-page.js` | 단독 페이지용 껍데기(한마디에 붙일 땐 안 씀). |
@@ -32,8 +34,9 @@
 | `tools/make_game.mjs` | `tools/game-src.json`(정답·별칭, 저장소에 안 올림)을 읽어 `game.json` 해시를 만듭니다. |
 | `tools/add_news.mjs` | 별난 뉴스 항목 JSON을 검사하고, 새 파일을 주면 `news.json`에 더합니다. |
 | `tools/add_history.mjs` | 소사 항목 JSON을 검사하고, 새 파일을 주면 `history.json`에 더합니다. |
+| `tools/add_math.mjs` | 수학 상식 항목 JSON을 검사하고, 새 파일을 주면 `math.json`에 더합니다. 날짜·제목 반복도 막습니다. |
 | `AUTHORING.md`, `MERGE.md` | 이 문서들. |
-| `../test/kkokko.test.js` | 형식·공개 규칙·스무고개 해시·별난 뉴스·소사 시험. |
+| `../test/kkokko.test.js` | 형식·공개 규칙·스무고개 해시·별난 뉴스·소사·수학 상식 시험. |
 
 ## entries.json 형식
 
@@ -252,6 +255,55 @@ node --test test/kkokko.test.js
 5. 올리는 법은 아래 「올리는 법」과 같습니다. 커밋·PR 제목은 「매일 꼬꼬상식에 오늘의 소사(YYYY-MM-DD)를 더한다」처럼 짧게. 한마디 쪽 파일과 사슬·카드·스무고개·별난 뉴스 파일은 건드리지 않습니다.
 6. 올린 뒤 실제 주소에서 별난 뉴스 아래, 스무고개 위에 소사 칸이 보이는지, 412px 화면에서도 글이 잘 읽히는지 확인합니다.
 
+## 오늘의 수학 상식
+
+꼬리물기 사슬·카드·스무고개·별난 뉴스·소사는 그대로 두고, **오늘의 소사 바로 아래**(스무고개 위)에 하루에 하나씩 **생활 속 재미있는 수학**을 올립니다. 쌤이 2026-12-09에 새로 두자고 한 칸이며, 사슬 단어와는 연결하지 않습니다.
+
+### 매일 고르는 규칙
+
+1. **생활 속 수학.** 생일 문제, 종이를 42번 접으면 달까지, A4 비율 √2, 벌집 육각형처럼 일상에서 만나는 수학을 고릅니다.
+2. **비율과 수열을 즐겨 씁니다.** 쌤이 좋아하는 결(2026-12-09): 황금비·피보나치, A4의 √2, 화면 비율 16:9·16:10이 왜 그렇게 정해졌는지, 신용카드 비율 같은 **생활 속 비율과 수열**. 공식 나열이나 교과서 풀이가 아니라 「어, 그래서?」 하고 이야기가 되는 상식으로 씁니다.
+3. **속설은 속설이라고.** 「모니터를 황금비로 만들었다」처럼 널리 퍼진 말은 출처가 확인해 줄 때만 사실로 씁니다. 확인되지 않으면 **속설과 실제**를 나누어 씁니다(예: A4는 황금비가 아니라 √2).
+4. **반복 금지.** 앞선 날 `math.json` 의 제목·주제와 겹치지 않게 고릅니다. 검사 도구가 같은 제목을 막습니다.
+5. **글은 우리 말로.** 본문 2~4문장, 쉬운 해요체. 모든 사실은 웹에서 확인한 출처 URL을 답니다.
+6. **그림은 간단한 원래 그림 한 장.** 그날의 수학 포인트를 한눈에 보여 주는 도식(비율 비교, 접기, 늘어나는 칸 등). 16:9 webp, 가로 약 1200픽셀. 파일은 `kkokko/img/math-YYYYMMDD.webp`. 그림 속 글자는 숫자·치수처럼 꼭 필요한 것만.
+
+### math.json 형식
+
+```json
+{
+  "entries": [
+    {
+      "date": "2026-12-09",
+      "title": "짧은 제목(40자 이내)",
+      "body": "2~4문장. 쉬운 해요체.",
+      "diagram": "img/math-20261209.webp",
+      "diagram_alt": "그림이 보이는 짧은 설명",
+      "source_name": "기관 · 글 제목",
+      "source_url": "https://…"
+    }
+  ]
+}
+```
+
+- `date`: `YYYY-MM-DD`(한국 날짜). 하루에 하나.
+- 홈(오늘 화면)에서는 오늘 날짜 항목을 보여 주고, 없으면 **가장 최근 지난 항목**을 그 날짜 이름(예: 「12월 9일의 수학 상식」)으로 보여 줍니다. 항목이 하나도 없으면 칸을 숨깁니다.
+- 지난 날 보기(`#kkokko/N`)에서는 **그날 날짜의 수학 상식만** 보여 줍니다. 그날에 없으면 숨깁니다.
+- 위치: 오늘의 소사 바로 아래. 위 머리글의 바로가기 묶음에서 「오늘의 소사 →」 아래에 「오늘의 수학 상식 →」를 두고, 누르면 그 칸으로 부드럽게 내려갑니다. 글씨체(맑은 고딕 우선)와 본문 크기(20px)는 별난 뉴스·소사와 같습니다.
+
+### 매일 검사하고 올리는 법
+
+```bash
+cd <저장소>
+node kkokko/tools/add_math.mjs path/to/math-YYYYMMDD.json
+# 이미 math.json 에 손으로 넣었다면 검사만:
+node kkokko/tools/add_math.mjs
+node --test test/kkokko.test.js
+```
+
+`kkokko/sw.js` 의 `CACHE` 를 바꾸고, 올리는 법은 아래 「올리는 법」과 같습니다. 올린 뒤 실제 주소에서 소사 바로 아래 수학 상식 칸이 보이는지, 위 바로가기 「오늘의 수학 상식 →」가 그 칸으로 내려가는지 확인합니다.
+
+
 ## 매주 7일치 더하는 순서
 
 1. 최신 `main` 을 받고, `entries.json` 의 마지막 `day`·`date`·`word`·`link_from` 과 모든 `word` 를 읽는다.
@@ -270,9 +322,10 @@ node --test test/kkokko.test.js
 cd <저장소>
 git checkout main && git pull --ff-only origin main
 git checkout -b cursor/kkokko-YYYYMMDD
-# entries.json, game.json, news.json, history.json, img/, sw.js CACHE 수정 후
+# entries.json, game.json, news.json, history.json, math.json, img/, sw.js CACHE 수정 후
 node kkokko/tools/add_news.mjs
 node kkokko/tools/add_history.mjs
+node kkokko/tools/add_math.mjs
 node --test test/kkokko.test.js
 git add kkokko/entries.json kkokko/game.json kkokko/news.json kkokko/history.json kkokko/sw.js kkokko/img kkokko/kk-news.js kkokko/kk-history.js
 git commit -m "매일 꼬꼬상식 N일째~M일째를 더한다"
@@ -296,5 +349,6 @@ gh pr merge <번호> --squash --delete-branch --subject "매일 꼬꼬상식 N�
 - [ ] 새 날의 스무고개 실마리(6~8개)와 해시를 넣었고, 마지막 날(다음 항목 없음)은 게임을 숨긴다. 실마리에 항목 단어가 없다.
 - [ ] 별난 뉴스를 올리는 날이면: 두 곳 이상에서 확인, 우리 말 2~4문장, 원문 링크, 원래 삽화(`news-YYYYMMDD.webp`), `node kkokko/tools/add_news.mjs` 통과.
 - [ ] 소사를 올리는 날이면: 우리 역사 3–5(가능하면 삼국·고려·조선·근현대, 1900년 이전 하나 이상), 세계 3(동아시아·서양), 출처 URL 확인, 한두 문장 해요체, `node kkokko/tools/add_history.mjs` 통과. 죽음은 역사를 바꾼 경우만.
+- [ ] 수학 상식을 올리는 날이면: 생활 속 비율·수열 같은 재미있는 수학, 앞선 날과 주제 반복 없음, 속설은 속설로 밝힘, 본문 2~4문장, 원래 그림(`math-YYYYMMDD.webp`), 출처 URL, `node kkokko/tools/add_math.mjs` 통과.
 - [ ] `node --test test/kkokko.test.js` 통과. `sw.js` 의 `CACHE` 를 바꿨다.
 - [ ] 한마디 쪽 파일(`index.html`, 루트 `sw.js`, `data/themes/*`)은 건드리지 않았다.

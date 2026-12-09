@@ -1,0 +1,13 @@
+{
+  "entries": [
+    {
+      "date": "2026-12-09",
+      "title": "반으로 접어도 모양이 같은 종이, A4",
+      "body": "A4 종이(210×297mm)를 긴 쪽의 한가운데로 반 접으면 A5가 되는데, 크기는 절반이어도 가로세로 비율은 그대로예요. 이렇게 반으로 접어도 같은 모양이 되는 직사각형은 긴 변과 짧은 변의 비가 √2(약 1.414)일 때 하나뿐이에요. 그래서 A0를 반씩 잘라 만든 A1·A2·A3·A4가 모두 같은 비율이고, 두 쪽을 한 장에 줄여 복사해도 빈 곳이 생기지 않지요. 황금비라는 말도 있지만, A4의 비율은 황금비(약 1.618)가 아니라 √2예요.",
+      "diagram": "img/math-20261209.webp",
+      "diagram_alt": "세로로 선 A4 종이를 긴 쪽 한가운데 점선에서 반으로 접으면, 가로로 누운 A5가 되고 두 종이의 가로세로 비가 모두 1 : √2인 그림",
+      "source_name": "Heidelberg Laureate Foundation · Why A4?",
+      "source_url": "https://www.newsroom.hlf-foundation.org/blog/article/why-a4-the-mathematical-beauty-of-paper-size/"
+    }
+  ]
+}

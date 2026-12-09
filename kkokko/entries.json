@@ -176,6 +176,123 @@
           "url": "https://www.toureiffel.paris/en/the-monument/eiffel-tower-and-science"
         }
       ]
+    },
+    {
+      "day": 8,
+      "date": "2026-12-12",
+      "word": "전자레인지",
+      "hero": "img/hero-20261212.webp",
+      "hero_alt": "실험실에서 흰 가운을 입은 기술자가 주머니 속 초콜릿이 녹아 흐르는 것을 보고 놀라고, 옆 탁자에는 팝콘이 수북하며 뒤쪽 장치에서 전파 물결이 퍼지는 그림",
+      "text": "1945년 미국 레이시온의 기술자 퍼시 스펜서는 레이더 장치를 시험하다가, 주머니 속 초콜릿이 녹아 있는 것을 알아챘어요. 레이더가 내는 마이크로파가 음식을 데운 것이었지요. 그는 팝콘 알갱이를 가까이 두어 튀는 것을 확인했고, 달걀로 시험했을 때는 껍데기가 터져 지켜보던 동료의 얼굴에 튀었대요. 이렇게 전쟁에서 쓰던 레이더 기술이 부엌의 전자레인지가 되었답니다.",
+      "link_from": "어제 ‘라디오’에서 이어졌어요 — 전자레인지가 쓰는 마이크로파도 라디오처럼 눈에 보이지 않는 전파거든요.",
+      "sources": [
+        {
+          "title": "American Physical Society · 1945: First Patent for the Microwave",
+          "url": "https://www.aps.org/apsnews/2015/10/first-patent-for-microwave"
+        },
+        {
+          "title": "HISTORY · Who Invented the Microwave Oven?",
+          "url": "https://www.history.com/articles/microwave-oven-invention"
+        }
+      ]
+    },
+    {
+      "day": 9,
+      "date": "2026-12-13",
+      "word": "팝콘",
+      "hero": "img/hero-20261213.webp",
+      "hero_alt": "커다란 옥수수 알 한쪽이 갈라져 속이 보이고, 알 속 물방울이 수증기가 되어 단단한 껍질을 밀어내며 하얀 팝콘이 터져 나오는 그림",
+      "text": "아무 옥수수나 튀긴다고 팝콘이 되지는 않아요. 팝콘용 옥수수는 알이 작고 껍질이 단단한 품종이에요. 열을 받으면 알 속 전분에 든 수분이 수증기가 되어 압력이 오르고, 껍질이 버티다 터지면서 속의 전분이 부풀어 나오지요. 수분 함량이 13.5~14.5%일 때 가장 잘 튀겨진다고 해요.",
+      "link_from": "어제 ‘전자레인지’에서 이어졌어요 — 스펜서가 마이크로파로 음식을 익힐 수 있는지 시험해 본 것이 바로 팝콘이었거든요.",
+      "sources": [
+        {
+          "title": "국민콜110 · 팝콘용 옥수수 특징",
+          "url": "https://www.110.go.kr/data/counselView.do?num=C04_664781"
+        },
+        {
+          "title": "American Physical Society · 1945: First Patent for the Microwave",
+          "url": "https://www.aps.org/apsnews/2015/10/first-patent-for-microwave"
+        }
+      ]
+    },
+    {
+      "day": 10,
+      "date": "2026-12-14",
+      "word": "영화관",
+      "hero": "img/hero-20261214.webp",
+      "hero_alt": "1930년대 영화관 입구 밖에서 팝콘 수레 장수가 관객에게 팝콘 봉지를 건네고, 안쪽 외투 보관대 옆 고리에는 팝콘 봉지가 걸려 있으며 상영관 스크린이 보이는 그림",
+      "text": "처음의 영화관은 고급 극장처럼 보이려고 팝콘을 반기지 않았어요. 바닥에 부스러기가 떨어지고 먹는 소리가 방해된다고 여겼지요. 어떤 영화관은 외투 보관소 밖에 ‘팝콘은 외투와 함께 맡기라’는 안내를 붙이기도 했대요. 대공황 때 값싼 즐길 거리를 찾는 사람들이 몰리고, 팝콘을 팔기 시작한 영화관들의 수익이 좋아지면서 팝콘은 영화관의 대표 간식이 되었어요.",
+      "link_from": "어제 ‘팝콘’에서 이어졌어요 — 영화관에 가면 가장 먼저 생각나는 간식이 팝콘이거든요.",
+      "sources": [
+        {
+          "title": "Smithsonian Magazine · Why Do We Eat Popcorn at the Movies?",
+          "url": "https://www.smithsonianmag.com/arts-culture/why-do-we-eat-popcorn-at-the-movies-475063/"
+        }
+      ]
+    },
+    {
+      "day": 11,
+      "date": "2026-12-15",
+      "word": "스크린도어",
+      "hero": "img/hero-20261215.webp",
+      "hero_alt": "지하철 승강장과 선로 사이를 유리 스크린도어가 막고 있고, 들어오는 열차가 미는 바람 무늬가 유리에 부딪혀 흩어지며, 승강장의 사람들은 차분히 기다리는 그림",
+      "text": "지하철 승강장의 스크린도어는 안전만 지킨 것이 아니에요. 서울시는 2006년에 스크린도어 설치를 본격적으로 시작해, 2009년에 1~8호선 전 역사에 설치를 마쳤어요. 스크린도어가 선로의 오염 물질과 열차가 미는 바람을 막으면서 역사 안 미세먼지 농도는 20%가량 줄었고, 승강장 소음도 78.3데시벨에서 72.1데시벨로 낮아졌답니다. 여름철 냉방 효율도 높아져 하루 전력 비용이 약 30% 줄었대요.",
+      "link_from": "어제 ‘영화관’에서 이어졌어요 — 영화관의 큰 화면을 ‘스크린’이라 부르는데, 지하철 승강장에도 ‘스크린’이 붙은 문이 있거든요.",
+      "sources": [
+        {
+          "title": "경향신문 · 스크린도어 효과 ‘기대 그 이상’",
+          "url": "https://www.khan.co.kr/article/202501122043025"
+        }
+      ]
+    },
+    {
+      "day": 12,
+      "date": "2026-12-16",
+      "word": "유리",
+      "hero": "img/hero-20261216.webp",
+      "hero_alt": "유리 공장에서 모래와 흰 가루, 회색 돌 더미가 용광로로 녹아들고, 녹은 유리가 은빛 쇳물 위에 떠서 길고 평평한 유리판이 되어 흘러가는 그림",
+      "text": "창문에 끼운 유리는 모래에서 시작해요. 모래 속 이산화규소는 녹는 온도가 아주 높아서, 소다를 섞어 녹는 온도를 낮추고 석회를 넣어 물에 잘 녹지 않게 한답니다. 오늘날 창유리 대부분은 녹은 유리를 녹은 주석 위에 띄워 굳히는 ‘플로트 공법’으로 만들어요. 주석이 유리보다 무거워 유리가 그 위에 뜨고, 스스로 퍼지면서 두께가 고르고 표면이 아주 평평해지지요.",
+      "link_from": "어제 ‘스크린도어’에서 이어졌어요 — 승강장과 선로 사이를 막아 주는 그 문이 유리로 되어 있거든요.",
+      "sources": [
+        {
+          "title": "Museum of Fine Arts Boston · CAMEO 유리(Glass) 재료",
+          "url": "https://cameo.mfa.org/wiki/Glass"
+        },
+        {
+          "title": "Wikipedia · Float glass",
+          "url": "https://en.wikipedia.org/wiki/Float_glass"
+        }
+      ]
+    },
+    {
+      "day": 13,
+      "date": "2026-12-17",
+      "word": "모래",
+      "hero": "img/hero-20261217.webp",
+      "hero_alt": "곡물 창고 단면에서 알갱이들이 아치처럼 서로 기대어 무게를 양쪽 벽으로 밀어내고, 바닥 구멍으로는 적은 양의 알갱이만 흘러내리는 그림",
+      "text": "모래나 곡식을 높은 창고에 쌓아도, 바닥이 받는 무게는 쌓인 높이에 비례해 끝없이 늘지 않아요. 1895년 독일 기술자 얀센은 알갱이들이 서로 기대어 다리처럼 버티면서 무게를 옆 벽으로 넘기고, 그 무게를 벽과의 마찰이 받쳐 준다고 설명했어요. 그래서 쌓인 높이가 창고 너비의 두 배쯤 되면 바닥이 받는 압력은 거의 늘지 않는답니다.",
+      "link_from": "어제 ‘유리’에서 이어졌어요 — 유리를 만드는 주된 원료가 바로 모래거든요.",
+      "sources": [
+        {
+          "title": "MIT Technology Review · The Mystery of Sand Flow Through an Hourglass",
+          "url": "https://www.technologyreview.com/2010/05/19/121892/the-mystery-of-sand-flow-through-an-hourglass/"
+        }
+      ]
+    },
+    {
+      "day": 14,
+      "date": "2026-12-18",
+      "word": "모래시계",
+      "hero": "img/hero-20261218.webp",
+      "hero_alt": "나란히 놓인 두 유리 그릇 가운데 왼쪽은 모래가 가는 줄기로 고르게 떨어지고, 오른쪽은 물이 굵고 세차게 쏟아져 내리는 그림",
+      "text": "물을 담은 그릇은 물이 많을수록 아래 구멍으로 세게 쏟아지고, 물이 줄면 흐름도 느려져요. 모래시계의 모래는 달라요. 모래는 물과 달리, 위에 쌓인 모래가 줄어도 아래로 빠지는 속도가 크게 변하지 않는답니다. 그래서 모래시계는 모래가 거의 다 내려갈 때까지 고른 빠르기로 시간을 잴 수 있어요.",
+      "link_from": "어제 ‘모래’에서 이어졌어요 — 모래시계 속을 흐르는 것이 바로 모래거든요.",
+      "sources": [
+        {
+          "title": "MIT Technology Review · The Mystery of Sand Flow Through an Hourglass",
+          "url": "https://www.technologyreview.com/2010/05/19/121892/the-mystery-of-sand-flow-through-an-hourglass/"
+        }
+      ]
     }
   ]
 }

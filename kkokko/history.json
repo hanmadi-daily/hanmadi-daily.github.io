@@ -242,6 +242,59 @@
           "source_url": "https://archive.nytimes.com/learning.blogs.nytimes.com/2011/12/08/dec-8-1991-soviet-republics-declare-end-of-soviet-union/"
         }
       ]
+    },
+    {
+      "date": "2026-12-09",
+      "korea": [
+        {
+          "year": 505,
+          "era": "삼국",
+          "approx": true,
+          "lunar": "음력 11월",
+          "text": "신라 지증왕 때 처음으로 담당 관청에 명하여 얼음을 저장하게 했고, 배와 노를 쓰는 이점도 법으로 정했어요. 삼국사기 직관지에는 얼음 창고를 맡은 관서 빙고전이 나와요.",
+          "source_url": "https://db.history.go.kr/ancient/level.do?levelId=sg_004_0020_0110"
+        },
+        {
+          "year": 1010,
+          "era": "고려",
+          "approx": false,
+          "lunar": "음력 11월 1일",
+          "text": "거란 황제가 장군 소응을 보내, 자신이 직접 군대를 이끌고 정벌에 나섰음을 고려에 알렸어요.",
+          "source_url": "https://db.history.go.kr/id/kr_004r_0030_0090_0020"
+        },
+        {
+          "year": 1443,
+          "era": "조선",
+          "approx": false,
+          "lunar": "음력 11월 18일",
+          "text": "일본 사신 승려 광엄 등 29명이 와서, 7천 권을 모두 갖춘 대장경 인쇄본을 보내 달라고 청했어요.",
+          "source_url": "https://sillok.history.go.kr/id/kda_12511018_002"
+        },
+        {
+          "year": 1991,
+          "era": "근현대",
+          "approx": false,
+          "text": "SBS TV가 오전 10시 첫 전파를 쏘며 정식 개국했어요. 1980년 언론 통폐합 뒤 11년 만에 민영 TV 방송이 다시 생긴 것이었어요.",
+          "source_url": "https://www.yna.co.kr/view/IIS20050609001100999"
+        }
+      ],
+      "world": [
+        {
+          "year": 1868,
+          "text": "런던 의회 앞 교차로에 세계 최초의 교통 신호등이 설치됐어요. 철도 신호기를 본떠 만든 팔 모양 신호로, 밤에는 빨간·초록 가스등이 멈춤과 진행을 알렸어요.",
+          "source_url": "https://www.smithsonianmag.com/smart-news/chaotic-traffic-from-horse-drawn-carriages-inspired-the-worlds-first-traffic-lights-180985558/"
+        },
+        {
+          "year": 1935,
+          "text": "베이핑(지금의 베이징)에서 학생들이 일본의 화북 침략에 맞서 저항하라고 요구하며 대규모 시위를 벌였어요. 이 ‘12·9 운동’은 여러 도시로 퍼졌고, 일본 쪽에 맞춘 화북 자치 기구의 출범을 늦추게 했어요.",
+          "source_url": "https://en.wikipedia.org/wiki/December_9th_Movement"
+        },
+        {
+          "year": 1968,
+          "text": "미국 샌프란시스코에서 더글러스 엥겔바트가 컴퓨터 마우스, 화면 위의 글 편집, 하이퍼링크 등을 한꺼번에 선보였어요. 훗날 ‘모든 데모의 어머니’라 불리게 된 발표였어요.",
+          "source_url": "https://www.wired.com/2010/12/1209computer-mouse-mother-of-all-demos/"
+        }
+      ]
     }
   ]
 }
