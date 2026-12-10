@@ -355,6 +355,67 @@
           "source_url": "https://www.un.org/en/about-us/universal-declaration-of-human-rights"
         }
       ]
+    },
+    {
+      "date": "2026-12-11",
+      "korea": [
+        {
+          "year": 475,
+          "era": "삼국",
+          "approx": true,
+          "lunar": "음력 10월",
+          "text": "고구려의 공격으로 도읍 한성이 무너진 뒤, 백제 문주왕이 이해 겨울 도읍을 웅진(지금의 충남 공주)으로 옮겼어요. 웅진은 성왕이 사비로 옮길 때까지 백제의 도읍이었어요.",
+          "source_url": "https://db.history.go.kr/ancient/level.do?levelId=sg_026r_0020_0020"
+        },
+        {
+          "year": 1290,
+          "era": "고려",
+          "approx": true,
+          "lunar": "음력 11월 5일",
+          "text": "고려가 나라의 역사 기록(국사)과 보문각·비서시에 보관하던 책들을 강화도로 옮겼어요.",
+          "source_url": "https://db.history.go.kr/id/kr_030r_0060_0110_0010"
+        },
+        {
+          "year": 1464,
+          "era": "조선",
+          "approx": true,
+          "lunar": "음력 11월 13일",
+          "text": "세조 때 화살촉 모양의 돈 '전폐'를 해마다 10만 개씩 만들게 했어요. 버들잎 모양 화살촉(유엽전)을 닮았고 줄기 양면에 '팔방통화' 네 글자를 새겼으며, 한 개 값이 종이돈(저화) 석 장과 맞먹었어요.",
+          "source_url": "https://sillok.history.go.kr/id/kga_11011013_003"
+        },
+        {
+          "year": 1887,
+          "era": "조선",
+          "approx": true,
+          "lunar": "음력 10월 29일",
+          "text": "돈을 만드는 관청 전환국의 조폐창과 기기국의 기기창이 다 지어졌어요.",
+          "source_url": "https://db.history.go.kr/id/tcmd_1887_10_29_0020"
+        },
+        {
+          "year": 1968,
+          "era": "근현대",
+          "approx": false,
+          "text": "6·25 전쟁 때 불탄 경복궁의 광화문이 다시 지어져 준공됐어요. 이번에는 나무가 아니라 철근 콘크리트로 만든 문이었어요.",
+          "source_url": "https://www.ytn.co.kr/_ln/0422_201012102309028529"
+        }
+      ],
+      "world": [
+        {
+          "year": 1946,
+          "text": "유엔 총회가 제2차 세계대전으로 황폐해진 나라의 어린이들을 긴급히 돕는 국제아동긴급기금, 곧 유니세프(UNICEF)를 세웠어요.",
+          "source_url": "https://unsceb.org/organizations/united-nations-childrens-fund/"
+        },
+        {
+          "year": 1997,
+          "text": "일본 교토에서 열린 기후변화협약 당사국 회의에서, 나라별로 온실가스 배출을 줄이는 의무를 담은 교토의정서가 채택됐어요. 이 의정서는 2005년 2월 16일부터 효력이 생겼어요.",
+          "source_url": "https://treaties.un.org/Pages/ViewDetails.aspx?src=TREATY&mtdsg_no=XXVII-7-a&chapter=27&clang=_en"
+        },
+        {
+          "year": 2001,
+          "text": "중국이 세계무역기구(WTO)의 정식 회원국이 됐어요.",
+          "source_url": "https://www.wto.org/english/thewto_e/countries_e/china_e.htm"
+        }
+      ]
     }
   ]
 }
