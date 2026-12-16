@@ -1,0 +1,66 @@
+#prev:disabled,#next:disabled{opacity:.45}
+/* 오늘의 고사성어. 글꼴은 본문(맑은 고딕)을 그대로 받고,
+   한자·음·뜻은 기존 .orig 25px, .eum 18px, .pul 19px 를 쓴다. */
+.gosa{background:#f8f1e4;border-color:#e0c9a4;border-left-color:#8a4b2a}
+.gosa .book{color:#8a4b2a}
+.gosa .head{flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.gosa .head .book{flex:1 1 auto;min-width:0}
+.gosa .head .no{flex:0 0 auto;margin-left:auto}
+.gosa .book .hz{display:block;margin-left:0;margin-top:2px;word-break:keep-all}
+.gosa-lead{word-break:keep-all}
+.gosa-fig{margin:0 0 12px}
+.gosa-fig img{width:100%;height:auto;border-radius:12px;display:block;background:#efe4d0}
+.gosa-note{font-size:calc(16px * var(--fz));color:#6b5a46;margin:8px 0 0;word-break:keep-all}
+.gosa-game .gosa-lead{margin:0 0 8px}
+.gosa-tiles,.gosa-row{display:flex;gap:8px;justify-content:center;margin:8px 0}
+.gosa-tile,.gosa-cell{
+  flex:1 1 0;max-width:64px;aspect-ratio:1;
+  display:flex;align-items:center;justify-content:center;
+  border-radius:10px;font-weight:700;line-height:1;
+}
+.gosa-tile{
+  font-size:calc(26px * var(--fz));
+  background:#fffaf0;border:1px solid #c9b48f;color:var(--ink);
+}
+.gosa-cell{font-size:calc(22px * var(--fz));color:#fff}
+.gosa-cell.green{background:#2f7d46}
+.gosa-cell.yellow{background:#e0b03a;color:#2b2116}
+.gosa-cell.gray{background:#8a8175}
+.gosa-guess{margin:8px 0 12px}
+.gosa-guess-word{text-align:center;font-size:calc(16px * var(--fz));color:var(--sub);margin-top:-2px}
+.gosa-legend{font-size:calc(14px * var(--fz));color:var(--sub);margin:4px 0 8px;word-break:keep-all}
+.gosa-legend i{display:inline-block;width:0.85em;height:0.85em;border-radius:3px;margin:0 3px 0 8px;vertical-align:-1px}
+.gosa-legend .green{background:#2f7d46}
+.gosa-legend .yellow{background:#e0b03a}
+.gosa-legend .gray{background:#8a8175}
+.gosa-form{display:flex;gap:8px;margin-top:8px}
+.gosa-form input{
+  flex:1;min-width:0;width:100%;
+  font:inherit;font-size:calc(18px * var(--fz));
+  padding:8px 12px;border-radius:12px;border:1px solid #c9b48f;
+  min-height:44px;background:#fffaf0;color:var(--ink);
+}
+.gosa-form button,.gosa-retry{
+  font:inherit;font-size:18px;border:1px solid #c9b48f;background:#fffaf0;color:var(--ink);
+  border-radius:12px;padding:8px 14px;min-height:44px;cursor:pointer;
+}
+.gosa-form button{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:700}
+.gosa-retry{margin-top:12px;width:100%}
+.gosa-form button:active,.gosa-retry:active{transform:scale(.97)}
+.gosa-hint{
+  margin:8px 0;padding:10px 12px;border:1px dashed var(--line);border-radius:12px;
+  background:rgba(255,255,255,.55);word-break:keep-all;
+}
+.gosa-hint .lab{margin-bottom:4px}
+.gosa-msg{font-size:calc(16px * var(--fz));margin:8px 0;word-break:keep-all}
+.gosa-err{color:#8a3b2a}
+.gosa-ok{color:#2f7d46;font-weight:700}
+.gosa-index{list-style:none;margin:0;padding:0}
+.gosa-index li{border-bottom:1px dashed var(--line)}
+.gosa-index a{
+  display:block;padding:10px 4px;color:var(--ink);text-decoration:none;
+  font-size:calc(18px * var(--fz));word-break:keep-all;
+}
+.gosa-index a:hover,.gosa-index a:focus{color:var(--accent)}
+.gosa-index .n{color:var(--sub);font-size:.85em;margin-right:8px}
+.gosa-index .b{color:var(--sub);font-size:.8em;margin-left:6px}

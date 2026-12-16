@@ -1,4 +1,4 @@
-const CACHE = 'hanmadi-jinjjagateungajja-20261209';
+const CACHE = 'hanmadi-gosa-20261216';
 const PRECACHE = [
   './',
   './index.html',
@@ -9,7 +9,10 @@ const PRECACHE = [
   './icon2-96.png',
   './icon2-144.png',
   './icon2-192.png',
-  './icon2-512.png'
+  './icon2-512.png',
+  './gosa/gosa.js',
+  './gosa/gosa.css',
+  './gosa/data.json'
 ];
 
 self.addEventListener('install', event => {
