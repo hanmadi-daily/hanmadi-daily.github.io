@@ -416,6 +416,724 @@
           "source_url": "https://www.wto.org/english/thewto_e/countries_e/china_e.htm"
         }
       ]
+    },
+    {
+      "date": "2026-12-12",
+      "korea": [
+        {
+          "year": 660,
+          "era": "삼국",
+          "approx": false,
+          "lunar": "음력 11월 5일",
+          "text": "백제가 무너진 뒤에도 버티던 백제 쪽 성 왕흥사잠성을 신라 임금이 공격해, 이레 만에 함락했어요.",
+          "source_url": "https://db.history.go.kr/ancient/level.do?levelId=sg_005_0040_0490"
+        },
+        {
+          "year": 1546,
+          "era": "조선",
+          "approx": false,
+          "lunar": "음력 11월 10일",
+          "text": "명종이 이황에게 명하여, 성리학의 이치를 그림과 글로 풀어 보이는 《심학도설》과 《대학도설》을 짓게 했어요.",
+          "source_url": "https://sillok.history.go.kr/id/kma_10111010_003"
+        },
+        {
+          "year": 1628,
+          "era": "조선",
+          "approx": false,
+          "lunar": "음력 11월 17일",
+          "text": "인조 때 훈련도감에서 화약 무기인 조총을 만들었어요.",
+          "source_url": "https://sillok.history.go.kr/id/kpa_10611017_002"
+        },
+        {
+          "year": 1894,
+          "era": "조선",
+          "approx": false,
+          "text": "갑오개혁 때 〈홍범 14조〉와 〈독립서고문〉이 공문서 사상 처음으로 한글로 반포됐어요.",
+          "source_url": "https://db.history.go.kr/id/tcmd_1894_12_12_0010"
+        },
+        {
+          "year": 1948,
+          "era": "근현대",
+          "approx": false,
+          "text": "유엔 총회가 대한민국 정부를 한반도에서 합법적으로 세워진 정부로 승인했어요.",
+          "source_url": "https://db.history.go.kr/id/tcct_1948_12_12_0010"
+        }
+      ],
+      "world": [
+        {
+          "year": 1901,
+          "text": "이탈리아 출신의 굴리엘모 마르코니가 캐나다 뉴펀들랜드의 시그널힐에서, 대서양 건너 영국에서 보낸 무선 신호인 모스 부호 ‘S’를 받았어요.",
+          "source_url": "https://en.wikipedia.org/wiki/Guglielmo_Marconi"
+        },
+        {
+          "year": 1915,
+          "text": "중국의 위안스카이가 공화정을 버리고 황제 제도를 되살려, 스스로 황제가 된다고 선포했어요.",
+          "source_url": "https://en.wikipedia.org/wiki/Yuan_Shikai"
+        },
+        {
+          "year": 2015,
+          "text": "파리에서 열린 유엔 기후변화협약 당사국 회의에서, 지구 평균 기온 상승을 산업화 이전보다 2℃보다 훨씬 낮게 막기로 한 파리협정이 채택됐어요.",
+          "source_url": "https://en.wikipedia.org/wiki/Paris_Agreement"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-13",
+      "korea": [
+        {
+          "year": 668,
+          "era": "삼국",
+          "approx": false,
+          "lunar": "음력 11월 5일",
+          "text": "고구려를 무너뜨린 문무왕이 사로잡은 고구려 사람 7천 명을 데리고 서울(경주)로 들어왔어요.",
+          "source_url": "https://db.history.go.kr/ancient/level.do?levelId=sg_006_0020_0860"
+        },
+        {
+          "year": 1443,
+          "era": "조선",
+          "approx": false,
+          "lunar": "음력 11월 13일",
+          "text": "세종 때 토지의 비옥도와 그해 농사의 풍흉에 따라 세금을 매기는 공법을 시행하려고, 전제상정소를 설치했어요.",
+          "source_url": "https://sillok.history.go.kr/id/kda_12511013_001"
+        },
+        {
+          "year": 1796,
+          "era": "조선",
+          "approx": false,
+          "lunar": "음력 11월 15일",
+          "text": "정조 때 경서에 토를 달고 글을 바로잡는 일의 규례를 정했어요.",
+          "source_url": "https://sillok.history.go.kr/id/kva_12011015_002"
+        },
+        {
+          "year": 1936,
+          "era": "근현대",
+          "approx": false,
+          "text": "조선일보사가 글을 모르는 사람들에게 한글을 가르치려고 만든 『문자 보급 교재』를 전국에 보냈어요.",
+          "source_url": "https://db.history.go.kr/id/tcmd_1936_12_13_0020"
+        },
+        {
+          "year": 1983,
+          "era": "근현대",
+          "approx": false,
+          "text": "전남 완도군 약산면 앞바다 해저에서 고려청자 수천 점이 발견됐어요.",
+          "source_url": "https://db.history.go.kr/id/tcct_1983_12_13_0020"
+        }
+      ],
+      "world": [
+        {
+          "year": 1577,
+          "text": "영국의 프랜시스 드레이크가 잉글랜드 플리머스를 떠나 세계 일주 항해에 나섰어요. 그는 1580년에 돌아와, 영국인으로는 처음 세계를 한 바퀴 돈 사람이 됐어요.",
+          "source_url": "https://en.wikipedia.org/wiki/Francis_Drake"
+        },
+        {
+          "year": 1642,
+          "text": "네덜란드의 항해가 아벌 타스만이 유럽인으로는 처음으로 뉴질랜드를 발견했어요.",
+          "source_url": "https://en.wikipedia.org/wiki/Abel_Tasman"
+        },
+        {
+          "year": 1962,
+          "text": "미국 항공우주국(NASA)이 첫 능동형 중계 통신 위성인 릴레이 1호를 쏘아 올렸어요.",
+          "source_url": "https://en.wikipedia.org/wiki/Relay_program"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "korea": [
+        {
+          "year": 668,
+          "era": "삼국",
+          "approx": false,
+          "lunar": "음력 11월 6일",
+          "text": "문무왕이 문무 신하들을 거느리고 선조의 사당에 나아가, 백제와 고구려를 평정한 일을 고했어요.",
+          "source_url": "https://db.history.go.kr/ancient/level.do?levelId=sg_006_0020_0870"
+        },
+        {
+          "year": 1424,
+          "era": "조선",
+          "approx": false,
+          "lunar": "음력 11월 15일",
+          "text": "세종 때 변계량에게 각 고을의 지리와 연혁을 적은 지지(地志)를 편찬하게 했어요.",
+          "source_url": "https://sillok.history.go.kr/id/kda_10611015_003"
+        },
+        {
+          "year": 1693,
+          "era": "조선",
+          "approx": false,
+          "lunar": "음력 11월 18일",
+          "text": "숙종 때 울릉도에 일본인이 드나드는 것을 단속했어요.",
+          "source_url": "https://sillok.history.go.kr/id/ksa_11911018_001"
+        },
+        {
+          "year": 1970,
+          "era": "근현대",
+          "approx": false,
+          "text": "수영 선수 조오련이 제6회 아시아 경기 대회에서 아시아 신기록을 세웠어요.",
+          "source_url": "https://db.history.go.kr/id/tcct_1970_12_14_0040"
+        },
+        {
+          "year": 1979,
+          "era": "근현대",
+          "approx": false,
+          "text": "유네스코가 경주를 세계 10대 유적지로 지정했어요.",
+          "source_url": "https://db.history.go.kr/id/tcct_1979_12_14_0050"
+        }
+      ],
+      "world": [
+        {
+          "year": 1911,
+          "text": "노르웨이의 로알 아문센과 대원 네 명이 인류 처음으로 남극점에 닿았어요.",
+          "source_url": "https://en.wikipedia.org/wiki/Amundsen%27s_South_Pole_expedition"
+        },
+        {
+          "year": 1962,
+          "text": "미국 항공우주국의 마리너 2호가 금성 가까이 날아가, 다른 행성을 처음으로 가까이에서 살펴본 우주선이 됐어요.",
+          "source_url": "https://en.wikipedia.org/wiki/Mariner_2"
+        },
+        {
+          "year": 1972,
+          "text": "아폴로 17호의 우주 비행사들이 달 표면 탐사를 마쳤어요. 유진 서넌은 지금까지 달을 걸은 마지막 사람이 됐어요.",
+          "source_url": "https://en.wikipedia.org/wiki/Apollo_17"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-15",
+      "korea": [
+        {
+          "year": 1253,
+          "era": "고려",
+          "approx": false,
+          "lunar": "음력 11월 16일",
+          "text": "고려의 교동별초가 평주성 밖에서 몽골군을 공격해 공을 세웠어요.",
+          "source_url": "https://db.history.go.kr/id/kr_024r_0030_0100_0060"
+        },
+        {
+          "year": 1408,
+          "era": "조선",
+          "approx": false,
+          "lunar": "음력 11월 19일",
+          "text": "태종 때 군사를 부를 때 쓰는 표지인 아패(牙牌)의 법을 정했어요.",
+          "source_url": "https://sillok.history.go.kr/id/kca_10811019_003"
+        },
+        {
+          "year": 1747,
+          "era": "조선",
+          "approx": false,
+          "lunar": "음력 11월 14일",
+          "text": "영조 때 성균관에서 유생들에게 제주 감귤을 내리고 치르는 과거인 감제(柑製)를 열었어요.",
+          "source_url": "https://sillok.history.go.kr/id/kua_12311014_001"
+        },
+        {
+          "year": 1954,
+          "era": "근현대",
+          "approx": false,
+          "text": "우리나라 첫 민간 방송인 기독교방송(CBS)이 창립됐어요.",
+          "source_url": "https://db.history.go.kr/id/tcct_1954_12_15_0050"
+        },
+        {
+          "year": 2006,
+          "era": "근현대",
+          "approx": false,
+          "text": "반기문 전 외교통상부 장관이 뉴욕 유엔 본부에서 유엔 사무총장으로 취임했어요.",
+          "source_url": "https://db.history.go.kr/id/tcct_2006_12_15_0020"
+        }
+      ],
+      "world": [
+        {
+          "year": 1903,
+          "text": "미국의 이탈리아계 음식 장수 이탈로 마르키오니가 아이스크림 콘을 만드는 기계로 미국 특허를 받았어요.",
+          "source_url": "https://en.wikipedia.org/wiki/Ice_cream_cone"
+        },
+        {
+          "year": 1939,
+          "text": "영화 《바람과 함께 사라지다》가 미국 애틀랜타의 극장에서 처음 상영됐어요.",
+          "source_url": "https://en.wikipedia.org/wiki/Gone_with_the_Wind_(film)"
+        },
+        {
+          "year": 1970,
+          "text": "소련의 무인 우주선 베네라 7호가 금성 표면에 내려앉아, 다른 행성에 처음 무사히 착륙한 우주선이 됐어요.",
+          "source_url": "https://en.wikipedia.org/wiki/Venera_7"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "korea": [
+        {
+          "year": 1717,
+          "era": "조선",
+          "approx": false,
+          "lunar": "음력 11월 14일",
+          "text": "숙종 때 전국의 호구를 헤아려, 54만 7,709호에 682만 9,771명이라고 보고했어요.",
+          "source_url": "https://sillok.history.go.kr/id/ksa_14311014_002"
+        },
+        {
+          "year": 1791,
+          "era": "조선",
+          "approx": false,
+          "lunar": "음력 11월 21일",
+          "text": "정조 때 경상 좌도의 누선 세 척을 거북선으로 만들게 했어요.",
+          "source_url": "https://sillok.history.go.kr/id/kva_11511021_002"
+        },
+        {
+          "year": 1924,
+          "era": "근현대",
+          "approx": false,
+          "text": "대한민국 임시정부가 박은식을 국무총리로 임명했어요. 박은식은 이튿날 내각을 꾸렸어요.",
+          "source_url": "https://db.history.go.kr/id/tcmd_1924_12_16_0050"
+        },
+        {
+          "year": 1945,
+          "era": "근현대",
+          "approx": false,
+          "text": "광복 뒤 초·중등 교과서 『한글 첫걸음』과 『한글초등교본』을 나누어 주기 시작했어요.",
+          "source_url": "https://db.history.go.kr/id/tcct_1945_12_16_0040"
+        },
+        {
+          "year": 1985,
+          "era": "근현대",
+          "approx": false,
+          "text": "문교부가 고등학교의 학도호국단을 없애고 학생회 활동을 되살리기로 최종 확정했어요.",
+          "source_url": "https://db.history.go.kr/id/tcct_1985_12_16_0020"
+        }
+      ],
+      "world": [
+        {
+          "year": 1773,
+          "text": "영국 식민지 보스턴에서, 원주민 모호크족처럼 꾸민 사람들이 배에 실려 있던 동인도회사의 차를 바다에 던졌어요. 이 일을 보스턴 차 사건이라 불러요.",
+          "source_url": "https://en.wikipedia.org/wiki/Boston_Tea_Party"
+        },
+        {
+          "year": 1815,
+          "text": "영국 작가 제인 오스틴의 소설 《엠마》가 처음 출판됐어요.",
+          "source_url": "https://en.wikipedia.org/wiki/Emma_(novel)"
+        },
+        {
+          "year": 1823,
+          "text": "미국의 신문 《트로이 센티널》에 「성 니컬러스를 찾아간 이야기」, 곧 「크리스마스 전날 밤에」로 알려진 시가 이름을 밝히지 않은 채 실렸어요.",
+          "source_url": "https://en.wikipedia.org/wiki/A_Visit_from_St._Nicholas"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "korea": [
+        {
+          "year": 377,
+          "era": "삼국",
+          "approx": true,
+          "lunar": "음력 11월",
+          "text": "고구려가 중국 북방의 나라 전진(前秦)에 사신을 보냈어요.",
+          "source_url": "https://db.history.go.kr/ancient/level.do?levelId=sg_018_0030_0101"
+        },
+        {
+          "year": 1424,
+          "era": "조선",
+          "approx": false,
+          "lunar": "음력 11월 18일",
+          "text": "세종 때 악기를 만드는 관청인 악기도감에서 여러 가지 악기를 만들었어요.",
+          "source_url": "https://sillok.history.go.kr/id/kda_10611018_003"
+        },
+        {
+          "year": 1497,
+          "era": "조선",
+          "approx": false,
+          "lunar": "음력 11월 15일",
+          "text": "연산군 때 이극균이 경상 우도의 지도를 그려 바쳤어요.",
+          "source_url": "https://sillok.history.go.kr/id/kja_10311015_003"
+        },
+        {
+          "year": 1538,
+          "era": "조선",
+          "approx": false,
+          "lunar": "음력 11월 16일",
+          "text": "중종 때 역사를 기록하는 관청 춘추관의 실록을 베껴 성주 사고에 보관하라고 명했어요.",
+          "source_url": "https://sillok.history.go.kr/id/kka_13311016_003"
+        },
+        {
+          "year": 1911,
+          "era": "근현대",
+          "approx": false,
+          "text": "서울 서대문에서 동대문 사이의 전차를 두 줄로 늘리는 복선 공사가 끝났어요.",
+          "source_url": "https://db.history.go.kr/id/tcmd_1911_12_17_0020"
+        }
+      ],
+      "world": [
+        {
+          "year": 1790,
+          "text": "멕시코시티의 큰 광장 소칼로를 파다가, 아스테카 사람들이 만든 커다란 둥근 달력 돌이 발견됐어요.",
+          "source_url": "https://en.wikipedia.org/wiki/Aztec_sun_stone"
+        },
+        {
+          "year": 1903,
+          "text": "미국의 라이트 형제가 노스캐롤라이나주 키티호크에서 동력으로 나는 비행기를 조종해, 첫 비행에 성공했어요.",
+          "source_url": "https://en.wikipedia.org/wiki/Wright_brothers"
+        },
+        {
+          "year": 1989,
+          "text": "미국의 텔레비전 만화 《심슨 가족》이 크리스마스 특집 「심슨 가족 크리스마스를 굽다」로 처음 방송됐어요.",
+          "source_url": "https://en.wikipedia.org/wiki/The_Simpsons"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "korea": [
+        {
+          "year": 625,
+          "era": "삼국",
+          "approx": true,
+          "lunar": "음력 11월",
+          "text": "신라가 당나라에 사신을 보냈어요.",
+          "source_url": "https://db.history.go.kr/ancient/level.do?levelId=sg_004_0060_0590"
+        },
+        {
+          "year": 1616,
+          "era": "조선",
+          "approx": false,
+          "lunar": "음력 11월 10일",
+          "text": "광해군 때 백운 서원에 임금이 이름을 지어 내린 현판을 걸게 했어요.",
+          "source_url": "https://sillok.history.go.kr/id/kob_10811010_002"
+        },
+        {
+          "year": 1725,
+          "era": "조선",
+          "approx": false,
+          "lunar": "음력 11월 14일",
+          "text": "영조 때 좌의정 민진원을 실록을 편찬하는 일을 총괄하는 실록 총재관으로 삼았어요.",
+          "source_url": "https://sillok.history.go.kr/id/kua_10111014_003"
+        },
+        {
+          "year": 1965,
+          "era": "근현대",
+          "approx": false,
+          "text": "한일 협정이 발효되어, 대한민국과 일본 사이에 국교가 세워졌어요.",
+          "source_url": "https://db.history.go.kr/id/tcct_1965_12_18_0010"
+        },
+        {
+          "year": 1995,
+          "era": "근현대",
+          "approx": false,
+          "text": "한국 여자 핸드볼 대표팀이 제12회 세계 여자 핸드볼 선수권 대회에서 우승했어요.",
+          "source_url": "https://db.history.go.kr/id/tcct_1995_12_18_0040"
+        }
+      ],
+      "world": [
+        {
+          "year": 1271,
+          "text": "몽골의 쿠빌라이 칸이 나라 이름을 ‘대원(大元)’으로 바꾸었어요. 원나라는 이때부터 이 이름을 썼어요.",
+          "source_url": "https://en.wikipedia.org/wiki/Yuan_dynasty"
+        },
+        {
+          "year": 1892,
+          "text": "러시아 작곡가 표트르 차이콥스키의 발레 《호두까기 인형》이 상트페테르부르크에서 처음 공연됐어요.",
+          "source_url": "https://en.wikipedia.org/wiki/The_Nutcracker"
+        },
+        {
+          "year": 1958,
+          "text": "미국의 통신 위성 스코어(SCORE)가 발사됐어요. 세계 최초의 통신 위성으로, 그해 크리스마스에 평화를 기원하는 아이젠하워 대통령의 인사를 지구로 보냈어요.",
+          "source_url": "https://en.wikipedia.org/wiki/Project_SCORE"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-19",
+      "korea": [
+        {
+          "year": 638,
+          "era": "삼국",
+          "approx": true,
+          "lunar": "음력 11월",
+          "text": "고구려가 신라의 칠중성을 공격하자, 신라의 알천이 칠중성에서 고구려 군사와 맞서 싸웠어요.",
+          "source_url": "https://db.history.go.kr/ancient/level.do?levelId=sg_005_0020_0250"
+        },
+        {
+          "year": 1530,
+          "era": "조선",
+          "approx": false,
+          "lunar": "음력 11월 20일",
+          "text": "중종 때 전국의 지리와 풍속을 정리한 《신증동국여지승람》을 교정하게 했어요.",
+          "source_url": "https://sillok.history.go.kr/id/kka_12511020_001"
+        },
+        {
+          "year": 1734,
+          "era": "조선",
+          "approx": false,
+          "lunar": "음력 11월 25일",
+          "text": "영조 때 전라도 전주성을 다 쌓았어요.",
+          "source_url": "https://sillok.history.go.kr/id/kua_11011025_001"
+        },
+        {
+          "year": 1780,
+          "era": "조선",
+          "approx": false,
+          "lunar": "음력 11월 24일",
+          "text": "정조 때 달력을 적은 책인 역서를 나누어 줄 때의 규정을 정하게 했어요.",
+          "source_url": "https://sillok.history.go.kr/id/kva_10411024_001"
+        },
+        {
+          "year": 1981,
+          "era": "근현대",
+          "approx": false,
+          "text": "우리나라의 한 해 수출 실적이 처음으로 200억 달러를 넘어섰어요.",
+          "source_url": "https://db.history.go.kr/id/tcct_1981_12_19_0010"
+        }
+      ],
+      "world": [
+        {
+          "year": 1606,
+          "text": "영국의 배 세 척이 새 땅을 찾아 잉글랜드를 떠났어요. 이 배를 탄 사람들이 이듬해 북아메리카 최초의 영국 식민지인 제임스타운을 세웠어요.",
+          "source_url": "https://en.wikipedia.org/wiki/Susan_Constant"
+        },
+        {
+          "year": 1843,
+          "text": "영국 작가 찰스 디킨스의 소설 《크리스마스 캐럴》이 처음 출판됐어요.",
+          "source_url": "https://en.wikipedia.org/wiki/A_Christmas_Carol"
+        },
+        {
+          "year": 2013,
+          "text": "유럽 우주국(ESA)이 우리 은하의 별 위치를 정밀하게 재는 우주 망원경 가이아를 쏘아 올렸어요.",
+          "source_url": "https://en.wikipedia.org/wiki/Gaia_(spacecraft)"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-20",
+      "korea": [
+        {
+          "year": 555,
+          "era": "삼국",
+          "approx": true,
+          "lunar": "음력 11월",
+          "text": "신라 진흥왕이 북한산 순행에서 돌아와, 지나온 고을의 1년 치 조세를 덜어 주고 죄인을 너그럽게 풀어 주었어요.",
+          "source_url": "https://db.history.go.kr/ancient/level.do?levelId=sg_004_0040_0250"
+        },
+        {
+          "year": 1393,
+          "era": "조선",
+          "approx": false,
+          "lunar": "음력 11월 9일",
+          "text": "태조 때 무예와 꾀가 뛰어난 사람을 뽑아 병법서 《진도》를 가르쳤어요.",
+          "source_url": "https://sillok.history.go.kr/id/kaa_10211009_001"
+        },
+        {
+          "year": 1394,
+          "era": "조선",
+          "approx": false,
+          "lunar": "음력 11월 19일",
+          "text": "태조 때 외국어를 통역하고 가르치는 관청인 사역원에 중국어를 배우는 한학과 몽골어를 배우는 몽학을 두었어요.",
+          "source_url": "https://sillok.history.go.kr/id/kaa_10311019_003"
+        },
+        {
+          "year": 1915,
+          "era": "근현대",
+          "approx": false,
+          "text": "서울과 러시아 블라디보스토크를 잇는 바다 밑 전선이 완성됐어요. 이 전선은 이듬해 1월 1일부터 쓰였어요.",
+          "source_url": "https://db.history.go.kr/id/tcmd_1915_12_20_0010"
+        },
+        {
+          "year": 1972,
+          "era": "근현대",
+          "approx": false,
+          "text": "사법연수원 2기 수료식에서 강기원·황산성 두 사람이 우리나라 첫 여자 판사가 되었어요.",
+          "source_url": "https://db.history.go.kr/id/tcct_1972_12_20_0040"
+        }
+      ],
+      "world": [
+        {
+          "year": 1803,
+          "text": "미국 뉴올리언스에서 프랑스가 루이지애나를 미국에 넘겨주는 의식이 열렸어요.",
+          "source_url": "https://en.wikipedia.org/wiki/Louisiana_Purchase"
+        },
+        {
+          "year": 1946,
+          "text": "영화 《멋진 인생》이 미국 뉴욕에서 처음 상영됐어요.",
+          "source_url": "https://en.wikipedia.org/wiki/It%27s_a_Wonderful_Life"
+        },
+        {
+          "year": 1999,
+          "text": "포르투갈이 마카오를 중국에 돌려주어, 442년 동안 이어진 포르투갈의 마카오 통치가 끝났어요.",
+          "source_url": "https://en.wikipedia.org/wiki/Transfer_of_sovereignty_over_Macau"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-21",
+      "korea": [
+        {
+          "year": 1127,
+          "era": "고려",
+          "approx": false,
+          "lunar": "음력 11월 9일",
+          "text": "고려 인종 때 임금이 봉암사의 낙성식에 행차했어요.",
+          "source_url": "https://db.history.go.kr/id/kr_015r_0070_0110_0010"
+        },
+        {
+          "year": 1904,
+          "era": "근현대",
+          "approx": false,
+          "text": "대한적십자사가 처음 문을 열었어요.",
+          "source_url": "https://db.history.go.kr/id/tcmd_1904_12_21_0040"
+        },
+        {
+          "year": 1935,
+          "era": "근현대",
+          "approx": false,
+          "text": "조선일보사가 한글 교재 10만 부를 전국에 나누어 주었어요.",
+          "source_url": "https://db.history.go.kr/id/tcmd_1935_12_21_0010"
+        },
+        {
+          "year": 1988,
+          "era": "근현대",
+          "approx": false,
+          "text": "외무부가 규칙을 고쳐, 1989년 1월 1일부터 해외여행을 누구에게나 자유롭게 하기로 했어요.",
+          "source_url": "https://db.history.go.kr/id/tcct_1988_12_21_0030"
+        },
+        {
+          "year": 1999,
+          "era": "근현대",
+          "approx": false,
+          "text": "우리나라 첫 다목적 실용 위성 아리랑 1호가 미국 캘리포니아에서 발사됐어요.",
+          "source_url": "https://db.history.go.kr/id/tcct_1999_12_21_0040"
+        }
+      ],
+      "world": [
+        {
+          "year": 1620,
+          "text": "영국에서 신앙의 자유를 찾아 떠난 메이플라워호 사람들이 지금의 미국 매사추세츠주 플리머스 근처에 닿았어요.",
+          "source_url": "https://en.wikipedia.org/wiki/Mayflower"
+        },
+        {
+          "year": 1891,
+          "text": "미국 매사추세츠주 스프링필드의 체육 교사 제임스 네이스미스가 고안한 농구의 첫 경기가 열렸어요.",
+          "source_url": "https://www.history.com/this-day-in-history/december-21/basketball-invention-james-naismith"
+        },
+        {
+          "year": 1968,
+          "text": "미국 우주선 아폴로 8호가 사람을 태우고 달로 떠났어요. 사람을 태운 우주선이 달까지 간 것은 처음이었어요.",
+          "source_url": "https://en.wikipedia.org/wiki/Apollo_8"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "korea": [
+        {
+          "year": 1076,
+          "era": "고려",
+          "approx": false,
+          "lunar": "음력 11월 18일",
+          "text": "고려 문종 때 동짓날을 맞아 물고기 잡기와 사냥을 금지했어요.",
+          "source_url": "https://db.history.go.kr/id/kr_009r_0050_0090_0010"
+        },
+        {
+          "year": 1727,
+          "era": "조선",
+          "approx": false,
+          "lunar": "음력 11월 10일",
+          "text": "영조가 신하들에게 서로 힘을 모아 탕평, 곧 어느 편에도 치우치지 않는 정치를 이루자고 말했어요.",
+          "source_url": "https://sillok.history.go.kr/id/kua_10311010_001"
+        },
+        {
+          "year": 1902,
+          "era": "근현대",
+          "approx": false,
+          "text": "우리나라 첫 하와이 이민자 121명이 갤릭호를 타고 인천항을 떠났어요.",
+          "source_url": "https://db.history.go.kr/id/tcmd_1902_12_22_0010"
+        },
+        {
+          "year": 1977,
+          "era": "근현대",
+          "approx": false,
+          "text": "우리나라가 그해 세운 수출 목표 100억 달러를 채웠어요.",
+          "source_url": "https://db.history.go.kr/id/tcct_1977_12_22_0030"
+        },
+        {
+          "year": 1993,
+          "era": "근현대",
+          "approx": false,
+          "text": "백제 시대의 뛰어난 향로인 금동 용봉 봉래산 향로가 충남 부여에서 발굴되어 공개됐어요.",
+          "source_url": "https://db.history.go.kr/id/tcct_1993_12_22_0030"
+        }
+      ],
+      "world": [
+        {
+          "year": 1808,
+          "text": "빈의 극장에서 베토벤이 직접 지휘하고 피아노를 치며 연 연주회에서, 교향곡 제5번 〈운명〉과 제6번 〈전원〉이 처음 연주됐어요.",
+          "source_url": "https://en.wikipedia.org/wiki/Ludwig_van_Beethoven"
+        },
+        {
+          "year": 1891,
+          "text": "독일의 천문학자 막스 볼프가 사진으로 소행성 브루키아를 발견했어요. 사진으로 소행성을 찾은 것은 처음이었어요.",
+          "source_url": "https://en.wikipedia.org/wiki/323_Brucia"
+        },
+        {
+          "year": 1989,
+          "text": "동서 베를린을 가르던 브란덴부르크 문이 30년 가까이 닫혀 있다가 다시 열렸어요.",
+          "source_url": "https://en.wikipedia.org/wiki/Brandenburg_Gate"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "korea": [
+        {
+          "year": 1231,
+          "era": "고려",
+          "approx": false,
+          "lunar": "음력 11월 22일",
+          "text": "고려가 몽골군의 침입에 맞서, 다섯 갈래 군대인 오군병마를 내보냈어요.",
+          "source_url": "https://db.history.go.kr/id/kr_023r_0010_0070_0030"
+        },
+        {
+          "year": 1762,
+          "era": "조선",
+          "approx": false,
+          "lunar": "음력 11월 9일",
+          "text": "영조 때 충청·전라·경상도의 흉년 든 백성을 구하려고, 균역청이 거두는 군포를 반으로 줄여 주었어요.",
+          "source_url": "https://sillok.history.go.kr/id/kua_13811009_002"
+        },
+        {
+          "year": 1773,
+          "era": "조선",
+          "approx": false,
+          "lunar": "음력 11월 10일",
+          "text": "영조 때 남편의 빚을 갚으려고 스스로 관청의 종이 되겠다고 청한 도성 백성의 빚을 덜어 주었어요.",
+          "source_url": "https://sillok.history.go.kr/id/kua_14911010_004"
+        },
+        {
+          "year": 1970,
+          "era": "근현대",
+          "approx": false,
+          "text": "경기도 과천에 정부 종합 청사가 다 지어졌어요.",
+          "source_url": "https://db.history.go.kr/id/tcct_1970_12_23_0050"
+        },
+        {
+          "year": 1987,
+          "era": "근현대",
+          "approx": false,
+          "text": "1988년 1월 1일 0시부터 전국 51개 군 255개 읍·면의 야간 통행 금지를 풀기로 했어요.",
+          "source_url": "https://db.history.go.kr/id/tcct_1987_12_23_0030"
+        }
+      ],
+      "world": [
+        {
+          "year": 1893,
+          "text": "독일 작곡가 엥겔베르트 훔퍼딩크의 오페라 《헨젤과 그레텔》이 처음 공연됐어요.",
+          "source_url": "https://en.wikipedia.org/wiki/Hansel_and_Gretel_(opera)"
+        },
+        {
+          "year": 1947,
+          "text": "미국 벨 연구소에서 존 바딘과 월터 브래튼이 만든 트랜지스터가 처음으로 작동하는 모습을 보였어요.",
+          "source_url": "https://en.wikipedia.org/wiki/Transistor"
+        },
+        {
+          "year": 1986,
+          "text": "딕 루탄과 지나 이어거가 탄 비행기 보이저호가 한 번도 내려앉거나 연료를 보급받지 않고 세계를 한 바퀴 돌아, 캘리포니아에 내려앉았어요.",
+          "source_url": "https://en.wikipedia.org/wiki/Rutan_Voyager"
+        }
+      ]
     }
   ]
 }
