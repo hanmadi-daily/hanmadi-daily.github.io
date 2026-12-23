@@ -51,6 +51,17 @@ function checkEntry(e, label, errs) {
     const n = sentences(e.body).length;
     if (n < 2 || n > 4) fail(`${label}: body 는 2~4문장이어야 해요 (${n}개).`, errs);
   }
+  if (e.kind && !['trivia', 'logic', 'years', 'order'].includes(e.kind)) {
+    fail(`${label}: kind 는 trivia·logic·years·order 중 하나여야 해요.`, errs);
+  }
+  if (e.quiz) {
+    const q = e.quiz;
+    if (!q || typeof q !== 'object' || !Array.isArray(q.choices) || q.choices.length < 2) {
+      fail(`${label}: quiz.choices 는 보기 2개 이상이어야 해요.`, errs);
+    } else if (!Number.isInteger(q.answer) || q.answer < 0 || q.answer >= q.choices.length) {
+      fail(`${label}: quiz.answer 는 보기 번호여야 해요.`, errs);
+    }
+  }
   if (e.source_url && !/^https:\/\//i.test(e.source_url)) fail(`${label}: source_url 은 https:// 로 시작해야 해요.`, errs);
   if (e.diagram) {
     if (/^https?:\/\//i.test(e.diagram)) fail(`${label}: diagram 은 외부 주소가 아니라 로컬 경로(img/…)여야 해요.`, errs);

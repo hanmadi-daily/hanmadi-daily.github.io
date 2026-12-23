@@ -148,3 +148,12 @@
 .kk-math-text p:last-child{margin-bottom:0}
 .kk-math-src{margin:12px 0 0;padding-top:8px;border-top:1px solid var(--kk-line,#c5e0dc);font-size:calc(13px*var(--fz,1));line-height:1.7;font-weight:400;color:var(--kk-sub,#3a6670);word-break:break-all}
 .kk-math-src a{font-family:inherit;color:var(--kk-sub,#3a6670);text-decoration:underline}
+.kk-math-quiz{margin:12px 0 0;padding:12px;border:1px dashed var(--kk-line,#c5e0dc);border-radius:12px;background:#fffaf0}
+.kk-math-kind{margin:0 0 6px;font-size:calc(15px*var(--fz,1));font-weight:700;color:#b8741a}
+.kk-math-prompt,.kk-math-result,.kk-math-explain{margin:0 0 8px;font-size:calc(20px*var(--fz,1));line-height:1.7;word-break:keep-all}
+.kk-math-choices{display:flex;flex-direction:column;gap:8px}
+.kk-math-choice{font:inherit;font-size:calc(18px*var(--fz,1));text-align:left;padding:10px 12px;min-height:44px;border-radius:12px;border:1px solid #c9b48f;background:#fff;color:var(--kk-ink,#102f36);cursor:pointer;word-break:keep-all}
+.kk-math-choice.kk-math-answer{border-color:#2f7d46;background:#e7f6ec;font-weight:700}
+.kk-math-choice.kk-math-wrong{border-color:#8a3b2a;background:#fdecea}
+.kk-math-result.kk-math-ok{color:#2f7d46;font-weight:700}
+.kk-math-result.kk-math-no{color:#8a3b2a}

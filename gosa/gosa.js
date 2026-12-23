@@ -146,7 +146,20 @@
   }
 
   function initialState() {
-    return { rows: [], phase: 'guess', solved: false };
+    return { rows: [], phase: 'guess', solved: false, help: 0 };
+  }
+
+  function helpLevel(state) {
+    var n = state && state.help;
+    if (n === 1 || n === 2) return n;
+    return 0;
+  }
+
+  function revealChar(idiom) {
+    var chars = Array.from(compactReading(idiom && idiom.reading));
+    var idx = idiom && Number.isInteger(idiom.hintChar) ? idiom.hintChar : 0;
+    if (idx < 0 || idx >= chars.length) idx = 0;
+    return { index: idx, char: chars[idx] || '' };
   }
 
   function cloneState(state) {
@@ -165,8 +178,21 @@
         };
       }),
       phase: s.phase || 'guess',
-      solved: !!s.solved
+      solved: !!s.solved,
+      help: helpLevel(s)
     };
+  }
+
+  function useHelp(state) {
+    var next = cloneState(state);
+    if (next.phase === 'reveal' || next.help >= 2) return next;
+    next.help += 1;
+    return next;
+  }
+
+  function gameSolved(date) {
+    var st = readState(date);
+    return !!(st && (st.solved || st.phase === 'reveal'));
   }
 
   function submitGuess(data, idiom, state, raw) {
@@ -328,12 +354,25 @@
     if (phase === 'bonus') prompt = '네 번 안에 못 맞혔어요. 정답을 한 번 넣어 보세요.';
     else if (phase === 'hint1' || phase === 'hint2') prompt = '힌트를 보고 정답을 넣어 보세요.';
     else if (phase === 'reveal') prompt = state.solved ? '맞혔어요.' : '힌트까지 썼어요. 정답을 엽니다.';
+    var help = helpLevel(state);
     var hints = '';
+    if (help >= 1 && phase !== 'reveal') {
+      var useHint = idiom.hintUse || idiom.hint1;
+      hints += '<div class="gosa-hint" data-help="1"><div class="lab">힌트 1 · 쓰임과 장면</div><div class="pul" style="border:0;padding:0;margin:0">' + esc(useHint) + '</div></div>';
+    }
+    if (help >= 2 && phase !== 'reveal') {
+      var one = revealChar(idiom);
+      hints += '<div class="gosa-hint" data-help="2"><div class="lab">힌트 2 · 글자 하나</div><div class="pul" style="border:0;padding:0;margin:0">정답의 ' + (one.index + 1) + '번째 글자는 ‘' + esc(one.char) + '’입니다.</div></div>';
+    }
     if (phase === 'hint1' || phase === 'hint2' || phase === 'reveal') {
       hints += '<div class="gosa-hint"><div class="lab">' + esc(labels[0]) + '</div><div class="pul" style="border:0;padding:0;margin:0">' + esc(idiom.hint1) + '</div></div>';
     }
     if (phase === 'hint2' || phase === 'reveal') {
       hints += '<div class="gosa-hint"><div class="lab">' + esc(labels[1]) + '</div><div class="pul" style="border:0;padding:0;margin:0">' + esc(idiom.hint2) + '</div></div>';
+    }
+    var helpBtn = '';
+    if (phase !== 'reveal' && help < 2) {
+      helpBtn = '<button type="button" class="gosa-help" data-gosa-help>' + (help === 0 ? '힌트 보기' : '힌트 보기 · 2단계') + '</button>';
     }
     var form = '';
     if (phase !== 'reveal') {
@@ -355,22 +394,45 @@
       '<p class="gosa-legend"><i class="green"></i>자리가 같음<i class="yellow"></i>다른 자리<i class="gray"></i>없음</p>' +
       rowsHtml(state.rows || []) +
       '<p class="' + msgCls + '">' + esc(prompt) + '</p>' +
-      hints + err + form + (reveal || '</section>');
+      helpBtn + hints + err + form + (reveal || '</section>');
   }
 
-  function renderIndex(data, today) {
-    var days = visibleDays(data, today);
+  function quizOpen(date, today, solvedDates) {
+    if (date < today) return true;
+    if (date > today) return false;
+    if (solvedDates && typeof solvedDates.has === 'function') return solvedDates.has(date);
+    if (Array.isArray(solvedDates)) return solvedDates.indexOf(date) >= 0;
+    return gameSolved(date);
+  }
+
+  function renderIndex(data, today, opts) {
+    opts = opts || {};
+    var now = asDate(today);
+    var days = visibleDays(data, now);
     var items = days.map(function (d) {
       var idiom = idiomById(data, d.daily);
       if (!idiom) return '';
       var md = d.date.slice(5).replace('-', '.');
-      return '<li><a href="#gosa-day/' + esc(d.date) + '" data-date="' + esc(d.date) + '">' +
+      var html = '<li><a href="#gosa-day/' + esc(d.date) + '" data-date="' + esc(d.date) + '">' +
         '<span class="n">' + esc(md) + '</span>' + esc(idiom.reading) +
         '<span class="b">' + esc(bookLabel(data, idiom)) + '</span></a></li>';
+      var game = idiomById(data, d.game);
+      if (!game) return html;
+      if (quizOpen(d.date, now, opts.solvedDates)) {
+        html += '<li><a href="#gosa-day/' + esc(d.date) + '/quiz" data-date="' + esc(d.date) + '" data-quiz="1">' +
+          '<span class="n">' + esc(md) + '</span>' + esc(game.reading) +
+          '<span class="gosa-badge">퀴즈</span>' +
+          '<span class="b">' + esc(bookLabel(data, game)) + '</span></a></li>';
+      } else if (d.date === now) {
+        html += '<li><a href="#gosa-day/' + esc(d.date) + '/quiz" data-date="' + esc(d.date) + '" data-quiz="pending">' +
+          '<span class="n">' + esc(md) + '</span>사자성어 맞추기' +
+          '<span class="gosa-badge">퀴즈</span></a></li>';
+      }
+      return html;
     }).join('');
     return '<section class="card gosa" data-gosa="index">' +
-      '<div class="head"><div class="book">고사성어 목차<span class="hz">오늘의 고사성어</span></div><div class="no">' + days.length + '개</div></div>' +
-      '<div class="theme-sub">오늘까지 올라온 고사성어입니다. 성어를 누르면 그날 이야기와 게임을 봅니다.</div>' +
+      '<div class="head"><div class="book">고사성어 목차<span class="hz">오늘의 고사성어</span></div><div class="no">' + days.length + '일</div></div>' +
+      '<div class="theme-sub">오늘까지 올라온 고사성어입니다. 성어를 누르면 그날 이야기와 게임을 봅니다. 퀴즈 성어는 지난 날이거나, 오늘 퀴즈를 푼 뒤에만 이름이 보입니다.</div>' +
       '<ul class="gosa-index">' + items + '</ul></section>';
   }
 
@@ -438,6 +500,15 @@
             paint(true);
           });
         }
+        var help = el.querySelector('[data-gosa-help]');
+        if (help && game) {
+          help.addEventListener('click', function () {
+            state = useHelp(state);
+            error = '';
+            writeState(date, state);
+            paint(false);
+          });
+        }
         var retry = el.querySelector('[data-gosa-retry]');
         if (retry) {
           retry.addEventListener('click', function () {
@@ -446,6 +517,10 @@
             writeState(date, state);
             paint(true);
           });
+        }
+        if (opts.jump === 'quiz') {
+          var gameBox = el.querySelector('[data-gosa="game"]');
+          if (gameBox && gameBox.scrollIntoView) gameBox.scrollIntoView({ block: 'start' });
         }
         if (focus) {
           var field = el.querySelector('[data-gosa-input]');
@@ -467,6 +542,8 @@
     markChoseong: markChoseong,
     matchDetail: matchDetail,
     initialState: initialState,
+    useHelp: useHelp,
+    revealChar: revealChar,
     submitGuess: submitGuess,
     buttonVisible: buttonVisible,
     visibleDays: visibleDays,

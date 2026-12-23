@@ -70,8 +70,31 @@ function loadNews(file) {
   return { data: Array.isArray(data) ? { entries } : data, entries, raw };
 }
 
+function normText(s) {
+  return String(s || '').normalize('NFC').replace(/\s+/g, '').toLowerCase();
+}
+
+function similar(a, b) {
+  const x = normText(a);
+  const y = normText(b);
+  if (!x || !y) return 0;
+  if (x === y) return 1;
+  const grams = (s) => {
+    const out = new Set();
+    for (let i = 0; i < s.length - 1; i++) out.add(s.slice(i, i + 2));
+    return out;
+  };
+  const A = grams(x);
+  const B = grams(y);
+  let hit = 0;
+  for (const g of A) if (B.has(g)) hit++;
+  return (2 * hit) / (A.size + B.size || 1);
+}
+
 function checkList(entries, errs) {
   const seen = new Set();
+  const titles = new Set();
+  const urls = new Set();
   entries.forEach((e, i) => {
     const label = (e && e.date) ? e.date : '#' + (i + 1);
     checkEntry(e, label, errs);
@@ -79,7 +102,25 @@ function checkList(entries, errs) {
       if (seen.has(e.date)) fail(`${label}: 같은 날짜가 두 번 있어요.`, errs);
       seen.add(e.date);
     }
+    if (e && e.title) {
+      const t = normText(e.title);
+      if (titles.has(t)) fail(`${label}: 같은 제목이 두 번 있어요.`, errs);
+      titles.add(t);
+    }
+    if (e && e.source_url) {
+      if (urls.has(e.source_url)) fail(`${label}: 같은 출처 주소가 두 번 있어요.`, errs);
+      urls.add(e.source_url);
+    }
   });
+  for (let i = 0; i < entries.length; i++) {
+    for (let j = i + 1; j < entries.length; j++) {
+      const a = entries[i];
+      const b = entries[j];
+      if (!a || !b) continue;
+      if (similar(a.title, b.title) >= 0.72) fail(`${a.date}와 ${b.date}: 제목이 너무 비슷해요.`, errs);
+      if (similar(a.body, b.body) >= 0.55) fail(`${a.date}와 ${b.date}: 내용이 너무 비슷해요.`, errs);
+    }
+  }
 }
 
 const incoming = process.argv[2];
