@@ -135,7 +135,7 @@ test('standalone page: separate sw scope and cache, CSP, no inline script', () =
   assert.ok(/script-src 'self'/.test(html) && !/<script>[^<]/.test(html));
   const sw = fs.readFileSync(path.join(dir, 'sw.js'), 'utf8');
   assert.match(sw, /const CACHE = 'kkokko-\d{8}[a-z]?'/);
-  for (const f of ['kk.js', 'kk-news.js', 'kk-history.js', 'kk-game.js', 'kk.css', 'kk-standalone.css', 'kk-page.js', 'entries.json', 'game.json', 'news.json', 'history.json']) assert.ok(sw.includes('./' + f), `${f} precached`);
+  for (const f of ['kk.js', 'kk-news.js', 'kk-history.js', 'kk-math.js', 'kk-math-quiz.js', 'kk-history-quiz.js', 'kk-game.js', 'kk.css', 'kk-standalone.css', 'kk-page.js', 'entries.json', 'game.json', 'news.json', 'history.json', 'math.json', 'math_quiz.json', 'history_quiz.json']) assert.ok(sw.includes('./' + f), `${f} precached`);
 });
 
 test('hero and gallery: today shows images, future image alts and words stay hidden', () => {
@@ -547,7 +547,7 @@ test('standalone page loads the math module below 소사, with top jump link and
   assert.ok(boot.includes('KKokkoMath.attach'));
   assert.ok(boot.indexOf('KKokkoHistory.attach') < boot.indexOf('KKokkoMath.attach'));
   const shell = fs.readFileSync(path.join(dir, 'kk-standalone.css'), 'utf8');
-  assert.match(shell, /\.kks-back,[^{]*\.kks-math-jump\{[^}]*font-size:16px/);
+  assert.match(shell, /\.kks-back,[^{]*\.kks-math-jump[^{]*\{[^}]*font-size:16px/);
   const css = fs.readFileSync(path.join(dir, 'kk.css'), 'utf8');
   assert.match(css, /\.kk-math-text p\{[^}]*font-size:calc\(20px\*var\(--fz,1\)\)/);
   assert.match(css, /\.kk-math\{[^}]*scroll-margin-top/);
@@ -609,4 +609,225 @@ test('add_math.mjs validates the committed file and rejects a bad entry', () => 
   fs.unlinkSync(tmp);
   assert.notEqual(bad.status, 0);
   assert.match(bad.stderr, /2~4|그림 파일/);
+});
+
+const MathQuiz = require(path.join(dir, 'kk-math-quiz.js'));
+const HistoryQuiz = require(path.join(dir, 'kk-history-quiz.js'));
+const mathQuiz = JSON.parse(fs.readFileSync(path.join(dir, 'math_quiz.json'), 'utf8'));
+const historyQuiz = JSON.parse(fs.readFileSync(path.join(dir, 'history_quiz.json'), 'utf8'));
+const mathQuizEntries = mathQuiz.entries;
+const historyQuizEntries = historyQuiz.entries;
+const MATH_QUIZ_KINDS = new Set(['balance', 'jug', 'calendar', 'tournament', 'logic', 'sequence', 'probability', 'geometry', 'path']);
+
+function yearKey(e) {
+  const years = e.kind === 'years'
+    ? (e.pairs || []).map((p) => p.year)
+    : (e.events || []).map((p) => p.year);
+  return years.slice().sort((a, b) => a - b).join('-');
+}
+
+test('math_quiz.json: 9 days from 2026-12-23, schema, answer index, unique prompts and kinds', () => {
+  assert.equal(mathQuizEntries.length, 9);
+  assert.equal(mathQuizEntries[0].date, '2026-12-23');
+  assert.equal(mathQuizEntries[8].date, '2026-12-31');
+  const dates = new Set();
+  const titles = new Set();
+  const prompts = new Set();
+  const kinds = [];
+  for (const e of mathQuizEntries) {
+    for (const k of ['date', 'title', 'kind', 'prompt', 'choices', 'answer', 'hints', 'explain']) {
+      assert.ok(k in e, `${e.date} missing ${k}`);
+    }
+    assert.match(e.date, /^\d{4}-\d{2}-\d{2}$/);
+    assert.ok(!dates.has(e.date), `duplicate math quiz date ${e.date}`);
+    dates.add(e.date);
+    const t = e.title.replace(/\s+/g, '');
+    assert.ok(!titles.has(t), `duplicate math quiz title ${e.title}`);
+    titles.add(t);
+    const p = e.prompt.replace(/\s+/g, '');
+    assert.ok(!prompts.has(p), `duplicate math quiz prompt ${e.date}`);
+    prompts.add(p);
+    assert.ok(MATH_QUIZ_KINDS.has(e.kind), `${e.date} bad kind ${e.kind}`);
+    kinds.push(e.kind);
+    assert.equal(e.choices.length, 4, `${e.date} needs 4 choices`);
+    assert.ok(Number.isInteger(e.answer) && e.answer >= 0 && e.answer <= 3, `${e.date} answer index`);
+    assert.ok(e.choices[e.answer], `${e.date} answer points at a choice`);
+    assert.equal(e.hints.length, 2);
+    assert.ok(e.hints.every((h) => String(h).trim()));
+    assert.ok(String(e.explain).trim());
+    assert.ok(e.title.length <= 40);
+  }
+  assert.equal(new Set(kinds).size, kinds.length, 'math quiz kinds should not repeat in these 9 days');
+  for (let i = 1; i < mathQuizEntries.length; i++) {
+    assert.equal(mathQuizEntries[i].date, addDay(mathQuizEntries[i - 1].date));
+  }
+});
+
+test('history_quiz.json: 9 days, alternating kinds, answer index, unique year pairs, https sources', () => {
+  assert.equal(historyQuizEntries.length, 9);
+  assert.equal(historyQuizEntries[0].date, '2026-12-23');
+  assert.equal(historyQuizEntries[8].date, '2026-12-31');
+  const dates = new Set();
+  const titles = new Set();
+  const keys = new Set();
+  for (let i = 0; i < historyQuizEntries.length; i++) {
+    const e = historyQuizEntries[i];
+    for (const k of ['date', 'kind', 'title', 'prompt', 'choices', 'answer', 'hints', 'explain', 'sources']) {
+      assert.ok(k in e, `${e.date} missing ${k}`);
+    }
+    assert.ok(!dates.has(e.date), `duplicate history quiz date ${e.date}`);
+    dates.add(e.date);
+    const t = e.title.replace(/\s+/g, '');
+    assert.ok(!titles.has(t), `duplicate history quiz title ${e.title}`);
+    titles.add(t);
+    assert.ok(e.kind === 'years' || e.kind === 'order', `${e.date} bad kind`);
+    if (i) assert.notEqual(e.kind, historyQuizEntries[i - 1].kind, `${e.date} should alternate kind`);
+    assert.equal(e.choices.length, 4);
+    assert.ok(Number.isInteger(e.answer) && e.answer >= 0 && e.answer <= 3, `${e.date} answer index`);
+    assert.equal(e.hints.length, 2);
+    const key = yearKey(e);
+    assert.ok(key, `${e.date} year key`);
+    assert.ok(!keys.has(key), `duplicate year pair ${key}`);
+    keys.add(key);
+    assert.ok(Array.isArray(e.sources) && e.sources.length >= 1);
+    for (const s of e.sources) assert.match(s.url, /^https:\/\//);
+    if (e.kind === 'years') {
+      assert.ok(Array.isArray(e.pairs) && e.pairs.length >= 3);
+      for (const p of e.pairs) {
+        assert.ok(Number.isInteger(p.year) && p.event);
+        assert.ok(e.explain.includes(String(p.year)), `${e.date} explain should mention ${p.year}`);
+      }
+    } else {
+      assert.ok(Array.isArray(e.events) && e.events.length >= 3 && e.events.length <= 4);
+      const years = e.events.map((ev) => ev.year);
+      for (let j = 1; j < years.length; j++) assert.ok(years[j] >= years[j - 1], `${e.date} events chronological`);
+      for (const ev of e.events) {
+        assert.ok(ev.label && ev.text && Number.isInteger(ev.year));
+        assert.ok(e.explain.includes(String(ev.year)), `${e.date} explain should mention ${ev.year}`);
+      }
+    }
+    if (i) assert.equal(e.date, addDay(historyQuizEntries[i - 1].date));
+  }
+});
+
+test('math and history quiz pick: hide future dates, fallback, past day exact only', () => {
+  const sample = [{ date: '2026-12-23' }, { date: '2026-12-25' }, { date: '2026-12-31' }];
+  for (const Mod of [MathQuiz, HistoryQuiz]) {
+    assert.equal(Mod.pick(sample, { today: '2026-12-23', view: 'home' }).date, '2026-12-23');
+    assert.equal(Mod.pick(sample, { today: '2026-12-24', view: 'home' }).date, '2026-12-23');
+    assert.equal(Mod.pick(sample, { today: '2026-12-22', view: 'home' }), null);
+    assert.equal(Mod.pick(sample, { today: '2026-12-25', view: 'day', cardDate: '2026-12-23' }).date, '2026-12-23');
+    assert.equal(Mod.pick(sample, { today: '2026-12-25', view: 'day', cardDate: '2026-12-24' }), null);
+    assert.equal(Mod.pick(sample, { today: '2026-12-23', view: 'day', cardDate: '2026-12-25' }), null);
+    const live = Mod.pick(Mod === MathQuiz ? mathQuizEntries : historyQuizEntries, { today: '2026-12-23', view: 'home' });
+    assert.equal(live.date, '2026-12-23');
+    const htmlToday = Mod.html(live, { today: '2026-12-23' });
+    const future = (Mod === MathQuiz ? mathQuizEntries : historyQuizEntries).find((e) => e.date === '2026-12-24');
+    assert.ok(future);
+    assert.ok(!htmlToday.includes(future.title), 'future quiz title leaked');
+    assert.ok(!htmlToday.includes(future.prompt.slice(0, 18)), 'future quiz prompt leaked');
+  }
+});
+
+test('math quiz html: hints, choices, 20px body, jump link, attach after math knowledge', () => {
+  const item = mathQuizEntries[0];
+  const h = MathQuiz.html(item, { today: '2026-12-23' });
+  assert.ok(h.includes('오늘의 수학 퀴즈'));
+  assert.ok(h.includes('id="kk-math-quiz"'));
+  assert.ok(h.includes('힌트 1'));
+  assert.ok(h.includes('data-kk-mq-hint="2"'));
+  assert.ok(h.includes(item.choices[0]));
+  assert.ok(h.includes(item.hints[0]));
+  const later = MathQuiz.html(item, { today: '2026-12-24' });
+  assert.ok(later.includes('12월 23일의 수학 퀴즈'));
+  const page = fs.readFileSync(path.join(dir, 'index.html'), 'utf8');
+  assert.ok(page.includes('kk-math-quiz.js'));
+  assert.ok(page.includes('수학 퀴즈 →'));
+  assert.match(page, /kks-math-quiz-jump[^>]*\bhidden\b/);
+  assert.ok(page.indexOf('kks-math-jump') < page.indexOf('kks-math-quiz-jump'));
+  const boot = fs.readFileSync(path.join(dir, 'kk-page.js'), 'utf8');
+  assert.ok(boot.includes('math_quiz.json'));
+  assert.ok(boot.includes('KKokkoMathQuiz.attach'));
+  assert.ok(boot.indexOf('KKokkoMath.attach') < boot.indexOf('KKokkoMathQuiz.attach'));
+  const css = fs.readFileSync(path.join(dir, 'kk.css'), 'utf8');
+  assert.match(css, /\.kk-mq-prompt,[^{]*\{[^}]*font-size:calc\(20px\*var\(--fz,1\)\)/);
+  const shell = fs.readFileSync(path.join(dir, 'kk-standalone.css'), 'utf8');
+  assert.ok(shell.includes('.kks-math-quiz-jump'));
+  const sw = fs.readFileSync(path.join(dir, 'sw.js'), 'utf8');
+  assert.ok(sw.includes('./kk-math-quiz.js') && sw.includes('./math_quiz.json'));
+});
+
+test('history quiz html: type labels, hidden future years on order cards, jump link', () => {
+  const years = historyQuizEntries.find((e) => e.kind === 'years');
+  const order = historyQuizEntries.find((e) => e.kind === 'order');
+  const yh = HistoryQuiz.html(years, { today: years.date });
+  assert.ok(yh.includes('오늘의 역사 퀴즈'));
+  assert.ok(yh.includes('비슷한 연도 짝짓기'));
+  assert.ok(yh.includes(String(years.pairs[0].year) + '년'));
+  assert.ok(yh.includes('무슨 일이었을까요?'));
+  assert.ok(yh.includes('kk-hq-explain" hidden'), 'explanation stays hidden until an answer');
+  const oh = HistoryQuiz.html(order, { today: order.date });
+  assert.ok(oh.includes('역사 순서 묶기'));
+  assert.ok(oh.includes('가'));
+  assert.ok(oh.includes('kk-hq-events'));
+  const orderList = (oh.match(/<ol class="kk-hq-events">[\s\S]*?<\/ol>/) || [''])[0];
+  assert.ok(orderList.includes(order.events[0].text));
+  assert.ok(!orderList.includes(String(order.events[0].year)), 'order list should hide years');
+  assert.ok(oh.includes('kk-hq-explain" hidden'));
+  const page = fs.readFileSync(path.join(dir, 'index.html'), 'utf8');
+  assert.ok(page.includes('kk-history-quiz.js'));
+  assert.ok(page.includes('역사 퀴즈 →'));
+  assert.match(page, /kks-history-quiz-jump[^>]*\bhidden\b/);
+  assert.ok(page.indexOf('kks-math-quiz-jump') < page.indexOf('kks-history-quiz-jump'));
+  const boot = fs.readFileSync(path.join(dir, 'kk-page.js'), 'utf8');
+  assert.ok(boot.includes('history_quiz.json'));
+  assert.ok(boot.includes('KKokkoHistoryQuiz.attach'));
+  assert.ok(boot.indexOf('KKokkoMathQuiz.attach') < boot.indexOf('KKokkoHistoryQuiz.attach'));
+  const css = fs.readFileSync(path.join(dir, 'kk.css'), 'utf8');
+  assert.match(css, /\.kk-hq-prompt,[^{]*\{[^}]*font-size:calc\(20px\*var\(--fz,1\)\)/);
+  const sw = fs.readFileSync(path.join(dir, 'sw.js'), 'utf8');
+  assert.ok(sw.includes('./kk-history-quiz.js') && sw.includes('./history_quiz.json'));
+});
+
+test('add_math_quiz.mjs and add_history_quiz.mjs validate committed files and reject bad entries', () => {
+  const { spawnSync } = require('node:child_process');
+  const okM = spawnSync(process.execPath, [path.join(dir, 'tools', 'add_math_quiz.mjs')], { encoding: 'utf8' });
+  assert.equal(okM.status, 0, okM.stderr || okM.stdout);
+  assert.match(okM.stdout, /통과/);
+  const okH = spawnSync(process.execPath, [path.join(dir, 'tools', 'add_history_quiz.mjs')], { encoding: 'utf8' });
+  assert.equal(okH.status, 0, okH.stderr || okH.stdout);
+  assert.match(okH.stdout, /통과/);
+  const tmpM = path.join(__dirname, 'fixtures', 'math-quiz-bad.json');
+  fs.mkdirSync(path.dirname(tmpM), { recursive: true });
+  fs.writeFileSync(tmpM, JSON.stringify({
+    date: '2026-12-23',
+    title: '보기 부족한 퀴즈',
+    kind: 'logic',
+    prompt: '보기가 두 개뿐인 문제예요?',
+    choices: ['하나', '둘'],
+    answer: 0,
+    hints: ['힌트1', '힌트2'],
+    explain: '설명.'
+  }));
+  const badM = spawnSync(process.execPath, [path.join(dir, 'tools', 'add_math_quiz.mjs'), tmpM], { encoding: 'utf8' });
+  fs.unlinkSync(tmpM);
+  assert.notEqual(badM.status, 0);
+  assert.match(badM.stderr, /보기 4개/);
+  const tmpH = path.join(__dirname, 'fixtures', 'history-quiz-bad.json');
+  fs.writeFileSync(tmpH, JSON.stringify({
+    date: '2026-12-23',
+    kind: 'years',
+    title: '정답 번호가 틀린 퀴즈',
+    prompt: '연도를 짝지어 보세요.',
+    pairs: [{ year: 1, event: '가' }, { year: 2, event: '나' }, { year: 3, event: '다' }],
+    choices: ['1', '2', '3', '4'],
+    answer: 9,
+    hints: ['힌트1', '힌트2'],
+    explain: '설명.',
+    sources: [{ title: '예시', url: 'https://example.com' }]
+  }));
+  const badH = spawnSync(process.execPath, [path.join(dir, 'tools', 'add_history_quiz.mjs'), tmpH], { encoding: 'utf8' });
+  fs.unlinkSync(tmpH);
+  assert.notEqual(badH.status, 0);
+  assert.match(badH.stderr, /answer/);
 });

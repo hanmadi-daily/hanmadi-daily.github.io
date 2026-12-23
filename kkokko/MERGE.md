@@ -4,7 +4,7 @@
 
 ## 붙이기 쉬운 이유
 
-- 모듈은 `kk.js`(전역 `KKokko` 하나), `kk-news.js`(전역 `KKokkoNews`), `kk-history.js`(전역 `KKokkoHistory`), `kk-game.js`(전역 `KKokkoGame`), `kk.css`(클래스 모두 `kk-` 접두)이고, 데이터는 `entries.json`, `game.json`, `news.json`, `history.json`입니다.
+- 모듈은 `kk.js`(전역 `KKokko` 하나), `kk-news.js`(전역 `KKokkoNews`), `kk-history.js`(전역 `KKokkoHistory`), `kk-math.js`(전역 `KKokkoMath`), `kk-math-quiz.js`(전역 `KKokkoMathQuiz`), `kk-history-quiz.js`(전역 `KKokkoHistoryQuiz`), `kk-game.js`(전역 `KKokkoGame`), `kk.css`(클래스 모두 `kk-` 접두)이고, 데이터는 `entries.json`, `game.json`, `news.json`, `history.json`, `math.json`, `math_quiz.json`, `history_quiz.json`입니다.
 - 글자 크기는 한마디의 `--fz` 와 같은 저장소 키(`hanmadi_fz`)를 씁니다. 색은 꼬꼬상식 고유 토큰(`--kk-ink` `--kk-accent` 등, 청록·산호)을 `.kk-root` 안에 두어, 한마디의 황토색에 물들지 않습니다.
 - 대표 그림 경로는 상대 경로(`img/…`)입니다. 한마디 루트에 붙일 때는 `KKokko.mount(..., { assetBase: 'kkokko/' })` 를 줍니다.
 - 카드 아래 작은 저작권 한 줄(`kk-credit`)은 모듈이 그립니다.
