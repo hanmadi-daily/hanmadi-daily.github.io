@@ -14,13 +14,15 @@ function idiom(id) {
   return found;
 }
 
-test('schedule runs from 2026-12-16 through 2026-12-23 without repeats', () => {
+test('schedule runs from 2026-12-16 through 2026-12-31 without repeats', () => {
   assert.equal(data.start, Gosa.START);
-  assert.equal(data.days.length, 8);
+  assert.equal(data.days.length, 16);
   const dates = data.days.map(d => d.date);
   assert.deepEqual(dates, [
     '2026-12-16', '2026-12-17', '2026-12-18', '2026-12-19',
-    '2026-12-20', '2026-12-21', '2026-12-22', '2026-12-23'
+    '2026-12-20', '2026-12-21', '2026-12-22', '2026-12-23',
+    '2026-12-24', '2026-12-25', '2026-12-26', '2026-12-27',
+    '2026-12-28', '2026-12-29', '2026-12-30', '2026-12-31'
   ]);
   const used = [];
   for (const day of data.days) {
@@ -33,11 +35,11 @@ test('schedule runs from 2026-12-16 through 2026-12-23 without repeats', () => {
   assert.equal(new Set(used).size, used.length);
 });
 
-test('only the three received books have idioms, and later books stay empty', () => {
+test('received books and later books can both supply idioms', () => {
   const ready = new Set(data.books.filter(b => b.ready !== false).map(b => b.id));
-  assert.deepEqual([...ready].sort(), ['chohanji', 'sagi', 'samgukji']);
+  assert.deepEqual([...ready].sort(), ['chohanji', 'myeongsim', 'sagi', 'sajasohak', 'samgukji', 'suhoji']);
   const later = data.books.filter(b => b.ready === false).map(b => b.id).sort();
-  assert.deepEqual(later, ['myeongsim', 'sajasohak', 'suhoji']);
+  assert.deepEqual(later, []);
   assert.equal(data.books.find(b => b.id === 'sajasohak').hintKind, 'teaching');
   assert.equal(data.books.find(b => b.id === 'myeongsim').hintKind, 'teaching');
   for (const item of data.idioms) {
@@ -114,6 +116,9 @@ test('today shows only 2026-12-16 and hides later days and the game answer', () 
   const index = Gosa.renderIndex(data, today);
   assert.ok(index.includes('사면초가'));
   assert.ok(index.includes('data-date="2026-12-16"'));
+  assert.ok(!index.includes('파부침선'));
+  assert.ok(index.includes('사자성어 맞추기'));
+  assert.ok(index.includes('퀴즈'));
   const day = Gosa.renderDay(data, today, today, Gosa.initialState(), '');
   assert.ok(day.includes('四面楚歌'));
   assert.ok(day.includes('사면초가'));
@@ -137,6 +142,47 @@ test('today shows only 2026-12-16 and hides later days and the game answer', () 
       assert.ok(!future.includes(item.story));
     }
   }
+});
+
+test('hint button reveals a use clue, then one character, without spending a guess', () => {
+  const item = idiom('pabuchimseon');
+  let state = Gosa.initialState();
+  const first = Gosa.renderDay(data, '2026-12-16', '2026-12-16', state, '');
+  assert.match(first, /data-gosa-help/);
+  assert.ok(first.includes('힌트 보기'));
+  assert.ok(!first.includes('힌트 1 · 쓰임과 장면'));
+  state = Gosa.useHelp(state);
+  assert.equal(state.help, 1);
+  assert.equal(state.rows.length, 0);
+  const second = Gosa.renderDay(data, '2026-12-16', '2026-12-16', state, '');
+  assert.ok(second.includes('힌트 1 · 쓰임과 장면'));
+  assert.ok(!second.includes('파부침선'));
+  state = Gosa.useHelp(state);
+  assert.equal(state.help, 2);
+  const third = Gosa.renderDay(data, '2026-12-16', '2026-12-16', state, '');
+  assert.ok(third.includes('힌트 2 · 글자 하나'));
+  assert.ok(third.includes('파'));
+  assert.ok(!third.includes('파부침선'));
+  assert.ok(!third.includes('data-gosa-help'));
+});
+
+test('index shows a past quiz idiom and hides an unsolved quiz answer', () => {
+  const hidden = Gosa.renderIndex(data, '2026-12-17', { solvedDates: [] });
+  assert.ok(hidden.includes('파부침선'));
+  assert.ok(hidden.includes('퀴즈'));
+  const todayHidden = Gosa.renderIndex(data, '2026-12-17', { solvedDates: [] });
+  const game = idiom(data.days.find(d => d.date === '2026-12-17').game);
+  assert.ok(!todayHidden.includes(game.reading));
+  const solved = Gosa.renderIndex(data, '2026-12-17', { solvedDates: ['2026-12-17'] });
+  assert.ok(solved.includes(game.reading));
+  assert.ok(solved.includes('#gosa-day/2026-12-17/quiz'));
+});
+
+test('idiom titles and stories are not duplicated', () => {
+  const readings = data.idioms.map(x => x.reading);
+  assert.equal(new Set(readings).size, readings.length);
+  const stories = data.idioms.map(x => x.story.replace(/\s+/g, ''));
+  assert.equal(new Set(stories).size, stories.length);
 });
 
 test('the maxim page keeps its type and points at the idiom page', () => {

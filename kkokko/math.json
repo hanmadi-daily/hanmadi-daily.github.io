@@ -134,6 +134,130 @@
       "diagram_alt": "지구를 나타내는 원 위에 알렉산드리아의 막대기와 시에네를 표시하고, 두 곳 사이의 각 7.2도가 360도의 50분의 1이므로 두 도시 거리에 50을 곱하면 지구 둘레가 된다고 적은 그림",
       "source_name": "Wikipedia · Eratosthenes",
       "source_url": "https://en.wikipedia.org/wiki/Eratosthenes"
+    },
+    {
+      "date": "2026-12-24",
+      "kind": "logic",
+      "title": "구슬 아홉 개와 저울 두 번",
+      "body": "겉보기는 똑같은 구슬이 아홉 개 있어요. 그중 하나만 다른 구슬보다 가벼워요. 양팔 저울은 두 번만 쓸 수 있어요. 어느 구슬이 가벼운지, 계산기 없이 가려 보세요.",
+      "diagram": "img/math-20261224.webp",
+      "diagram_alt": "구슬 아홉 개와 양팔 저울을 그린 퀴즈 그림",
+      "source_name": "Wikipedia · Balance puzzle",
+      "source_url": "https://en.wikipedia.org/wiki/Balance_puzzle",
+      "quiz": {
+        "prompt": "가벼운 구슬을 찾으려면 어떻게 나누어 재야 할까요?",
+        "choices": [
+          "세 개씩 세 묶음으로 나누고, 두 묶음을 저울에 올린다",
+          "여덟 개를 한 번에 저울에 올린다",
+          "구슬을 하나씩 손에 들어 무게를 짐작한다",
+          "아홉 개를 모두 한 접시에 올린다"
+        ],
+        "answer": 0,
+        "explain": "세 개씩 나누면 한 번에 가벼운 묶음을 가릴 수 있어요. 남은 세 개도 같은 방법으로 한 번 더 재면 가벼운 구슬 하나가 남아요."
+      }
+    },
+    {
+      "date": "2026-12-25",
+      "kind": "trivia",
+      "title": "달력의 크리스마스는 왜 12월 25일일까",
+      "body": "오늘날 많은 나라에서 12월 25일을 크리스마스로 지켜요. 이 날짜는 로마의 동지 축제와 겹치던 시기에 교회의 축일로 자리 잡았다는 설명이 널리 알려져 있어요. 해의 길이가 다시 늘어나기 시작하는 무렵과 맞물려, 한 해의 끝자락 축일이 되었답니다.",
+      "diagram": "img/math-20261225.webp",
+      "diagram_alt": "겨울 달력과 해의 길이를 떠올리게 하는 그림",
+      "source_name": "Wikipedia · Christmas",
+      "source_url": "https://en.wikipedia.org/wiki/Christmas"
+    },
+    {
+      "date": "2026-12-26",
+      "kind": "years",
+      "title": "백 년씩 떨어진 세 해",
+      "body": "1392년, 1492년, 1592년은 숫자만 보면 백 년씩 떨어져 있어요. 그런데 각 해에 동아시아와 세계사에서 큰 일이 있었어요. 해와 사건을 짝지어 보세요.",
+      "diagram": "img/math-20261226.webp",
+      "diagram_alt": "1392, 1492, 1592를 나란히 적은 그림",
+      "source_name": "우리역사넷 · 조선 건국",
+      "source_url": "https://contents.history.go.kr/front/km/view.do?levelId=km_001_0010_0010",
+      "quiz": {
+        "prompt": "세 해와 사건을 옳게 짝지은 것은 무엇일까요?",
+        "choices": [
+          "1392 조선 건국 · 1492 콜럼버스 항해 · 1592 임진왜란",
+          "1392 임진왜란 · 1492 조선 건국 · 1592 콜럼버스 항해",
+          "1392 콜럼버스 항해 · 1492 임진왜란 · 1592 조선 건국",
+          "세 해 모두 같은 전쟁이 시작된 해이다"
+        ],
+        "answer": 0,
+        "explain": "1392년은 고려가 끝나고 조선이 선 해, 1492년은 콜럼버스가 대서양을 건넌 해, 1592년은 임진왜란이 일어난 해예요."
+      }
+    },
+    {
+      "date": "2026-12-27",
+      "kind": "trivia",
+      "title": "피보나치 수는 토끼 이야기에서 나왔어요",
+      "body": "이탈리아의 수학자 피보나치는 1202년 책에서 토끼가 늘어나는 이야기로 수열을 소개했어요. 앞의 두 수를 더하면 다음 수가 되는 규칙이에요. 1, 1, 2, 3, 5, 8처럼 이어지며, 꽃잎이나 솔방울에서도 비슷한 수가 자주 보인대요.",
+      "diagram": "img/math-20261227.webp",
+      "diagram_alt": "수가 차례로 커지는 수열을 그린 그림",
+      "source_name": "Wikipedia · Fibonacci sequence",
+      "source_url": "https://en.wikipedia.org/wiki/Fibonacci_sequence"
+    },
+    {
+      "date": "2026-12-28",
+      "kind": "order",
+      "title": "세 사건을 일어난 차례로",
+      "body": "역사 사건은 숫자만 외우면 앞뒤가 바뀌기 쉬워요. 아래 세 사건은 모두 12월 말에 기록된 일이에요. 일어난 차례가 바른 보기를 골라 보세요.",
+      "diagram": "img/math-20261228.webp",
+      "diagram_alt": "사건 카드를 차례로 늘어놓는 그림",
+      "source_name": "Wikipedia · Silent Night",
+      "source_url": "https://en.wikipedia.org/wiki/Silent_Night",
+      "quiz": {
+        "prompt": "다음 가운데 일어난 차례가 바른 것은 무엇일까요?",
+        "choices": [
+          "1818 「고요한 밤」 초연 → 1895 뤼미에르 영화 상영 → 1968 아폴로 8호 달 궤도",
+          "1968 아폴로 8호 → 1818 「고요한 밤」 → 1895 뤼미에르 영화",
+          "1895 뤼미에르 영화 → 1818 「고요한 밤」 → 1968 아폴로 8호",
+          "세 사건은 같은 해에 일어났다"
+        ],
+        "answer": 0,
+        "explain": "「고요한 밤」은 1818년, 뤼미에르 형제의 영화 상영은 1895년, 아폴로 8호의 달 궤도 비행은 1968년이에요."
+      }
+    },
+    {
+      "date": "2026-12-29",
+      "kind": "trivia",
+      "title": "신문고는 왜 북이었을까",
+      "body": "조선 태종 때 억울한 일을 임금에게 알리려고 신문고를 두었어요. 북소리는 멀리까지 퍼져, 글을 올리기 어려운 사람도 뜻을 전할 수 있었어요. 다만 아무 때나 치는 북은 아니었고, 고을과 감사를 거친 뒤에야 치는 절차가 있었답니다.",
+      "diagram": "img/math-20261229.webp",
+      "diagram_alt": "궁궐 앞의 큰 북을 그린 그림",
+      "source_name": "우리역사넷 · 신문고 설치",
+      "source_url": "https://contents.history.go.kr/front/hm/view.do?levelId=hm_088_0010"
+    },
+    {
+      "date": "2026-12-30",
+      "kind": "logic",
+      "title": "가짜 동전 하나, 저울 한 번",
+      "body": "동전이 세 개 있어요. 둘은 무게가 같고, 하나만 가짜라서 더 가벼워요. 양팔 저울을 딱 한 번만 써서 가짜를 찾아야 해요. 어느 동전을 저울에 올릴지 생각해 보세요.",
+      "diagram": "img/math-20261230.webp",
+      "diagram_alt": "동전 세 개와 양팔 저울을 그린 그림",
+      "source_name": "Wikipedia · Balance puzzle",
+      "source_url": "https://en.wikipedia.org/wiki/Balance_puzzle",
+      "quiz": {
+        "prompt": "한 번만 재서 가벼운 가짜 동전을 찾으려면 어떻게 해야 할까요?",
+        "choices": [
+          "두 개를 저울에 올리고, 수평이면 올리지 않은 동전이 가짜다",
+          "세 개를 모두 한 접시에 올린다",
+          "동전을 하나씩 던져 소리로 가린다",
+          "저울 없이 색깔만 본다"
+        ],
+        "answer": 0,
+        "explain": "두 개를 재서 한쪽이 올라가면 그쪽이 가짜예요. 수평이면 재지 않은 동전이 가짜예요."
+      }
+    },
+    {
+      "date": "2026-12-31",
+      "kind": "trivia",
+      "title": "1년은 왜 365일일까",
+      "body": "지구가 해를 한 바퀴 도는 데는 약 365일 하고도 조금 더 걸려요. 그래서 달력은 보통 365일로 두고, 남는 시간을 모아 4년마다 하루를 더해요. 그날이 윤년의 2월 29일이랍니다.",
+      "diagram": "img/math-20261231.webp",
+      "diagram_alt": "한 해 달력과 윤년을 떠올리게 하는 그림",
+      "source_name": "Wikipedia · Leap year",
+      "source_url": "https://en.wikipedia.org/wiki/Leap_year"
     }
   ]
 }

@@ -71,10 +71,63 @@
       (item.title ? '<h4 class="kk-math-head">' + esc(item.title) + '</h4>' : '') +
       img +
       '<div class="kk-math-text">' + paras + '</div>' +
+      quizHtml(item) +
       (item.source_url
         ? '<p class="kk-math-src">출처: <a href="' + esc(safeUrl(item.source_url)) + '" target="_blank" rel="noopener noreferrer">' + esc(srcName) + '</a></p>'
         : '') +
       '</section>';
+  }
+
+  function quizHtml(item) {
+    var quiz = item && item.quiz;
+    if (!quiz || !Array.isArray(quiz.choices) || quiz.choices.length < 2) return '';
+    var kind = item.kind === 'years' ? '비슷한 해 짝짓기' : item.kind === 'order' ? '사건 순서 묶기' : '머리로 푸는 퀴즈';
+    var buttons = quiz.choices.map(function (choice, i) {
+      return '<button type="button" class="kk-math-choice" data-kk-math-choice="' + i + '">' + esc(choice) + '</button>';
+    }).join('');
+    return '<div class="kk-math-quiz" data-date="' + esc(item.date) + '" data-answer="' + esc(String(quiz.answer)) + '">' +
+      '<p class="kk-math-kind">' + esc(kind) + '</p>' +
+      (quiz.prompt ? '<p class="kk-math-prompt">' + esc(quiz.prompt) + '</p>' : '') +
+      '<div class="kk-math-choices">' + buttons + '</div>' +
+      '<p class="kk-math-result" hidden></p>' +
+      (quiz.explain ? '<p class="kk-math-explain" hidden>' + esc(quiz.explain) + '</p>' : '') +
+      '</div>';
+  }
+
+  function quizKey(date) { return 'kkokko_math_quiz_' + date; }
+
+  function bindQuiz(node) {
+    if (!node || typeof node.querySelector !== 'function') return;
+    var box = node.querySelector('.kk-math-quiz');
+    if (!box) return;
+    var date = box.getAttribute('data-date');
+    var answer = Number(box.getAttribute('data-answer'));
+    var result = box.querySelector('.kk-math-result');
+    var explain = box.querySelector('.kk-math-explain');
+    function paint(picked) {
+      var buttons = box.querySelectorAll('[data-kk-math-choice]');
+      for (var i = 0; i < buttons.length; i++) {
+        buttons[i].disabled = true;
+        if (Number(buttons[i].getAttribute('data-kk-math-choice')) === answer) buttons[i].classList.add('kk-math-answer');
+        if (Number(buttons[i].getAttribute('data-kk-math-choice')) === picked && picked !== answer) buttons[i].classList.add('kk-math-wrong');
+      }
+      if (result) {
+        result.hidden = false;
+        result.textContent = picked === answer ? '맞혔어요.' : '다시 생각해 보면, 표시된 보기가 답이에요.';
+        result.className = 'kk-math-result' + (picked === answer ? ' kk-math-ok' : ' kk-math-no');
+      }
+      if (explain) explain.hidden = false;
+    }
+    var saved = null;
+    try { saved = localStorage.getItem(quizKey(date)); } catch (e) {}
+    if (saved != null && saved !== '') paint(Number(saved));
+    box.addEventListener('click', function (ev) {
+      var btn = ev.target && ev.target.closest ? ev.target.closest('[data-kk-math-choice]') : null;
+      if (!btn || btn.disabled) return;
+      var picked = Number(btn.getAttribute('data-kk-math-choice'));
+      try { localStorage.setItem(quizKey(date), String(picked)); } catch (e) {}
+      paint(picked);
+    });
   }
 
   function setJumpVisible(on) {
@@ -124,8 +177,9 @@
     else el.appendChild(node);
     setJumpVisible(true);
     bindJump();
+    bindQuiz(node);
     return item;
   }
 
-  return { pick: pick, html: html, attach: attach, shortDate: shortDate, setJumpVisible: setJumpVisible };
+  return { pick: pick, html: html, attach: attach, shortDate: shortDate, setJumpVisible: setJumpVisible, quizHtml: quizHtml };
 });

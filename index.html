@@ -303,8 +303,8 @@ function findTheme(id){
 }
 function parseView(){
   const h=location.hash||'';
-  const gd=h.match(/^#gosa-day\/(\d{4})-(\d{2})-(\d{2})$/);
-  if(gd) return {type:'gosa-day',ymd:[+gd[1],+gd[2],+gd[3]]};
+  const gd=h.match(/^#gosa-day\/(\d{4})-(\d{2})-(\d{2})(?:\/(quiz))?$/);
+  if(gd) return {type:'gosa-day',ymd:[+gd[1],+gd[2],+gd[3]],jump:gd[4]||''};
   if(h==='#gosa') return {type:'gosa-index'};
   const td=h.match(/^#theme-day\/(\d{4})-(\d{2})-(\d{2})$/);
   if(td) return {type:'theme-day',ymd:[+td[1],+td[2],+td[3]]};
@@ -440,7 +440,7 @@ function showTheme(id){
   try{history.replaceState(null,'','#theme/'+theme.id);}catch(e){}
   window.scrollTo(0,0);
 }
-function showGosaDay(ymd){
+function showGosaDay(ymd, jump){
   if(!window.Gosa){ render(ymd); return; }
   cur=ymd;const [y,m,d]=ymd;
   const wd=WD[new Date(Date.UTC(y,m-1,d)).getUTCDay()];
@@ -458,9 +458,9 @@ function showGosaDay(ymd){
   document.querySelector('#next').disabled=!Gosa.shiftTarget(date,1,todayStr,Gosa.START);
   document.getElementById('today').disabled=(todayStr===date);
   const box=document.getElementById('gosaBox');
-  if(box) Gosa.mount(box,{mode:'day',date:date,today:todayStr});
-  try{history.replaceState(null,'','#gosa-day/'+date);}catch(e){}
-  window.scrollTo(0,0);
+  if(box) Gosa.mount(box,{mode:'day',date:date,today:todayStr,jump:jump||''});
+  try{history.replaceState(null,'','#gosa-day/'+date+(jump==='quiz'?'/quiz':''));}catch(e){}
+  if(jump!=='quiz') window.scrollTo(0,0);
 }
 function showGosaIndex(){
   if(!window.Gosa){ showIndex(); return; }
@@ -485,7 +485,7 @@ function applyView(){
   else if(v.type==='theme') showTheme(v.id);
   else if(v.type==='theme-day') showThemeDay(v.ymd);
   else if(v.type==='gosa-index') showGosaIndex();
-  else if(v.type==='gosa-day') showGosaDay(v.ymd);
+  else if(v.type==='gosa-day') showGosaDay(v.ymd, v.jump);
   else render(v.ymd);
 }
 

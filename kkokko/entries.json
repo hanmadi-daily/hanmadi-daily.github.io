@@ -376,6 +376,158 @@
           "url": "https://en.wikipedia.org/wiki/Galileo_Galilei"
         }
       ]
+    },
+    {
+      "day": 20,
+      "date": "2026-12-24",
+      "word": "피사의탑",
+      "hero": "img/hero-20261224.webp",
+      "hero_alt": "기울어진 피사의 사탑이 잔디 위에 서 있고, 땅속이 무른 흙으로 그려진 그림",
+      "text": "이탈리아 피사의 종탑은 짓기 시작한 지 얼마 되지 않아 기울기 시작했어요. 땅이 무르고 기초가 얕아 무게를 버티지 못했기 때문이에요. 1990년에는 기울기가 5.5도까지 커졌고, 보수 공사 뒤에는 약 4도로 줄었어요. 갈릴레이가 이 탑에서 무게가 다른 공을 떨어뜨렸다는 이야기는 널리 퍼져 있지만, 역사 기록으로 확인된 실험은 아니랍니다.",
+      "link_from": "어제 ‘갈릴레이’에서 이어졌어요 — 갈릴레이가 피사의 탑에서 물체를 떨어뜨렸다는 이야기가 전해지거든요.",
+      "sources": [
+        {
+          "title": "Wikipedia · Leaning Tower of Pisa",
+          "url": "https://en.wikipedia.org/wiki/Leaning_Tower_of_Pisa"
+        },
+        {
+          "title": "UNESCO · Piazza del Duomo, Pisa",
+          "url": "https://whc.unesco.org/en/list/395/"
+        }
+      ]
+    },
+    {
+      "day": 21,
+      "date": "2026-12-25",
+      "word": "사진",
+      "hero": "img/hero-20261225.webp",
+      "hero_alt": "창가의 나무 상자 카메라와, 오랜 노출 끝에 지붕 풍경이 남은 금속판 그림",
+      "text": "지금까지 남아 있는 가장 오래된 사진은 프랑스의 니세포르 니에프스가 1827년 무렵 찍은 풍경이에요. 그는 빛에 굳는 역청을 금속판에 바르고, 어두운 상자 카메라로 창밖을 오래 비추었어요. 노출은 몇 시간에서 며칠까지 걸렸다고 해요. 오늘날 여행지에서 기울어진 탑을 찍는 일도, 이렇게 빛을 붙잡아 두는 기술에서 시작됐답니다.",
+      "link_from": "어제 ‘피사의탑’에서 이어졌어요 — 기울어진 탑 앞에서 사람들이 사진을 찍으며 탑을 받치는 시늉을 하거든요.",
+      "sources": [
+        {
+          "title": "Wikipedia · View from the Window at Le Gras",
+          "url": "https://en.wikipedia.org/wiki/View_from_the_Window_at_Le_Gras"
+        },
+        {
+          "title": "Harry Ransom Center · The Niépce Heliograph",
+          "url": "https://www.hrc.utexas.edu/niepce-heliograph/"
+        }
+      ]
+    },
+    {
+      "day": 22,
+      "date": "2026-12-26",
+      "word": "은화",
+      "hero": "img/hero-20261226.webp",
+      "hero_alt": "옛 은화와 은 결정이 담긴 접시, 그 옆에 오래된 사진기가 놓인 그림",
+      "text": "은은 예로부터 돈을 만드는 금속이었어요. 은화는 오래 쓰였고, 지금도 기념 주화에 은이 들어가곤 해요. 사진이 퍼지던 시절에는 빛에 반응하는 은 화합물이 필름의 핵심 재료였어요. 은화가 사진과 이어지는 까닭은, 둘 다 이 반짝이는 금속의 성질을 이용했기 때문이랍니다.",
+      "link_from": "어제 ‘사진’에서 이어졌어요 — 오래된 사진은 빛에 반응하는 은 화합물로 상을 남겼거든요.",
+      "sources": [
+        {
+          "title": "Wikipedia · Silver",
+          "url": "https://en.wikipedia.org/wiki/Silver"
+        },
+        {
+          "title": "Wikipedia · Silver halide",
+          "url": "https://en.wikipedia.org/wiki/Silver_halide"
+        }
+      ]
+    },
+    {
+      "day": 23,
+      "date": "2026-12-27",
+      "word": "거울",
+      "hero": "img/hero-20261227.webp",
+      "hero_alt": "유리판 뒤에 얇은 은막이 입혀지며 방이 비치는 거울이 되는 그림",
+      "text": "오늘날의 거울은 유리 뒤에 얇은 금속막을 입혀 만들어요. 1835년 독일의 화학자 리비히는 유리에 은을 입히는 방법을 발표했어요. 그전에는 수은과 주석을 섞은 막이 널리 쓰였는데, 만드는 사람의 건강에 해로웠어요. 은을 입힌 거울이 퍼지면서, 집집마다 얼굴을 비춰 보는 일이 흔해졌답니다.",
+      "link_from": "어제 ‘은화’에서 이어졌어요 — 은화의 재료인 은을 유리 뒤에 입히면 거울이 되거든요.",
+      "sources": [
+        {
+          "title": "Wikipedia · Silvering",
+          "url": "https://en.wikipedia.org/wiki/Silvering"
+        },
+        {
+          "title": "Wikipedia · Justus von Liebig",
+          "url": "https://en.wikipedia.org/wiki/Justus_von_Liebig"
+        }
+      ]
+    },
+    {
+      "day": 24,
+      "date": "2026-12-28",
+      "word": "동화",
+      "hero": "img/hero-20261228.webp",
+      "hero_alt": "펼친 이야기책 위로 숲길과 작은 집이 종이 무대처럼 솟아오른 그림",
+      "text": "동화는 아이들이 듣기 좋게 다듬은 옛이야기예요. 독일의 그림 형제는 여러 지방의 이야기를 모아 1812년 『어린이와 가정을 위한 동화』를 냈어요. 처음에는 지금보다 거친 이야기도 많았고, 여러 판을 거치며 문장이 다듬어졌어요. 거울이 나오는 이야기도 이런 동화 속에 오래 남아 있답니다.",
+      "link_from": "어제 ‘거울’에서 이어졌어요 — 많은 동화에, 진실을 비추거나 말을 하는 거울이 나오거든요.",
+      "sources": [
+        {
+          "title": "Wikipedia · Grimms' Fairy Tales",
+          "url": "https://en.wikipedia.org/wiki/Grimms%27_Fairy_Tales"
+        },
+        {
+          "title": "Wikipedia · Fairy tale",
+          "url": "https://en.wikipedia.org/wiki/Fairy_tale"
+        }
+      ]
+    },
+    {
+      "day": 25,
+      "date": "2026-12-29",
+      "word": "사과",
+      "hero": "img/hero-20261229.webp",
+      "hero_alt": "물통에 빨간 사과가 떠 있고, 자른 사과 살에 작은 공기 구멍이 보이는 그림",
+      "text": "사과는 물에 뜨는 몇 안 되는 과일이에요. 살 사이에 공기가 들어 있어, 전체 무게가 같은 부피의 물보다 가볍기 때문이에요. 잘 익은 사과의 살은 품종에 따라 공기의 비율이 꽤 크대요. 물에 사과를 띄워 입으로 무는 놀이도, 사과가 뜨기 때문에 할 수 있어요.",
+      "link_from": "어제 ‘동화’에서 이어졌어요 — 여러 동화에서 주인공이 사과를 받아 먹거나 나누어 먹거든요.",
+      "sources": [
+        {
+          "title": "Wikipedia · Apple bobbing",
+          "url": "https://en.wikipedia.org/wiki/Apple_bobbing"
+        },
+        {
+          "title": "Journal of Experimental Botany · Air volume of apple fruit",
+          "url": "https://academic.oup.com/jxb/article/55/399/1061/524937"
+        }
+      ]
+    },
+    {
+      "day": 26,
+      "date": "2026-12-30",
+      "word": "뉴턴",
+      "hero": "img/hero-20261230.webp",
+      "hero_alt": "옛 서재에서 유리 프리즘이 햇빛을 무지개 띠로 가르는 그림",
+      "text": "영국의 과학자 아이작 뉴턴은 어두운 방에서 프리즘에 햇빛을 통과시켜, 흰빛이 여러 색으로 갈라지는 것을 보여 주었어요. 그는 갈라진 빛을 다시 모으면 흰빛이 된다는 것도 확인했어요. 사과가 떨어지는 것을 보고 중력을 떠올렸다는 이야기도 유명하지만, 그 일화는 뒤에 전해진 이야기로 보는 편이 안전해요.",
+      "link_from": "어제 ‘사과’에서 이어졌어요 — 사과가 떨어지는 모습을 보고 뉴턴이 중력을 생각했다는 이야기가 전해지거든요.",
+      "sources": [
+        {
+          "title": "Wikipedia · Isaac Newton",
+          "url": "https://en.wikipedia.org/wiki/Isaac_Newton"
+        },
+        {
+          "title": "Wikipedia · Dispersive prism",
+          "url": "https://en.wikipedia.org/wiki/Dispersive_prism"
+        }
+      ]
+    },
+    {
+      "day": 27,
+      "date": "2026-12-31",
+      "word": "무지개",
+      "hero": "img/hero-20261231.webp",
+      "hero_alt": "구름 위에서 본 동그란 무지개, 땅에서는 보이지 않는 아래쪽 반원까지 그려진 그림",
+      "text": "무지개는 빗방울 속에서 햇빛이 꺾이고 반사되며 색이 갈라져 생겨요. 땅에서 보면 활 모양으로 보이지만, 본래 모양은 동그라미예요. 비행기처럼 높은 곳에서는 아래쪽 반원까지 보이기도 해요. 무지개의 한가운데는 언제나 해를 등진 쪽에 있답니다.",
+      "link_from": "어제 ‘뉴턴’에서 이어졌어요 — 뉴턴이 프리즘으로 가른 햇빛의 색이, 하늘의 무지개와 같거든요.",
+      "sources": [
+        {
+          "title": "Wikipedia · Rainbow",
+          "url": "https://en.wikipedia.org/wiki/Rainbow"
+        },
+        {
+          "title": "University of Arizona · Optics of Rainbows",
+          "url": "https://webs.optics.arizona.edu/gsmith/Rainbow.html"
+        }
+      ]
     }
   ]
 }

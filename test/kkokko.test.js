@@ -557,6 +557,38 @@ test('standalone page loads the math module below 소사, with top jump link and
   assert.ok(sw.includes('./kk-math.js') && sw.includes('./math.json'));
 });
 
+test('news, history, and math titles and bodies are not duplicated', () => {
+  const news = JSON.parse(fs.readFileSync(path.join(dir, 'news.json'), 'utf8')).entries;
+  const titles = news.map(e => e.title.replace(/\s+/g, ''));
+  assert.equal(new Set(titles).size, titles.length);
+  const bodies = news.map(e => e.body.replace(/\s+/g, ''));
+  assert.equal(new Set(bodies).size, bodies.length);
+  const urls = news.map(e => e.source_url);
+  assert.equal(new Set(urls).size, urls.length);
+  const history = JSON.parse(fs.readFileSync(path.join(dir, 'history.json'), 'utf8')).entries;
+  const texts = [];
+  for (const day of history) {
+    for (const item of [...day.korea, ...day.world]) texts.push(item.text.replace(/\s+/g, ''));
+  }
+  assert.equal(new Set(texts).size, texts.length);
+  const math = JSON.parse(fs.readFileSync(path.join(dir, 'math.json'), 'utf8')).entries;
+  const mathTitles = math.map(e => e.title.replace(/\s+/g, ''));
+  assert.equal(new Set(mathTitles).size, mathTitles.length);
+});
+
+test('math quiz markup stays compatible and can show a logic question', () => {
+  const MathKK = require(path.join(dir, 'kk-math.js'));
+  const math = JSON.parse(fs.readFileSync(path.join(dir, 'math.json'), 'utf8'));
+  const item = math.entries.find(e => e.date === '2026-12-24');
+  assert.ok(item && item.quiz);
+  const html = MathKK.html(item, { today: '2026-12-24' });
+  assert.ok(html.includes('kk-math-quiz'));
+  assert.ok(html.includes(item.quiz.choices[0]));
+  const plain = math.entries.find(e => e.date === '2026-12-16');
+  const plainHtml = MathKK.html(plain, { today: '2026-12-16' });
+  assert.ok(!plainHtml.includes('kk-math-quiz'));
+});
+
 test('add_math.mjs validates the committed file and rejects a bad entry', () => {
   const { spawnSync } = require('node:child_process');
   const ok = spawnSync(process.execPath, [path.join(dir, 'tools', 'add_math.mjs')], { encoding: 'utf8' });
