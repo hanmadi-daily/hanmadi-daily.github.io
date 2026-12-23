@@ -11,7 +11,7 @@
 
 - 주소(단독 페이지): <https://hanmadi-daily.github.io/kkokko/>
 - 위치: 저장소 `hanmadi-daily/hanmadi-daily.github.io` 의 `kkokko/` 폴더
-- 데이터: `kkokko/entries.json`(이야기), `kkokko/game.json`(내일 단어 스무고개), `kkokko/news.json`(오늘의 별난 뉴스), `kkokko/history.json`(오늘의 소사), `kkokko/math.json`(오늘의 수학 상식). 이야기는 매주, 별난 뉴스·소사·수학 상식은 매일 늘립니다.
+- 데이터: `kkokko/entries.json`(이야기), `kkokko/game.json`(내일 단어 스무고개), `kkokko/news.json`(오늘의 별난 뉴스), `kkokko/history.json`(오늘의 소사), `kkokko/math.json`(오늘의 수학 상식), `kkokko/math_quiz.json`(오늘의 수학 퀴즈), `kkokko/history_quiz.json`(오늘의 역사 퀴즈). 이야기는 매주, 별난 뉴스·소사·수학 상식·수학 퀴즈·역사 퀴즈는 매일 늘립니다.
 
 ## 폴더
 
@@ -22,11 +22,15 @@
 | `news.json` | 오늘의 별난 뉴스. 날짜별 항목. 화면은 오늘(한국 시간)까지만 보여 줍니다. |
 | `history.json` | 오늘의 소사. 날짜별 우리 역사·세계 항목. 화면은 오늘(한국 시간)까지만 보여 줍니다. |
 | `math.json` | 오늘의 수학 상식. 날짜별 항목(제목·본문·그림·출처). 화면은 오늘(한국 시간)까지만 보여 줍니다. |
+| `math_quiz.json` | 오늘의 수학 퀴즈. 날짜별 4지선다·힌트 2단계·해설. 화면은 오늘(한국 시간)까지만 보여 줍니다. |
+| `history_quiz.json` | 오늘의 역사 퀴즈. 날짜별 유형 A(비슷한 연도) 또는 유형 B(순서 묶기). 화면은 오늘(한국 시간)까지만 보여 줍니다. |
 | `img/` | 대표 그림·갤러리 그림·별난 뉴스 삽화·수학 상식 그림(webp). |
 | `kk.js` | 그리는 모듈(전역 이름 `KKokko` 하나). 오늘 카드 + 꼬리 길 + 지난 날 보기. |
 | `kk-news.js` | 별난 뉴스 모듈(전역 이름 `KKokkoNews`). 오늘 카드 아래, 스무고개 위에 붙습니다. |
 | `kk-history.js` | 소사 모듈(전역 이름 `KKokkoHistory`). 별난 뉴스 아래, 스무고개 위에 붙습니다. |
 | `kk-math.js` | 수학 상식 모듈(전역 이름 `KKokkoMath`). 오늘의 소사 바로 아래, 스무고개 위에 붙습니다. |
+| `kk-math-quiz.js` | 수학 퀴즈 모듈(전역 이름 `KKokkoMathQuiz`). 오늘의 수학 상식 바로 아래에 붙습니다. |
+| `kk-history-quiz.js` | 역사 퀴즈 모듈(전역 이름 `KKokkoHistoryQuiz`). 오늘의 수학 퀴즈 바로 아래에 붙습니다. |
 | `kk-game.js` | 스무고개 모듈(전역 이름 `KKokkoGame`). 오늘 카드(와 별난 뉴스·소사) 아래에만 붙습니다. |
 | `kk.css` | 모듈 CSS. 클래스는 모두 `kk-` 로 시작. 색은 `--kk-*` 토큰, 글자 크기는 `--fz`. |
 | `index.html`, `kk-standalone.css`, `kk-page.js` | 단독 페이지용 껍데기(한마디에 붙일 땐 안 씀). |
@@ -35,8 +39,10 @@
 | `tools/add_news.mjs` | 별난 뉴스 항목 JSON을 검사하고, 새 파일을 주면 `news.json`에 더합니다. |
 | `tools/add_history.mjs` | 소사 항목 JSON을 검사하고, 새 파일을 주면 `history.json`에 더합니다. |
 | `tools/add_math.mjs` | 수학 상식 항목 JSON을 검사하고, 새 파일을 주면 `math.json`에 더합니다. 날짜·제목 반복도 막습니다. |
+| `tools/add_math_quiz.mjs` | 수학 퀴즈 항목 JSON을 검사하고, 새 파일을 주면 `math_quiz.json`에 더합니다. |
+| `tools/add_history_quiz.mjs` | 역사 퀴즈 항목 JSON을 검사하고, 새 파일을 주면 `history_quiz.json`에 더합니다. 같은 연도 짝도 막습니다. |
 | `AUTHORING.md`, `MERGE.md` | 이 문서들. |
-| `../test/kkokko.test.js` | 형식·공개 규칙·스무고개 해시·별난 뉴스·소사·수학 상식 시험. |
+| `../test/kkokko.test.js` | 형식·공개 규칙·스무고개 해시·별난 뉴스·소사·수학 상식·수학 퀴즈·역사 퀴즈 시험. |
 
 ## entries.json 형식
 
@@ -304,6 +310,125 @@ node --test test/kkokko.test.js
 `kkokko/sw.js` 의 `CACHE` 를 바꾸고, 올리는 법은 아래 「올리는 법」과 같습니다. 올린 뒤 실제 주소에서 소사 바로 아래 수학 상식 칸이 보이는지, 위 바로가기 「오늘의 수학 상식 →」가 그 칸으로 내려가는지 확인합니다.
 
 
+## 오늘의 수학 퀴즈
+
+꼬리물기 사슬·카드·스무고개·별난 뉴스·소사·오늘의 수학 상식은 그대로 두고, **오늘의 수학 상식 바로 아래**(스무고개 위)에 하루에 하나씩 **계산기 없이 암산과 추리로 푸는 퀴즈**를 올립니다. 일묵쌤이 2026-12-16~17에 정하신 칸이며, 사슬 단어와는 연결하지 않습니다.
+
+### 매일 고르는 규칙
+
+1. **성격.** 8개 구슬 중 무거운 하나를 양팔저울 두 번으로 찾는 문제처럼, 손으로 셈하고 머리로 가리는 두뇌 회전 퀴즈입니다. 공식 암기나 계산기 문제가 아닙니다.
+2. **난이도.** 어렵지도 쉽지도 않게. 어른이 잠깐 멈춰 생각하면 「아하!」 하고 풀었다는 성취감이 남아야 합니다. 좌절하게 만들지 않습니다.
+3. **유형을 날마다 바꿉니다.** `balance`(저울), `jug`(물통), `calendar`(달력·요일), `tournament`(리그·토너먼트), `logic`(참·거짓), `sequence`(수열·규칙), `probability`(확률 직관), `geometry`(도형·자르기), `path`(경로·배치). 이틀 연속 같은 유형을 쓰지 않습니다.
+4. **인터랙션.** 4지선다, 힌트 1 → 힌트 2, 보기를 고르면 정답과 해설. 힌트는 답을 말하지 않고 생각의 문만 열어 줍니다.
+5. **반복 금지.** 앞선 날 `math_quiz.json` 의 제목·문제와 겹치지 않게 합니다. `math.json` 의 수학 상식 주제와도 같은 문제를 내지 않습니다.
+6. **글은 우리 말로.** 쉬운 해요체. 보기 네 개, 정답 번호는 날마다 바꿉니다.
+
+### math_quiz.json 형식
+
+```json
+{
+  "entries": [
+    {
+      "date": "2026-12-23",
+      "title": "짧은 제목(40자 이내)",
+      "kind": "balance",
+      "prompt": "문제 본문. 쉬운 해요체.",
+      "choices": ["보기1", "보기2", "보기3", "보기4"],
+      "answer": 0,
+      "hints": ["힌트 1", "힌트 2"],
+      "explain": "명쾌한 풀이."
+    }
+  ]
+}
+```
+
+- `date`: `YYYY-MM-DD`(한국 날짜). 하루에 하나. 미래 날짜 항목이 파일에 있어도 화면은 오늘까지만 보여 줍니다.
+- `kind`: `balance` · `jug` · `calendar` · `tournament` · `logic` · `sequence` · `probability` · `geometry` · `path` 중 하나.
+- `choices`: 정확히 4개. `answer`: 0부터 세는 정답 번호.
+- `hints`: 정확히 2개. 화면의 「힌트 1」「힌트 2」 버튼이 차례로 엽니다.
+- 홈(오늘 화면)에서는 오늘 날짜 항목을 보여 주고, 없으면 **가장 최근 지난 항목**을 그 날짜 이름(예: 「12월 23일의 수학 퀴즈」)으로 보여 줍니다. 항목이 하나도 없으면 칸을 숨깁니다.
+- 지난 날 보기(`#kkokko/N`)에서는 **그날 날짜의 수학 퀴즈만** 보여 줍니다. 그날에 없으면 숨깁니다.
+- 위치: 오늘의 수학 상식 바로 아래. 위 머리글 바로가기에 「수학 퀴즈 →」를 두고, 누르면 그 칸으로 부드럽게 내려갑니다. 글씨체(맑은 고딕 우선)와 본문 크기(20px)는 다른 칸과 같습니다.
+
+### 매일 검사하고 올리는 법
+
+```bash
+cd <저장소>
+node kkokko/tools/add_math_quiz.mjs path/to/math-quiz-YYYYMMDD.json
+# 이미 math_quiz.json 에 손으로 넣었다면 검사만:
+node kkokko/tools/add_math_quiz.mjs
+node --test test/kkokko.test.js
+```
+
+
+## 오늘의 역사 퀴즈
+
+꼬리물기 사슬·카드·스무고개·별난 뉴스·소사·수학 상식·수학 퀴즈는 그대로 두고, **오늘의 수학 퀴즈 바로 아래**(스무고개 위)에 하루에 하나씩 **역사 퀴즈**를 올립니다. 일묵쌤이 2026-12-16~17에 정하신 칸이며, 사슬 단어와는 연결하지 않습니다.
+
+### 매일 고르는 규칙
+
+1. **유형 A — 비슷한 연도 짝짓기 (`kind: "years"`).** 1392·1492·1592처럼 숫자가 비슷해 기억하기 좋은 연도를 짝지어, 해와 사건을 맞히는 4지선다. 해설에는 짝지은 연도와 사건을 한눈에 정리합니다.
+2. **유형 B — 역사 순서 묶기 (`kind: "order"`).** 사건 3~4개(가·나·다·라)를 주고, 일어난 차례대로 옳게 묶은 보기를 고르는 4지선다. 해설에는 각 사건의 정확한 연도와 흐름을 정리합니다.
+3. **출제.** 날짜별로 유형 A와 유형 B를 번갈아 냅니다. 한국사와 세계사를 날마다 또는 한 문제 안에서 균형 있게 섞습니다.
+4. **사실만.** 모든 연도·사건은 확인된 역사 사실만 씁니다. 한국사는 국사편찬위원회 한국사데이터베이스·우리역사넷·조선왕조실록 기준으로 연도를 맞춥니다. 확인하지 못한 일은 넣지 않습니다.
+5. **반복 금지.** 같은 문제, 같은 연도 짝(연도를 정렬한 묶음)이 앞선 날과 겹치지 않게 합니다.
+6. **글은 우리 말로.** 쉬운 해요체. 보기 네 개. 출처 URL을 1개 이상 답니다.
+
+### history_quiz.json 형식
+
+```json
+{
+  "entries": [
+    {
+      "date": "2026-12-23",
+      "kind": "years",
+      "title": "짧은 제목(40자 이내)",
+      "prompt": "문제 본문.",
+      "pairs": [
+        { "year": 660, "event": "백제 멸망" },
+        { "year": 668, "event": "고구려 멸망" },
+        { "year": 676, "event": "신라의 삼국 통일" }
+      ],
+      "choices": ["보기1", "보기2", "보기3", "보기4"],
+      "answer": 1,
+      "hints": ["힌트 1", "힌트 2"],
+      "explain": "연도와 사건을 한눈에 정리한 해설.",
+      "sources": [
+        { "title": "우리역사넷 · 글 제목", "url": "https://contents.history.go.kr/…" }
+      ]
+    }
+  ]
+}
+```
+
+유형 B는 `pairs` 대신 아래를 씁니다.
+
+```json
+"kind": "order",
+"events": [
+  { "label": "가", "text": "사건", "year": 918 },
+  { "label": "나", "text": "사건", "year": 936 },
+  { "label": "다", "text": "사건", "year": 1392 }
+]
+```
+
+- `date`: `YYYY-MM-DD`(한국 날짜). 하루에 하나. 미래 날짜는 화면에 나오지 않습니다.
+- `kind`: `years`(유형 A) 또는 `order`(유형 B).
+- `events` 는 연도 오름차순으로 적고, 화면에는 연도를 숨긴 채 가·나·다·라만 보여 줍니다.
+- 홈에서는 오늘 항목, 없으면 가장 최근 지난 항목. 지난 날 보기에서는 그날 항목만.
+- 위치: 오늘의 수학 퀴즈 바로 아래. 바로가기 「역사 퀴즈 →」. 글씨체와 본문 20px는 다른 칸과 같습니다.
+
+### 매일 검사하고 올리는 법
+
+```bash
+cd <저장소>
+node kkokko/tools/add_history_quiz.mjs path/to/history-quiz-YYYYMMDD.json
+# 이미 history_quiz.json 에 손으로 넣었다면 검사만:
+node kkokko/tools/add_history_quiz.mjs
+node --test test/kkokko.test.js
+```
+
+
 ## 매주 7일치 더하는 순서
 
 1. 최신 `main` 을 받고, `entries.json` 의 마지막 `day`·`date`·`word`·`link_from` 과 모든 `word` 를 읽는다.
@@ -350,5 +475,7 @@ gh pr merge <번호> --squash --delete-branch --subject "매일 꼬꼬상식 N�
 - [ ] 별난 뉴스를 올리는 날이면: 두 곳 이상에서 확인, 우리 말 2~4문장, 원문 링크, 원래 삽화(`news-YYYYMMDD.webp`), `node kkokko/tools/add_news.mjs` 통과.
 - [ ] 소사를 올리는 날이면: 우리 역사 3–5(가능하면 삼국·고려·조선·근현대, 1900년 이전 하나 이상), 세계 3(동아시아·서양), 출처 URL 확인, 한두 문장 해요체, `node kkokko/tools/add_history.mjs` 통과. 죽음은 역사를 바꾼 경우만.
 - [ ] 수학 상식을 올리는 날이면: 생활 속 재미있는 수학, 수학의 여러 분야를 날마다 돌려 가며 쓰고 이틀 연속 같은 분야·앞선 날과 주제 반복 없음, 비율에 기대지 않음, 속설은 속설로 밝힘, 본문 2~4문장, 원래 그림(`math-YYYYMMDD.webp`), 출처 URL, `node kkokko/tools/add_math.mjs` 통과.
+- [ ] 수학 퀴즈를 올리는 날이면: 계산기 없는 암산·추리, 난이도는 성취감이 남는 정도, 유형을 전날과 다르게, 4지선다·힌트 2·해설, 앞선 문제와 반복 없음, `node kkokko/tools/add_math_quiz.mjs` 통과.
+- [ ] 역사 퀴즈를 올리는 날이면: 유형 A와 B를 번갈아, 한국사·세계사 균형, 국사편찬위원회 기준의 정확한 연도, 같은 연도 짝 반복 없음, 출처 URL, `node kkokko/tools/add_history_quiz.mjs` 통과.
 - [ ] `node --test test/kkokko.test.js` 통과. `sw.js` 의 `CACHE` 를 바꿨다.
 - [ ] 한마디 쪽 파일(`index.html`, 루트 `sw.js`, `data/themes/*`)은 건드리지 않았다.

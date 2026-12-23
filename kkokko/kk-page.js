@@ -33,13 +33,17 @@
     loadJson('game.json', { salt: '', days: {} }),
     loadJson('news.json', { entries: [] }),
     loadJson('history.json', { entries: [] }),
-    loadJson('math.json', { entries: [] })
+    loadJson('math.json', { entries: [] }),
+    loadJson('math_quiz.json', { entries: [] }),
+    loadJson('history_quiz.json', { entries: [] })
   ]).then(function (pair) {
       var data = pair[0];
       var game = pair[1] || { salt: '', days: {} };
       var news = pair[2] || { entries: [] };
       var history = pair[3] || { entries: [] };
       var math = pair[4] || { entries: [] };
+      var mathQuiz = pair[5] || { entries: [] };
+      var historyQuiz = pair[6] || { entries: [] };
       var entries = Array.isArray(data) ? data : data.entries;
       // 단독 페이지에서는 주소에 해시가 없어도 홈으로 본다.
       var view = KKokko.mount(root, entries, {
@@ -50,6 +54,8 @@
           if (typeof KKokkoGame !== 'undefined') KKokkoGame.attach(el, game, r);
           if (typeof KKokkoHistory !== 'undefined') KKokkoHistory.attach(el, history, r);
           if (typeof KKokkoMath !== 'undefined') KKokkoMath.attach(el, math, r);
+          if (typeof KKokkoMathQuiz !== 'undefined') KKokkoMathQuiz.attach(el, mathQuiz, r);
+          if (typeof KKokkoHistoryQuiz !== 'undefined') KKokkoHistoryQuiz.attach(el, historyQuiz, r);
         }
       });
       window.addEventListener('hashchange', function () { view.draw(); window.scrollTo(0, 0); });
