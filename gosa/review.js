@@ -19,6 +19,9 @@
     { id: 'c5', bg: '#4f3d86', fg: '#ffffff', name: '보라' }
   ];
   var session = null;
+  var modalEl = null;
+  var lastMeanBtn = null;
+  var modalKeysBound = false;
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
@@ -52,6 +55,27 @@
     return entry.kind === 'quiz'
       ? '#gosa-day/' + entry.date + '/quiz'
       : '#gosa-day/' + entry.date;
+  }
+
+  function imageSrc(idiom) {
+    if (!idiom || !idiom.image) return '';
+    return idiom.image.indexOf('gosa/') === 0 ? idiom.image : 'gosa/' + idiom.image;
+  }
+
+  function sourceLabel(data, idiom) {
+    if (Gosa && typeof Gosa.bookLabel === 'function') return Gosa.bookLabel(data, idiom) || '';
+    return '';
+  }
+
+  function idiomOf(data, entry) {
+    if (!Gosa || typeof Gosa.idiomById !== 'function' || !entry) return null;
+    return Gosa.idiomById(data, entry.id);
+  }
+
+  function entryById(board, id) {
+    var entries = (board && board.entries) || [];
+    for (var i = 0; i < entries.length; i++) if (entries[i].id === id) return entries[i];
+    return null;
   }
 
   function eligibleIdioms(data, today, solvedDates) {
@@ -332,7 +356,7 @@
       return '<li class="gosa-review-solved" data-review-solved="' + esc(entry.id) + '">' +
         '<span class="gosa-review-chip" style="background:' + esc(color.bg) + ';color:' + esc(color.fg) + '">' +
         esc(entry.reading) + '</span>' +
-        '<a class="gosa-review-mean" href="' + esc(entry.href) + '" data-review-mean="' + esc(entry.id) + '">뜻 보러 가기</a></li>';
+        '<button type="button" class="gosa-review-mean" data-review-mean="' + esc(entry.id) + '">뜻 보러 가기</button></li>';
     }).join('');
     return '<div class="gosa-review-done" data-review-done="1">' +
       '<ul class="gosa-review-list">' + items + '</ul></div>';
@@ -364,6 +388,88 @@
       '</section>';
   }
 
+  function renderMeaning(data, entry) {
+    var idiom = idiomOf(data, entry);
+    if (!idiom) return '';
+    var href = (entry && entry.href) || idiomHref(entry || {});
+    var src = imageSrc(idiom);
+    var source = sourceLabel(data, idiom);
+    var fig = src
+      ? '<figure class="gosa-review-fig"><img src="' + esc(src) + '" alt="' + esc(idiom.alt || idiom.reading) + '"></figure>'
+      : '';
+    var story = idiom.story
+      ? '<div class="pul gosa-review-story"><span class="lab">이야기</span>' + esc(idiom.story) + '</div>'
+      : '';
+    return '<div class="gosa-review-modal" data-review-modal="1">' +
+      '<div class="gosa-review-backdrop" data-review-close="1" tabindex="-1"></div>' +
+      '<div class="gosa-review-dialog" role="dialog" aria-modal="true" aria-labelledby="gosa-review-modal-title">' +
+      '<div class="gosa-review-dialog-bar">' +
+      '<button type="button" class="gosa-review-back" data-review-close="1">← 퀴즈로 돌아가기</button>' +
+      '</div>' +
+      '<div class="gosa-review-detail">' +
+      fig +
+      '<div class="gosa-review-copy">' +
+      '<div class="orig" id="gosa-review-modal-title">' + esc(idiom.hanja) + '</div>' +
+      '<div class="eum"><span class="lab">음</span>' + esc(idiom.reading) + '</div>' +
+      (source ? '<div class="eum gosa-review-source"><span class="lab">출처</span>' + esc(source) + '</div>' : '') +
+      '<div class="pul"><span class="lab">뜻</span>' + esc(idiom.meaning) + '</div>' +
+      '</div></div>' +
+      story +
+      '<a class="gosa-review-day" href="' + esc(href) + '">해당 날짜 페이지에서 보기</a>' +
+      '</div></div>';
+  }
+
+  function onModalKey(ev) {
+    if (!modalEl) return;
+    if (ev.key === 'Escape') {
+      ev.preventDefault();
+      closeMeaning();
+    }
+  }
+
+  function closeMeaning() {
+    if (!modalEl) return;
+    if (modalEl.parentNode) modalEl.parentNode.removeChild(modalEl);
+    modalEl = null;
+    if (typeof document !== 'undefined' && document.body) {
+      document.body.classList.remove('gosa-review-modal-open');
+    }
+    if (typeof document !== 'undefined') document.removeEventListener('keydown', onModalKey);
+    if (lastMeanBtn && typeof lastMeanBtn.focus === 'function') {
+      try { lastMeanBtn.focus(); } catch (e) {}
+    }
+    lastMeanBtn = null;
+  }
+
+  function bindModalChrome() {
+    if (modalKeysBound || typeof window === 'undefined') return;
+    modalKeysBound = true;
+    window.addEventListener('hashchange', closeMeaning);
+  }
+
+  function openMeaning(data, entry, trigger) {
+    if (typeof document === 'undefined' || !document.body) return;
+    var html = renderMeaning(data, entry);
+    if (!html) return;
+    closeMeaning();
+    bindModalChrome();
+    lastMeanBtn = trigger || null;
+    var wrap = document.createElement('div');
+    wrap.innerHTML = html;
+    modalEl = wrap.firstChild;
+    document.body.appendChild(modalEl);
+    document.body.classList.add('gosa-review-modal-open');
+    modalEl.addEventListener('click', function (ev) {
+      var closer = ev.target && ev.target.closest ? ev.target.closest('[data-review-close]') : null;
+      if (!closer || !modalEl.contains(closer)) return;
+      ev.preventDefault();
+      closeMeaning();
+    });
+    document.addEventListener('keydown', onModalKey);
+    var back = modalEl.querySelector('.gosa-review-back');
+    if (back && back.focus) back.focus();
+  }
+
   function todaySolvedDates(today) {
     if (Gosa && typeof Gosa.gameSolved === 'function' && Gosa.gameSolved(today)) return [today];
     return [];
@@ -380,6 +486,7 @@
       if (stillOk) {
         session.key = key;
         session.pool = pool;
+        session.data = data;
         return session;
       }
     }
@@ -387,6 +494,7 @@
       key: key,
       today: today,
       pool: pool,
+      data: data,
       board: pool.length >= NEED ? initialBoard(pool, rng) : null
     };
     return session;
@@ -399,11 +507,20 @@
       if (!btn || !section.contains(btn)) return;
       var current = ensureSession(data, today);
       if (btn.hasAttribute('data-review-new')) {
+        closeMeaning();
         current.board = current.pool.length >= NEED ? initialBoard(current.pool) : null;
         paintSection(section, data, today);
         return;
       }
       if (!current.board) return;
+      if (btn.hasAttribute('data-review-mean')) {
+        var meanId = btn.getAttribute('data-review-mean');
+        var entry = entryById(current.board, meanId);
+        if (current.board.done && entry && current.board.solved[entry.id]) {
+          openMeaning(current.data || data, entry, btn);
+        }
+        return;
+      }
       if (btn.hasAttribute('data-review-hint-btn')) {
         current.board = useHint(current.board);
         paintSection(section, data, today);
@@ -456,6 +573,7 @@
     useHint: useHint,
     renderBoard: renderBoard,
     renderUnavailable: renderUnavailable,
+    renderMeaning: renderMeaning,
     idiomHref: idiomHref,
     attach: attach,
     isCleanReading: isCleanReading

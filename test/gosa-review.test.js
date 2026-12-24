@@ -1,6 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('fs');
+const http = require('http');
 const path = require('path');
 
 const root = path.resolve(__dirname, '..');
@@ -166,14 +167,220 @@ test('completion lists colored idioms with meaning links and no definition dump'
   for (const entry of board.entries) {
     const item = idiom(entry.id);
     assert.ok(page.includes(entry.reading), entry.reading);
-    assert.ok(page.includes('href="' + entry.href + '"'), entry.href);
     assert.ok(page.includes('data-review-mean="' + entry.id + '"'));
+    assert.ok(!page.includes('href="' + entry.href + '"'), entry.href);
     assert.ok(!page.includes(item.meaning), item.meaning);
     assert.ok(!page.includes(item.story), item.story);
     assert.ok(!page.includes(item.hanja), item.hanja);
     if (entry.kind === 'quiz') assert.match(entry.href, /\/quiz$/);
     else assert.equal(entry.href, '#gosa-day/' + entry.date);
   }
+});
+
+test('in-place meaning view shows illustration, meaning, and a return to the solved board', () => {
+  const pool = Review.eligibleIdioms(data, '2026-12-24', []);
+  let board = Review.initialBoard(pool, mulberry32(19));
+  for (const entry of board.entries) board = playReading(board, entry.reading);
+  const solved = Review.renderBoard(board);
+  const locked = (solved.match(/gosa-review-tile locked/g) || []).length;
+  assert.equal(locked, 20);
+  for (const entry of board.entries) {
+    const item = idiom(entry.id);
+    const view = Review.renderMeaning(data, entry);
+    assert.match(view, /data-review-modal="1"/);
+    assert.match(view, /role="dialog"/);
+    assert.match(view, /← 퀴즈로 돌아가기/);
+    assert.match(view, /data-review-close="1"/);
+    assert.ok(view.includes(item.hanja), item.hanja);
+    assert.ok(view.includes(item.reading), item.reading);
+    assert.ok(view.includes(item.meaning), item.meaning);
+    assert.ok(view.includes(item.story), item.story);
+    assert.ok(view.includes('gosa/' + item.image) || view.includes(item.image), item.image);
+    assert.ok(view.includes(Gosa.bookLabel(data, item)), item.id);
+    assert.ok(view.includes('href="' + entry.href + '"'), entry.href);
+    assert.match(view, /해당 날짜 페이지에서 보기/);
+    assert.equal(board.done, true);
+    assert.equal(board.solved[entry.id], entry.color.id);
+  }
+  const again = Review.renderBoard(board);
+  assert.equal(again, solved);
+  assert.equal((again.match(/gosa-review-tile locked/g) || []).length, 20);
+  assert.equal((again.match(/뜻 보러 가기/g) || []).length, 5);
+  assert.match(again, /다섯 성어를 모두 찾았습니다/);
+});
+
+const CHROME = [
+  process.env.CHROME_PATH,
+  '/usr/local/bin/google-chrome',
+  '/usr/bin/google-chrome',
+  '/usr/bin/chromium',
+  '/usr/bin/chromium-browser'
+].find(p => p && fs.existsSync(p));
+
+function contentType(file) {
+  if (file.endsWith('.html')) return 'text/html; charset=utf-8';
+  if (file.endsWith('.js')) return 'application/javascript; charset=utf-8';
+  if (file.endsWith('.css')) return 'text/css; charset=utf-8';
+  if (file.endsWith('.json')) return 'application/json; charset=utf-8';
+  if (file.endsWith('.png')) return 'image/png';
+  if (file.endsWith('.webp')) return 'image/webp';
+  if (file.endsWith('.ico')) return 'image/x-icon';
+  return 'application/octet-stream';
+}
+
+function startServer() {
+  const server = http.createServer((req, res) => {
+    const url = new URL(req.url, 'http://127.0.0.1');
+    res.setHeader('Cache-Control', 'no-store');
+    const file = path.normalize(path.join(root, decodeURIComponent(url.pathname === '/' ? '/index.html' : url.pathname)));
+    if (!file.startsWith(root) || !fs.existsSync(file) || !fs.statSync(file).isFile()) {
+      res.statusCode = 404;
+      res.end('missing');
+      return;
+    }
+    res.setHeader('Content-Type', contentType(file));
+    fs.createReadStream(file).pipe(res);
+  });
+  return new Promise(resolve => {
+    server.listen(0, '127.0.0.1', () => resolve({ server, port: server.address().port }));
+  });
+}
+
+function seoulToday() {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul' }).format(new Date());
+}
+
+async function tileButtons(page) {
+  return page.$$eval('[data-gosa="review"] [data-review-tile]', els => els.map(el => ({
+    id: el.getAttribute('data-review-tile'),
+    ch: (el.getAttribute('aria-label') || '').charAt(0),
+    locked: el.disabled
+  })));
+}
+
+async function clickReading(page, reading) {
+  const tiles = await tileButtons(page);
+  const used = new Set();
+  const ids = [];
+  for (const ch of Array.from(reading)) {
+    const tile = tiles.find(t => t.ch === ch && !t.locked && !used.has(t.id));
+    if (!tile) return false;
+    used.add(tile.id);
+    ids.push(tile.id);
+  }
+  for (const id of ids) {
+    await page.click('[data-review-tile="' + id + '"]');
+  }
+  return true;
+}
+
+async function solveReviewBoard(page, pool) {
+  for (let n = 0; n < 8; n++) {
+    const done = await page.$('[data-review-done="1"]');
+    if (done) return;
+    const before = (await tileButtons(page)).filter(t => t.locked).length;
+    let progressed = false;
+    for (const entry of pool) {
+      const solved = await page.$('[data-review-solved="' + entry.id + '"]');
+      if (solved) continue;
+      const clicked = await clickReading(page, entry.reading);
+      if (!clicked) continue;
+      await page.waitForFunction((lockedBefore) => {
+        const tiles = [...document.querySelectorAll('[data-gosa="review"] [data-review-tile]')];
+        const locked = tiles.filter(el => el.disabled).length;
+        const msg = document.querySelector('[data-review-msg]');
+        return locked > lockedBefore || (msg && /아닙니다/.test(msg.textContent || ''));
+      }, {}, before);
+      const after = (await tileButtons(page)).filter(t => t.locked).length;
+      if (after > before) {
+        progressed = true;
+        break;
+      }
+    }
+    if (!progressed) break;
+  }
+  await page.waitForSelector('[data-review-done="1"]');
+}
+
+test('opening a solved idiom shows an in-place meaning modal and returns to the board', { timeout: 120000 }, async (t) => {
+  if (!CHROME) assert.fail('Chrome is required for the review meaning modal test');
+  const puppeteer = require('puppeteer-core');
+  const { server, port } = await startServer();
+  const browser = await puppeteer.launch({
+    executablePath: CHROME,
+    headless: true,
+    args: ['--no-sandbox', '--disable-dev-shm-usage']
+  });
+  t.after(async () => {
+    await browser.close();
+    await new Promise(resolve => server.close(resolve));
+  });
+  const today = seoulToday();
+  const page = await browser.newPage();
+  await page.setViewport({ width: 1100, height: 860 });
+  await page.goto('http://127.0.0.1:' + port + '/index.html#gosa-day/' + today, { waitUntil: 'networkidle0' });
+  await page.waitForSelector('[data-gosa="review"][data-review="play"]');
+  const pool = Review.eligibleIdioms(data, today, []);
+  await solveReviewBoard(page, pool);
+  const hashBefore = await page.evaluate(() => location.hash);
+  const lockedBefore = await page.$$eval('[data-gosa="review"] .gosa-review-tile.locked', els => els.length);
+  assert.equal(lockedBefore, 20);
+  const first = await page.$eval('[data-review-solved]', el => ({
+    id: el.getAttribute('data-review-solved'),
+    reading: el.querySelector('.gosa-review-chip').textContent
+  }));
+  const item = idiom(first.id);
+  await page.click('[data-review-mean="' + first.id + '"]');
+  await page.waitForSelector('[data-review-modal="1"]');
+  assert.equal(await page.evaluate(() => location.hash), hashBefore);
+  const modalText = await page.$eval('[data-review-modal="1"]', el => el.innerText);
+  assert.match(modalText, /← 퀴즈로 돌아가기/);
+  assert.match(modalText, /뜻/);
+  assert.ok(modalText.includes(item.meaning), item.meaning);
+  assert.ok(modalText.includes(item.hanja), item.hanja);
+  assert.ok(modalText.includes(item.reading), item.reading);
+  const img = await page.$eval('[data-review-modal="1"] img', el => el.getAttribute('src'));
+  assert.ok(img.includes(item.image.replace(/^gosa\//, '')) || img.includes(item.image), img);
+  const imgBox = await page.$eval('[data-review-modal="1"] img', el => {
+    const r = el.getBoundingClientRect();
+    return { top: r.top, bottom: r.bottom, height: r.height };
+  });
+  const meaningBox = await page.$eval('[data-review-modal="1"] .gosa-review-copy .pul', el => {
+    const r = el.getBoundingClientRect();
+    return { top: r.top, bottom: r.bottom };
+  });
+  assert.ok(imgBox.height > 40);
+  assert.ok(imgBox.top >= 0 && meaningBox.bottom <= 860, JSON.stringify({ imgBox, meaningBox }));
+  await page.click('.gosa-review-back');
+  await page.waitForSelector('[data-review-modal="1"]', { hidden: true });
+  assert.equal(await page.evaluate(() => location.hash), hashBefore);
+  assert.equal(await page.$$eval('[data-gosa="review"] .gosa-review-tile.locked', els => els.length), 20);
+  assert.equal(await page.$$eval('[data-review-mean]', els => els.length), 5);
+  const second = await page.$$eval('[data-review-solved]', els => els[1].getAttribute('data-review-solved'));
+  const secondItem = idiom(second);
+  await page.click('[data-review-mean="' + second + '"]');
+  await page.waitForSelector('[data-review-modal="1"]');
+  const secondText = await page.$eval('[data-review-modal="1"]', el => el.innerText);
+  assert.ok(secondText.includes(secondItem.meaning), secondItem.meaning);
+  await page.keyboard.press('Escape');
+  await page.waitForSelector('[data-review-modal="1"]', { hidden: true });
+  assert.equal(await page.$$eval('[data-gosa="review"] .gosa-review-tile.locked', els => els.length), 20);
+  await page.setViewport({ width: 390, height: 844 });
+  await page.click('[data-review-mean="' + first.id + '"]');
+  await page.waitForSelector('[data-review-modal="1"]');
+  const mobileImg = await page.$eval('[data-review-modal="1"] img', el => {
+    const r = el.getBoundingClientRect();
+    return { top: r.top, bottom: r.bottom, height: r.height };
+  });
+  const mobileMean = await page.$eval('[data-review-modal="1"] .gosa-review-copy .pul', el => {
+    const r = el.getBoundingClientRect();
+    return { top: r.top, bottom: r.bottom };
+  });
+  assert.ok(mobileImg.height > 40);
+  assert.ok(mobileImg.top >= 0 && mobileMean.bottom <= 844, JSON.stringify({ mobileImg, mobileMean }));
+  await page.mouse.click(8, 8);
+  await page.waitForSelector('[data-review-modal="1"]', { hidden: true });
+  assert.equal(await page.$$eval('[data-review-mean]', els => els.length), 5);
 });
 
 test('hint stays light and a new board can be built from the same pool', () => {
