@@ -405,6 +405,13 @@
     return gameSolved(date);
   }
 
+  function attachReview(el, data, date, today) {
+    var review = (typeof globalThis !== 'undefined' && globalThis.GosaReview) ||
+      (typeof window !== 'undefined' && window.GosaReview) || null;
+    if (!review || typeof review.attach !== 'function') return;
+    review.attach(el, { data: data, date: date, today: today });
+  }
+
   function renderIndex(data, today, opts) {
     opts = opts || {};
     var now = asDate(today);
@@ -526,6 +533,7 @@
           var field = el.querySelector('[data-gosa-input]');
           if (field) field.focus();
         }
+        attachReview(el, data, date, today);
       }
       paint(false);
       return data;
@@ -553,6 +561,8 @@
     hintKind: hintKind,
     renderDay: renderDay,
     renderIndex: renderIndex,
+    quizOpen: quizOpen,
+    gameSolved: gameSolved,
     load: load,
     mount: mount
   };
