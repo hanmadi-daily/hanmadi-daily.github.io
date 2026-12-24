@@ -1,4 +1,4 @@
-const CACHE = 'hanmadi-band-card-20261224';
+const CACHE = 'hanmadi-band-share-20261224';
 const PRECACHE = [
   './',
   './index.html',

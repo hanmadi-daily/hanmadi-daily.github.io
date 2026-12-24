@@ -20,8 +20,11 @@
   var HOME = 'hanmadi-daily.github.io';
   var COPY_OK = '밴드용 카드 이미지가 복사됐습니다 (Ctrl+V로 붙여넣기)';
   var SAVE_OK = '밴드용 카드 이미지가 저장됐습니다';
+  var MOBILE_SAVE_OK = '이미지가 저장됐습니다 (밴드에서 사진 첨부)';
   var FAIL = '카드 이미지를 만들지 못했습니다. 다시 눌러 주세요';
   var COPY_LABEL = '밴드용 카드 복사';
+  var SHARE_LABEL = '밴드로 공유';
+  var SHARE_TITLE = '오늘의 한마디';
   var SAVE_LABEL = '이미지 저장';
 
   var PALETTE = {
@@ -54,6 +57,10 @@
   var toastTimer = 0;
   var copyBtnTimer = 0;
   var saveBtnTimer = 0;
+  var cachedBlob = null;
+  var cachedKey = '';
+  var precacheTimer = 0;
+  var sceneWatching = false;
 
   function pad2(n) { return String(n).padStart(2, '0'); }
 
@@ -805,6 +812,86 @@
     });
   }
 
+  function sceneKey() {
+    return filename() + '|' + nodeText(document.getElementById('date')) + '|' + themeTitle();
+  }
+
+  function rememberBlob(blob) {
+    cachedBlob = blob;
+    cachedKey = sceneKey();
+    return blob;
+  }
+
+  function currentCachedBlob() {
+    if (cachedBlob && cachedKey === sceneKey()) return cachedBlob;
+    return null;
+  }
+
+  function schedulePrecache() {
+    if (!isMobileDevice()) return;
+    clearTimeout(precacheTimer);
+    precacheTimer = setTimeout(function () {
+      renderPng().then(rememberBlob).catch(function () {});
+    }, 30);
+  }
+
+  function watchScene() {
+    if (sceneWatching || typeof MutationObserver !== 'function') return;
+    sceneWatching = true;
+    var obs = new MutationObserver(function () { schedulePrecache(); });
+    ['cards', 'themeBox', 'gosaBox', 'memoTop', 'memoBottom', 'date'].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) obs.observe(el, { childList: true, subtree: true, characterData: true });
+    });
+    root.addEventListener('hashchange', schedulePrecache);
+  }
+
+  function isMobileDevice() {
+    var nav = root.navigator || {};
+    var ua = String(nav.userAgent || '');
+    if (/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini|Mobile/i.test(ua)) return true;
+    if (/Whale/i.test(ua) && /Mobile|Android|iPhone|iPad/i.test(ua)) return true;
+    if (nav.platform === 'MacIntel' && (nav.maxTouchPoints || 0) > 1) return true;
+    try {
+      if (root.matchMedia && root.matchMedia('(pointer: coarse)').matches) return true;
+    } catch (e) {}
+    return false;
+  }
+
+  function copyIdleLabel() {
+    return isMobileDevice() ? SHARE_LABEL : COPY_LABEL;
+  }
+
+  function applyCopyLabel() {
+    var btn = document.getElementById('bandCopyBtn');
+    if (!btn || copyBtnTimer) return;
+    btn.textContent = copyIdleLabel();
+  }
+
+  function pngFile(blob) {
+    return new File([blob], filename(), { type: 'image/png' });
+  }
+
+  function probePngFile() {
+    try {
+      return new File([new Uint8Array([137, 80, 78, 71, 13, 10, 26, 10])], 'probe.png', { type: 'image/png' });
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function canShareFiles(file) {
+    var nav = root.navigator || {};
+    if (typeof nav.share !== 'function' || typeof nav.canShare !== 'function') return false;
+    var target = file || probePngFile();
+    if (!target) return false;
+    try {
+      return nav.canShare({ files: [target] }) === true;
+    } catch (err) {
+      return false;
+    }
+  }
+
   function canClipboardImage() {
     return !!(root.ClipboardItem && navigator.clipboard && typeof navigator.clipboard.write === 'function');
   }
@@ -861,31 +948,92 @@
     }
   }
 
-  function saveBlob(blob) {
+  function saveBlob(blob, toastMsg) {
     downloadBlob(blob, filename());
-    showToast(SAVE_OK);
-    flashButton(document.getElementById('bandCopyBtn'), '저장됨', COPY_LABEL, 'copy');
-    flashButton(document.getElementById('bandSaveBtn'), '저장됨', SAVE_LABEL, 'save');
+    showToast(toastMsg || SAVE_OK);
+    flashButton(document.getElementById('bandCopyBtn'), '저장됨', copyIdleLabel(), 'copy');
   }
 
-  function onCopy() {
+  function failCopy() {
+    showToast(FAIL);
+    flashButton(document.getElementById('bandCopyBtn'), isMobileDevice() ? '공유 실패' : '복사 실패', copyIdleLabel(), 'copy');
+  }
+
+  function restoreCopyButton() {
+    var btn = document.getElementById('bandCopyBtn');
+    if (!btn) return;
+    clearTimeout(copyBtnTimer);
+    copyBtnTimer = 0;
+    btn.textContent = copyIdleLabel();
+  }
+
+  function sharePng(blob) {
+    var file;
+    try {
+      file = pngFile(blob);
+    } catch (e) {
+      saveBlob(blob, MOBILE_SAVE_OK);
+      return Promise.resolve();
+    }
+    if (!canShareFiles(file)) {
+      saveBlob(blob, MOBILE_SAVE_OK);
+      return Promise.resolve();
+    }
+    var sharePromise;
+    try {
+      sharePromise = navigator.share({ files: [file], title: SHARE_TITLE });
+    } catch (err) {
+      if (err && err.name === 'AbortError') {
+        restoreCopyButton();
+        return Promise.resolve();
+      }
+      saveBlob(blob, MOBILE_SAVE_OK);
+      return Promise.resolve();
+    }
+    return Promise.resolve(sharePromise).then(function () {
+      flashButton(document.getElementById('bandCopyBtn'), '공유됨', copyIdleLabel(), 'copy');
+    }).catch(function (err) {
+      if (err && err.name === 'AbortError') {
+        restoreCopyButton();
+        return;
+      }
+      saveBlob(blob, MOBILE_SAVE_OK);
+    });
+  }
+
+  function onMobileShare() {
+    var ready = currentCachedBlob();
+    if (ready) {
+      sharePng(ready);
+      schedulePrecache();
+      return;
+    }
+    renderPng().then(function (blob) {
+      rememberBlob(blob);
+      return sharePng(blob);
+    }).catch(failCopy);
+  }
+
+  function onDesktopCopy() {
     var blobPromise = renderPng();
     if (canClipboardImage()) {
       writeClipboard(blobPromise).then(function () {
         showToast(COPY_OK);
         flashButton(document.getElementById('bandCopyBtn'), '복사됨', COPY_LABEL, 'copy');
       }).catch(function () {
-        blobPromise.then(saveBlob).catch(function () {
-          showToast(FAIL);
-          flashButton(document.getElementById('bandCopyBtn'), '복사 실패', COPY_LABEL, 'copy');
-        });
+        blobPromise.then(function (blob) { saveBlob(blob); }).catch(failCopy);
       });
       return;
     }
-    blobPromise.then(saveBlob).catch(function () {
-      showToast(FAIL);
-      flashButton(document.getElementById('bandCopyBtn'), '복사 실패', COPY_LABEL, 'copy');
-    });
+    blobPromise.then(function (blob) { saveBlob(blob); }).catch(failCopy);
+  }
+
+  function onCopy() {
+    if (isMobileDevice()) {
+      onMobileShare();
+      return;
+    }
+    onDesktopCopy();
   }
 
   function onSave() {
@@ -902,8 +1050,13 @@
   function init() {
     var copyBtn = document.getElementById('bandCopyBtn');
     var saveBtn = document.getElementById('bandSaveBtn');
+    applyCopyLabel();
     if (copyBtn) copyBtn.onclick = onCopy;
     if (saveBtn) saveBtn.onclick = onSave;
+    if (isMobileDevice()) {
+      watchScene();
+      schedulePrecache();
+    }
   }
 
   var api = {
@@ -911,8 +1064,11 @@
     renderPng: renderPng,
     filename: filename,
     init: init,
+    isMobileDevice: isMobileDevice,
     COPY_OK: COPY_OK,
-    SAVE_OK: SAVE_OK
+    SAVE_OK: SAVE_OK,
+    MOBILE_SAVE_OK: MOBILE_SAVE_OK,
+    SHARE_LABEL: SHARE_LABEL
   };
   root.HanmadiBandCard = api;
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
