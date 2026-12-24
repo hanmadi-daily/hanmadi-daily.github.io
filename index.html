@@ -88,6 +88,12 @@ main{max-width:640px;margin:0 auto;padding:12px}
 .theme-full{margin-top:8px;padding:12px 12px 10px;border:1px dashed var(--line);border-radius:12px;background:rgba(255,255,255,.45)}
 .theme-full.hidden{display:none}
 mark.theme-quote{background:#f6e08a;color:inherit;padding:0 .12em;border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.band-copy-row{display:flex;justify-content:center;margin:2px 0 4px}
+.band-copy-row.hidden{display:none}
+#bandCopyBtn{font:inherit;font-size:16px;border:1px solid #c9b48f;background:#fffaf0;color:var(--ink);border-radius:12px;padding:6px 14px;min-height:44px;min-width:8.5em;cursor:pointer;word-break:keep-all;-webkit-tap-highlight-color:transparent}
+#bandCopyBtn:active{transform:scale(.97)}
+.band-toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:20;max-width:min(92vw,420px);padding:10px 16px;border-radius:12px;background:#3b2f24;color:#fffaf0;font-size:16px;line-height:1.4;text-align:center;box-shadow:0 4px 16px rgba(60,40,20,.25);word-break:keep-all}
+.band-toast.hidden{display:none}
 /* THEME-CSS-END */
 </style>
 <link rel="stylesheet" href="gosa/gosa.css">
@@ -106,6 +112,9 @@ mark.theme-quote{background:#f6e08a;color:inherit;padding:0 .12em;border-radius:
   <div class="nav-sub" id="navSub"></div>
 </header>
 <main>
+  <div class="band-copy-row" id="bandCopyRow">
+    <button type="button" id="bandCopyBtn">밴드용 복사</button>
+  </div>
   <div id="memoTop"></div>
   <div id="themeBox"></div>
   <div id="gosaBox"></div>
@@ -345,12 +354,17 @@ function setChrome(mode, theme){
   const sub=document.getElementById('navSub');
   const idxBtn=document.getElementById('themeIdxBtn');
   const dateNav=document.querySelector('header .nav');
+  const bandRow=document.getElementById('bandCopyRow');
   const gosaBox=document.getElementById('gosaBox');
   const gosaMode=mode==='gosa-day'||mode==='gosa-index';
   if(gosaBox && !gosaMode){ gosaBox.dataset.gosaToken=''; gosaBox.innerHTML=''; }
   if(dateNav){
     if(mode==='index'||mode==='theme'||mode==='gosa-index') dateNav.classList.add('hidden');
     else dateNav.classList.remove('hidden');
+  }
+  if(bandRow){
+    if(mode==='index'||mode==='gosa-index') bandRow.classList.add('hidden');
+    else bandRow.classList.remove('hidden');
   }
   if(mode==='day'||mode==='theme-day'||mode==='index'||mode==='theme'){
     const navBtns=document.querySelectorAll('header .nav button');
@@ -538,6 +552,177 @@ setFz(fz);
 document.getElementById('bigger').onclick=()=>setFz(fz+0.1);
 document.getElementById('smaller').onclick=()=>setFz(fz-0.1);
 document.getElementById('foot').innerHTML=`명심보감 ${D.mx.length} · 채근담 ${D.cg.length} · 증광현문 ${D.zg.length} · 서양 ${D.w.length}구절<br>원문은 옛 공개 판본(위키문헌 明心寶鑑·菜根譚 明刻本·增廣昔時賢文, George Long 역 『명상록』, 프랭클린 원문, KJV 잠언)에서, 음과 풀이는 새로 썼습니다. 영어 구절은 이 공개 판본의 옛 말투(thou·thy·-eth)만 오늘 영어로 고쳤습니다.<br>시작일 2026-11-05 · 같은 날짜는 언제나 같은 구절`;
+const BAND_HOME='https://hanmadi-daily.github.io/';
+const BAND_OK='밴드용 글이 복사됐습니다';
+const BAND_FAIL='복사하지 못했습니다. 다시 눌러 주세요';
+let bandToastTimer=0;
+let bandBtnTimer=0;
+function bandShown(el){
+  if(!el) return false;
+  if(el.closest && el.closest('.hidden')) return false;
+  const st=window.getComputedStyle(el);
+  return st.display!=='none' && st.visibility!=='hidden';
+}
+function bandNodeText(el){
+  if(!el) return '';
+  return String(el.innerText||el.textContent||'').replace(/\u00a0/g,' ').replace(/[ \t]+\n/g,'\n').replace(/\n{3,}/g,'\n\n').trim();
+}
+function bandLabeledText(el){
+  if(!el) return '';
+  const clone=el.cloneNode(true);
+  clone.querySelectorAll('.lab').forEach(n=>n.remove());
+  return bandNodeText(clone);
+}
+function bandSkipCard(card){
+  if(!bandShown(card)) return true;
+  if(card.querySelector('.theme-index,.gosa-index')) return true;
+  const g=card.getAttribute('data-gosa');
+  return g==='game'||g==='index'||g==='locked';
+}
+function bandPushField(lines, label, value){
+  if(!value) return;
+  if(lines.length && lines[lines.length-1]!=='') lines.push('');
+  if(label) lines.push(label);
+  lines.push(value);
+}
+function bandItemLines(root){
+  const lines=[];
+  const orig=root.querySelector(':scope > .orig, :scope > .en');
+  const eum=root.querySelector(':scope > .eum');
+  const puls=[...root.querySelectorAll(':scope > .pul')];
+  const src=root.querySelector(':scope > .src');
+  const chap=root.querySelector(':scope > .chap');
+  if(chap) bandPushField(lines,'',bandNodeText(chap));
+  if(orig) bandPushField(lines,'',bandNodeText(orig));
+  if(eum) bandPushField(lines,'음',bandLabeledText(eum));
+  puls.forEach(pul=>{
+    const lab=pul.querySelector('.lab');
+    bandPushField(lines, lab?bandNodeText(lab):'풀이', bandLabeledText(pul));
+  });
+  const full=root.querySelector(':scope > .theme-full');
+  if(full && bandShown(full)){
+    const fullOrig=full.querySelector('.orig, .en');
+    const fullEum=full.querySelector('.eum');
+    const fullPul=full.querySelector('.pul');
+    bandPushField(lines,'전체 원문',bandNodeText(fullOrig));
+    if(fullEum) bandPushField(lines,'음',bandLabeledText(fullEum));
+    if(fullPul) bandPushField(lines,'풀이',bandLabeledText(fullPul));
+  }
+  if(src) bandPushField(lines,'출처',bandNodeText(src));
+  [...root.querySelectorAll(':scope > .gosa-note')].forEach(note=>bandPushField(lines,'',bandNodeText(note)));
+  return lines;
+}
+function bandCardBlock(card){
+  const lines=[];
+  const book=card.querySelector(':scope > .head .book');
+  const title=card.querySelector(':scope > .head .theme-title');
+  const intro=card.querySelector(':scope > .theme-sub');
+  if(book){
+    const hz=book.querySelector('.hz');
+    const hzText=hz?bandNodeText(hz):'';
+    const name=bandNodeText(book).replace(hzText,'').replace(/\s+/g,' ').trim();
+    lines.push('['+[name,hzText].filter(Boolean).join(' ')+']');
+  }
+  if(title) bandPushField(lines,'주제',bandNodeText(title));
+  if(intro) bandPushField(lines,'',bandNodeText(intro));
+  const items=[...card.querySelectorAll(':scope > .item')];
+  if(items.length){
+    items.forEach((item,i)=>{
+      if(i) lines.push('');
+      lines.push(...bandItemLines(item));
+    });
+  }else{
+    lines.push(...bandItemLines(card));
+  }
+  return lines.join('\n').trim();
+}
+function bandThemeTitle(){
+  const jump=document.getElementById('themeTodayBtn');
+  if(jump && bandShown(jump)){
+    const m=String(jump.textContent||'').match(/오늘의 주제\s*·\s*(.+?)\s*▶/);
+    if(m) return m[1].trim();
+  }
+  const title=document.querySelector('#themeBox .theme-title');
+  return title && bandShown(title) ? bandNodeText(title) : '';
+}
+function buildBandCopyText(){
+  const parts=[];
+  const date=bandNodeText(document.getElementById('date'));
+  parts.push('오늘의 한마디');
+  if(date) parts.push(date);
+  const theme=bandThemeTitle();
+  if(theme) parts.push('주제: '+theme);
+  const cards=[...document.querySelectorAll('#memoTop .card, #themeBox .card, #gosaBox .card, #cards .card, #memoBottom .card')];
+  const blocks=[];
+  cards.forEach(card=>{
+    if(bandSkipCard(card)) return;
+    const block=bandCardBlock(card);
+    if(block) blocks.push(block);
+  });
+  if(!blocks.length) return '';
+  parts.push('', blocks.join('\n\n'), '', BAND_HOME);
+  return parts.join('\n').replace(/\n{3,}/g,'\n\n').trim()+'\n';
+}
+function bandFallbackCopy(text){
+  const ta=document.createElement('textarea');
+  ta.value=text;
+  ta.setAttribute('readonly','');
+  ta.setAttribute('aria-hidden','true');
+  ta.style.cssText='position:fixed;top:0;left:0;width:1px;height:1px;padding:0;border:0;opacity:0;';
+  document.body.appendChild(ta);
+  ta.focus();
+  ta.select();
+  try{ta.setSelectionRange(0,text.length);}catch(e){}
+  let ok=false;
+  try{ok=document.execCommand('copy');}catch(e){ok=false;}
+  document.body.removeChild(ta);
+  return ok;
+}
+function copyBandText(text){
+  if(navigator.clipboard && typeof navigator.clipboard.writeText==='function'){
+    return navigator.clipboard.writeText(text).then(()=>true).catch(()=>bandFallbackCopy(text));
+  }
+  return Promise.resolve(bandFallbackCopy(text));
+}
+function showBandToast(msg){
+  let toast=document.getElementById('bandToast');
+  if(!toast){
+    toast=document.createElement('div');
+    toast.id='bandToast';
+    toast.className='band-toast hidden';
+    toast.setAttribute('role','status');
+    toast.setAttribute('aria-live','polite');
+    document.body.appendChild(toast);
+  }
+  toast.textContent=msg;
+  toast.classList.remove('hidden');
+  clearTimeout(bandToastTimer);
+  bandToastTimer=setTimeout(()=>toast.classList.add('hidden'),1800);
+}
+function flashBandButton(ok){
+  const btn=document.getElementById('bandCopyBtn');
+  if(!btn) return;
+  btn.textContent=ok?'복사됨':'복사 실패';
+  clearTimeout(bandBtnTimer);
+  bandBtnTimer=setTimeout(()=>{btn.textContent='밴드용 복사';},1800);
+}
+function onBandCopy(){
+  const text=buildBandCopyText();
+  if(!text){
+    showBandToast(BAND_FAIL);
+    flashBandButton(false);
+    return;
+  }
+  copyBandText(text).then(ok=>{
+    showBandToast(ok?BAND_OK:BAND_FAIL);
+    flashBandButton(!!ok);
+  }).catch(()=>{
+    showBandToast(BAND_FAIL);
+    flashBandButton(false);
+  });
+}
+const bandCopyBtn=document.getElementById('bandCopyBtn');
+if(bandCopyBtn) bandCopyBtn.onclick=onBandCopy;
 applyView();
 </script>
 <script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");</script>
