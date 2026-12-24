@@ -1,4 +1,4 @@
-const CACHE = 'hanmadi-ganeunhae-20261223';
+const CACHE = 'hanmadi-gosa-review-20261224';
 const PRECACHE = [
   './',
   './index.html',
@@ -11,6 +11,7 @@ const PRECACHE = [
   './icon2-192.png',
   './icon2-512.png',
   './gosa/gosa.js',
+  './gosa/review.js',
   './gosa/gosa.css',
   './gosa/data.json'
 ];

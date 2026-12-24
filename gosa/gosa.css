@@ -70,3 +70,52 @@
 .gosa-index a:hover,.gosa-index a:focus{color:var(--accent)}
 .gosa-index .n{color:var(--sub);font-size:.85em;margin-right:8px}
 .gosa-index .b{color:var(--sub);font-size:.8em;margin-left:6px}
+.gosa-review{scroll-margin-top:88px}
+.gosa-review .gosa-lead{margin:0 0 10px}
+.gosa-review-board{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:8px 0 4px;
+}
+.gosa-review-tile{
+  position:relative;min-height:52px;aspect-ratio:1;
+  display:flex;align-items:center;justify-content:center;
+  font:inherit;font-size:calc(24px * var(--fz));font-weight:700;line-height:1;
+  border-radius:12px;border:1px solid #c9b48f;background:#fffaf0;color:var(--ink);
+  cursor:pointer;padding:0;-webkit-tap-highlight-color:transparent;
+}
+.gosa-review-tile.selected{
+  outline:3px solid #8a4b2a;outline-offset:1px;background:#fff3d8;
+}
+.gosa-review-tile.hint:not(.locked){
+  box-shadow:inset 0 0 0 2px #b8946a;background:#fff6e4;
+}
+.gosa-review-tile.locked{cursor:default}
+.gosa-review-tile:active:not(:disabled){transform:scale(.97)}
+.gosa-review-ord{
+  position:absolute;top:4px;left:6px;font-size:11px;font-weight:700;color:#8a4b2a;
+}
+.gosa-review-shake{animation:gosa-review-shake .35s ease}
+@keyframes gosa-review-shake{
+  0%,100%{transform:translateX(0)}
+  25%{transform:translateX(-4px)}
+  75%{transform:translateX(4px)}
+}
+.gosa-review-list{list-style:none;margin:8px 0 0;padding:0}
+.gosa-review-solved{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:8px 0;border-bottom:1px dashed var(--line);
+}
+.gosa-review-chip{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:7.5em;padding:6px 10px;border-radius:999px;
+  font-size:calc(18px * var(--fz));font-weight:700;
+}
+.gosa-review-mean{
+  flex:0 0 auto;font-size:calc(16px * var(--fz));color:var(--accent);
+  text-decoration:none;border:1px solid #c9b48f;border-radius:12px;
+  padding:8px 12px;min-height:44px;display:inline-flex;align-items:center;background:#fffaf0;
+}
+.gosa-review-mean:hover,.gosa-review-mean:focus{color:#fff;background:var(--accent);border-color:var(--accent)}
+@media (min-width:640px){
+  .gosa-review-board{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .gosa-review-tile{min-height:60px;font-size:calc(26px * var(--fz))}
+}
