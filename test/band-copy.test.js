@@ -3,9 +3,11 @@ const assert = require('node:assert/strict');
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
+const os = require('os');
 
 const root = path.resolve(__dirname, '..');
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const bandJs = fs.readFileSync(path.join(root, 'band-card.js'), 'utf8');
 const CHROME = [
   process.env.CHROME_PATH,
   '/usr/local/bin/google-chrome',
@@ -43,23 +45,48 @@ function startServer() {
   });
 }
 
-test('band copy button keeps the existing maxim type and clipboard fallback', () => {
+function pngSize(buf) {
+  assert.equal(buf.slice(0, 8).toString('hex'), '89504e470d0a1a0a');
+  return { width: buf.readUInt32BE(16), height: buf.readUInt32BE(20) };
+}
+
+async function pngFromPage(page) {
+  const bytes = await page.evaluate(async () => {
+    const blob = await HanmadiBandCard.renderPng();
+    return Array.from(new Uint8Array(await blob.arrayBuffer()));
+  });
+  return Buffer.from(bytes);
+}
+
+test('band card copy keeps the existing maxim type and draws a PNG card', () => {
   assert.match(html, /id="bandCopyBtn"/);
-  assert.match(html, />밴드용 복사</);
-  assert.match(html, /navigator\.clipboard\.writeText/);
-  assert.match(html, /document\.execCommand\('copy'\)/);
-  assert.match(html, /밴드용 글이 복사됐습니다/);
-  assert.match(html, /https:\/\/hanmadi-daily\.github\.io\//);
+  assert.match(html, /id="bandSaveBtn"/);
+  assert.match(html, />밴드용 카드 복사</);
+  assert.match(html, />이미지 저장</);
+  assert.equal(html.includes('id="bandCopyRow"'), false);
+  assert.match(html, /id="themeIdxBtn">주제 목차<\/button>\s*<button type="button" id="bandCopyBtn">밴드용 카드 복사<\/button>\s*<button type="button" id="bandSaveBtn">이미지 저장<\/button>/);
+  assert.match(html, /src="band-card.js"/);
+  assert.match(bandJs, /canvas\.toBlob|toDataURL\('image\/png'\)/);
+  assert.match(bandJs, /image\/png/);
+  assert.match(bandJs, /ClipboardItem/);
+  assert.match(bandJs, /navigator\.clipboard\.write/);
+  assert.match(bandJs, /밴드용 카드 이미지가 복사됐습니다 \(Ctrl\+V로 붙여넣기\)/);
+  assert.match(bandJs, /밴드용 카드 이미지가 저장됐습니다/);
+  assert.match(bandJs, /오늘의한마디_/);
+  assert.match(bandJs, /SCALE = 2/);
+  assert.equal(html.includes('navigator.clipboard.writeText'), false);
+  assert.equal(html.includes('밴드용 글이 복사됐습니다'), false);
   assert.match(html, /font-family:"Malgun Gothic","맑은 고딕"/);
   assert.match(html, /\.orig\{font-size:calc\(25px\*var\(--fz\)\)/);
   assert.match(html, /\.eum\{font-size:calc\(18px\*var\(--fz\)\)/);
   assert.match(html, /\.pul\{font-size:calc\(19px\*var\(--fz\)\)/);
 });
 
-test('band copy uses the visible day, falls back, and leaves other controls working', { timeout: 120000 }, async (t) => {
+test('band card copy uses the visible day, falls back to save, and leaves other controls working', { timeout: 120000 }, async (t) => {
   if (!CHROME) assert.fail('Chrome is required for the band copy test');
   const puppeteer = require('puppeteer-core');
   const { server, port } = await startServer();
+  const downloadDir = fs.mkdtempSync(path.join(os.tmpdir(), 'hanmadi-band-'));
   const browser = await puppeteer.launch({
     executablePath: CHROME,
     headless: true,
@@ -68,11 +95,18 @@ test('band copy uses the visible day, falls back, and leaves other controls work
   t.after(async () => {
     await browser.close();
     await new Promise(resolve => server.close(resolve));
+    fs.rmSync(downloadDir, { recursive: true, force: true });
   });
 
   const page = await browser.newPage();
   const origin = `http://127.0.0.1:${port}`;
-  await page.browser().defaultBrowserContext().overridePermissions(origin, ['clipboard-read', 'clipboard-write']);
+  await page.browser().defaultBrowserContext().overridePermissions(origin, [
+    'clipboard-read',
+    'clipboard-write',
+    'clipboard-sanitized-write'
+  ]);
+  const cdp = await page.createCDPSession();
+  await cdp.send('Page.setDownloadBehavior', { behavior: 'allow', downloadPath: downloadDir });
   await page.setViewport({ width: 1280, height: 900 });
   await page.goto(origin + '/index.html#2026-12-24', { waitUntil: 'networkidle0' });
   await page.waitForSelector('#bandCopyBtn');
@@ -94,60 +128,77 @@ test('band copy uses the visible day, falls back, and leaves other controls work
   assert.equal(type.pul, '19px');
   assert.match(type.family, /Malgun Gothic|맑은 고딕/);
 
-  const desktopBtn = await page.$eval('#bandCopyBtn', el => {
-    const r = el.getBoundingClientRect();
-    return { text: el.textContent, w: r.width, h: r.height, top: r.top };
+  const desktopBtn = await page.evaluate(() => {
+    const copy = document.getElementById('bandCopyBtn');
+    const save = document.getElementById('bandSaveBtn');
+    const tools = document.querySelector('.tools');
+    const cards = document.getElementById('cards');
+    const memo = document.getElementById('memoBtn');
+    const r = copy.getBoundingClientRect();
+    const style = getComputedStyle(copy);
+    const toolStyle = getComputedStyle(document.getElementById('bigger'));
+    return {
+      text: copy.textContent,
+      save: save.textContent,
+      w: r.width,
+      h: r.height,
+      inTools: tools.contains(copy) && tools.contains(save),
+      afterMemo: !!(memo.compareDocumentPosition(copy) & Node.DOCUMENT_POSITION_FOLLOWING),
+      belowCards: r.top >= cards.getBoundingClientRect().bottom - 1,
+      topRow: !!document.getElementById('bandCopyRow'),
+      fontSize: style.fontSize,
+      toolFont: toolStyle.fontSize,
+      radius: style.borderRadius,
+      bg: style.backgroundColor
+    };
   });
-  assert.equal(desktopBtn.text, '밴드용 복사');
+  assert.equal(desktopBtn.text, '밴드용 카드 복사');
+  assert.equal(desktopBtn.save, '이미지 저장');
   assert.ok(desktopBtn.w >= 44 && desktopBtn.h >= 44);
+  assert.equal(desktopBtn.inTools, true);
+  assert.equal(desktopBtn.afterMemo, true);
+  assert.equal(desktopBtn.belowCards, true);
+  assert.equal(desktopBtn.topRow, false);
+  assert.equal(desktopBtn.fontSize, desktopBtn.toolFont);
+  assert.equal(desktopBtn.radius, '12px');
 
-  const expected = await page.evaluate(() => buildBandCopyText());
-  const themeTitle = await page.$eval('#themeTodayBtn', el => {
-    const m = String(el.textContent || '').match(/오늘의 주제\s*·\s*(.+?)\s*▶/);
-    return m ? m[1].trim() : '';
-  });
-  assert.match(expected, /^오늘의 한마디\n2026년 12월 24일/);
-  assert.ok(themeTitle);
-  assert.match(expected, new RegExp('주제: ' + themeTitle.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
-  assert.match(expected, /\[명심보감 明心寶鑑\]/);
-  assert.match(expected, /\[채근담/);
-  assert.match(expected, /\[증광현문/);
-  assert.match(expected, /\n음\n/);
-  assert.match(expected, /\n풀이\n/);
-  assert.match(expected, /https:\/\/hanmadi-daily\.github\.io\/\n$/);
+  const scene = await page.evaluate(() => HanmadiBandCard.collectScene());
+  assert.equal(scene.date.startsWith('2026년 12월 24일'), true);
+  assert.ok(scene.theme);
+  assert.equal(scene.cards.length, 4);
+  assert.deepEqual(scene.cards.map(c => c.book), ['명심보감', '채근담', '증광현문', scene.cards[3].book]);
+  assert.equal(scene.footer, 'hanmadi-daily.github.io');
   const firstOrig = await page.$eval('#cards .mx .orig', el => el.textContent.trim());
-  assert.ok(expected.includes(firstOrig));
+  assert.equal(scene.cards[0].items[0].orig, firstOrig);
+
+  const mainPng = await pngFromPage(page);
+  const mainSize = pngSize(mainPng);
+  assert.equal(mainSize.width, 1440);
+  assert.ok(mainSize.height > 1600);
+  assert.ok(mainPng.length > 20000);
+  assert.equal(await page.evaluate(() => HanmadiBandCard.filename()), '오늘의한마디_2026-12-24.png');
 
   await page.click('#bandCopyBtn');
   await page.waitForFunction(() => document.getElementById('bandToast') && !document.getElementById('bandToast').classList.contains('hidden'));
-  assert.equal(await page.$eval('#bandToast', el => el.textContent), '밴드용 글이 복사됐습니다');
-  assert.equal(await page.$eval('#bandCopyBtn', el => el.textContent), '복사됨');
-  const clip = await page.evaluate(() => navigator.clipboard.readText());
-  assert.equal(clip, expected);
+  const toast = await page.$eval('#bandToast', el => el.textContent);
+  assert.ok(
+    toast === '밴드용 카드 이미지가 복사됐습니다 (Ctrl+V로 붙여넣기)' ||
+    toast === '밴드용 카드 이미지가 저장됐습니다'
+  );
 
   await page.click('#next');
   await page.waitForFunction(() => location.hash === '#2026-12-25');
-  const nextText = await page.evaluate(() => buildBandCopyText());
-  assert.match(nextText, /2026년 12월 25일/);
-  assert.notEqual(nextText, expected);
-  const nextOrig = await page.$eval('#cards .mx .orig', el => el.textContent.trim());
-  assert.ok(nextText.includes(nextOrig));
-  assert.equal(nextText.includes(firstOrig), false);
+  const nextScene = await page.evaluate(() => HanmadiBandCard.collectScene());
+  assert.match(nextScene.date, /2026년 12월 25일/);
+  assert.notEqual(nextScene.cards[0].items[0].orig, firstOrig);
+  assert.equal(await page.evaluate(() => HanmadiBandCard.filename()), '오늘의한마디_2026-12-25.png');
 
   await page.evaluate(() => {
-    navigator.clipboard.writeText = () => Promise.reject(new Error('denied'));
+    navigator.clipboard.write = () => Promise.reject(new Error('denied'));
   });
   await page.click('#bandCopyBtn');
-  await page.waitForFunction(() => document.getElementById('bandCopyBtn').textContent === '복사됨');
-  assert.equal(await page.$eval('#bandToast', el => el.textContent), '밴드용 글이 복사됐습니다');
-
-  await page.evaluate(() => {
-    navigator.clipboard.writeText = () => Promise.reject(new Error('denied'));
-    document.execCommand = () => false;
-  });
-  await page.click('#bandCopyBtn');
-  await page.waitForFunction(() => document.getElementById('bandToast').textContent === '복사하지 못했습니다. 다시 눌러 주세요');
-  assert.equal(await page.$eval('#bandCopyBtn', el => el.textContent), '복사 실패');
+  await page.waitForFunction(() => document.getElementById('bandToast').textContent === '밴드용 카드 이미지가 저장됐습니다');
+  assert.equal(await page.$eval('#bandCopyBtn', el => el.textContent), '저장됨');
 
   await page.goto(origin + '/index.html#2026-12-24', { waitUntil: 'networkidle0' });
   await page.click('#bigger');
@@ -155,40 +206,92 @@ test('band copy uses the visible day, falls back, and leaves other controls work
   assert.notEqual(bigger, '25px');
   await page.click('#themeTodayBtn');
   await page.waitForSelector('#themeBox .theme-item');
-  const themeText = await page.evaluate(() => buildBandCopyText());
-  assert.match(themeText, new RegExp('주제: ' + themeTitle.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+  const themePlace = await page.evaluate(() => {
+    const idx = document.getElementById('themeIdxBtn');
+    const copy = document.getElementById('bandCopyBtn');
+    return {
+      idxHidden: idx.classList.contains('hidden'),
+      copyHidden: copy.classList.contains('hidden'),
+      afterIdx: !!(idx.compareDocumentPosition(copy) & Node.DOCUMENT_POSITION_FOLLOWING),
+      sameRow: Math.abs(idx.getBoundingClientRect().top - copy.getBoundingClientRect().top) < 8,
+      copyLeft: copy.getBoundingClientRect().left,
+      idxRight: idx.getBoundingClientRect().right
+    };
+  });
+  assert.equal(themePlace.idxHidden, false);
+  assert.equal(themePlace.copyHidden, false);
+  assert.equal(themePlace.afterIdx, true);
+  assert.equal(themePlace.sameRow, true);
+  assert.ok(themePlace.copyLeft >= themePlace.idxRight - 1);
+  const themeScene = await page.evaluate(() => HanmadiBandCard.collectScene());
+  assert.equal(themeScene.theme, scene.theme);
+  assert.ok(themeScene.cards.length >= 2);
   const themeOrig = await page.$eval('#themeBox .theme-item .orig, #themeBox .theme-item .en', el => el.textContent.trim());
-  assert.ok(themeText.includes(themeOrig));
+  assert.ok(themeScene.cards.some(card => card.items.some(item => item.orig === themeOrig || item.en === themeOrig)));
+  const themePng = pngSize(await pngFromPage(page));
+  assert.equal(themePng.width, 1440);
+  assert.ok(themePng.height > 1200);
+
   await page.click('#backToHanmadi');
   await page.waitForSelector('#cards .card');
   await page.click('#gosaTodayBtn');
   await page.waitForSelector('#gosaBox .card.gosa');
-  const gosaText = await page.evaluate(() => buildBandCopyText());
-  assert.match(gosaText, /오늘의 고사성어/);
-  assert.match(gosaText, /\n음\n/);
-  assert.equal(gosaText.includes('사자성어 맞추기'), false);
+  await page.waitForFunction(() => {
+    const img = document.querySelector('#gosaBox .gosa-fig img');
+    return !img || (img.complete && img.naturalWidth);
+  });
+  const gosaScene = await page.evaluate(() => HanmadiBandCard.collectScene());
+  assert.equal(gosaScene.cards.length, 1);
+  assert.equal(gosaScene.cards[0].book, '오늘의 고사성어');
+  assert.ok(gosaScene.cards[0].items[0].orig);
+  assert.equal(gosaScene.cards.some(card => /사자성어 맞추기/.test(card.book)), false);
+  const gosaPng = pngSize(await pngFromPage(page));
+  assert.equal(gosaPng.width, 1440);
+  assert.ok(gosaPng.height > 800);
+
   await page.click('#backToHanmadi');
   await page.goto(origin + '/index.html#themes', { waitUntil: 'networkidle0' });
   await page.waitForSelector('#themeBox .theme-index');
-  assert.equal(await page.$eval('#bandCopyRow', el => el.classList.contains('hidden')), true);
+  assert.equal(await page.$eval('#bandCopyBtn', el => el.classList.contains('hidden')), true);
+  assert.equal(await page.$eval('#bandSaveBtn', el => el.classList.contains('hidden')), true);
 
   await page.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true });
   await page.goto(origin + '/index.html#2026-12-24', { waitUntil: 'networkidle0' });
   const mobile = await page.evaluate(() => {
-    const btn = document.getElementById('bandCopyBtn').getBoundingClientRect();
-    const header = document.querySelector('header').getBoundingClientRect();
+    const copy = document.getElementById('bandCopyBtn').getBoundingClientRect();
+    const save = document.getElementById('bandSaveBtn').getBoundingClientRect();
     const cards = document.getElementById('cards').getBoundingClientRect();
+    const tools = document.querySelector('.tools').getBoundingClientRect();
     return {
-      btnTop: btn.top,
-      btnBottom: btn.bottom,
-      btnLeft: btn.left,
-      btnRight: btn.right,
-      headerBottom: header.bottom,
-      cardsTop: cards.top,
-      width: window.innerWidth
+      copyTop: copy.top,
+      copyLeft: copy.left,
+      saveRight: save.right,
+      cardsBottom: cards.bottom,
+      toolsTop: tools.top,
+      width: window.innerWidth,
+      topRow: !!document.getElementById('bandCopyRow')
     };
   });
-  assert.ok(mobile.btnTop >= mobile.headerBottom - 1);
-  assert.ok(mobile.btnLeft >= 0 && mobile.btnRight <= mobile.width);
-  assert.ok(mobile.cardsTop >= mobile.btnBottom - 1);
+  assert.equal(mobile.topRow, false);
+  assert.ok(mobile.copyLeft >= 0 && mobile.saveRight <= mobile.width);
+  assert.ok(mobile.copyTop >= mobile.cardsBottom - 1);
+  assert.ok(mobile.toolsTop >= mobile.cardsBottom - 1);
+
+  await page.goto(origin + '/index.html#gosa-day/2026-12-24', { waitUntil: 'networkidle0' });
+  await page.waitForSelector('#gosaBox .card.gosa');
+  const gosaPlace = await page.evaluate(() => {
+    const copy = document.getElementById('bandCopyBtn');
+    const tools = document.querySelector('.tools');
+    const gosa = document.getElementById('gosaBox');
+    return {
+      hidden: copy.classList.contains('hidden'),
+      inTools: tools.contains(copy),
+      below: copy.getBoundingClientRect().top >= gosa.getBoundingClientRect().bottom - 1,
+      topRow: !!document.getElementById('bandCopyRow')
+    };
+  });
+  assert.equal(gosaPlace.hidden, false);
+  assert.equal(gosaPlace.inTools, true);
+  assert.equal(gosaPlace.below, true);
+  assert.equal(gosaPlace.topRow, false);
 });

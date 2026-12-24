@@ -1,4 +1,4 @@
-const CACHE = 'hanmadi-band-copy-20261224';
+const CACHE = 'hanmadi-band-card-20261224';
 const PRECACHE = [
   './',
   './index.html',
@@ -10,6 +10,7 @@ const PRECACHE = [
   './icon2-144.png',
   './icon2-192.png',
   './icon2-512.png',
+  './band-card.js',
   './gosa/gosa.js',
   './gosa/review.js',
   './gosa/gosa.css',
