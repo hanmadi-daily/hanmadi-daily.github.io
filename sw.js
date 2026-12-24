@@ -1,4 +1,4 @@
-const CACHE = 'hanmadi-gosa-mean-modal-20261224';
+const CACHE = 'hanmadi-band-copy-20261224';
 const PRECACHE = [
   './',
   './index.html',
