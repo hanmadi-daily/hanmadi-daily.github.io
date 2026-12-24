@@ -70,6 +70,11 @@ test('band card copy keeps the existing maxim type and draws a PNG card', () => 
   assert.match(bandJs, /image\/png/);
   assert.match(bandJs, /ClipboardItem/);
   assert.match(bandJs, /navigator\.clipboard\.write/);
+  assert.match(bandJs, /navigator\.share/);
+  assert.match(bandJs, /navigator\.canShare|nav\.canShare/);
+  assert.match(bandJs, /AbortError/);
+  assert.match(bandJs, /밴드로 공유/);
+  assert.match(bandJs, /이미지가 저장됐습니다 \(밴드에서 사진 첨부\)/);
   assert.match(bandJs, /밴드용 카드 이미지가 복사됐습니다 \(Ctrl\+V로 붙여넣기\)/);
   assert.match(bandJs, /밴드용 카드 이미지가 저장됐습니다/);
   assert.match(bandJs, /오늘의한마디_/);
@@ -199,6 +204,7 @@ test('band card copy uses the visible day, falls back to save, and leaves other 
   await page.click('#bandCopyBtn');
   await page.waitForFunction(() => document.getElementById('bandToast').textContent === '밴드용 카드 이미지가 저장됐습니다');
   assert.equal(await page.$eval('#bandCopyBtn', el => el.textContent), '저장됨');
+  assert.equal(await page.$eval('#bandSaveBtn', el => el.textContent), '이미지 저장');
 
   await page.goto(origin + '/index.html#2026-12-24', { waitUntil: 'networkidle0' });
   await page.click('#bigger');
@@ -294,4 +300,175 @@ test('band card copy uses the visible day, falls back to save, and leaves other 
   assert.equal(gosaPlace.inTools, true);
   assert.equal(gosaPlace.below, true);
   assert.equal(gosaPlace.topRow, false);
+});
+
+const MOBILE_UA = 'Mozilla/5.0 (Linux; Android 13; SM-S911N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.6099.144 Whale/3.24.0.0 Mobile Safari/537.36';
+
+async function withMobilePage(t, setupShare) {
+  if (!CHROME) assert.fail('Chrome is required for the band copy test');
+  const puppeteer = require('puppeteer-core');
+  const { server, port } = await startServer();
+  const downloadDir = fs.mkdtempSync(path.join(os.tmpdir(), 'hanmadi-band-m-'));
+  const browser = await puppeteer.launch({
+    executablePath: CHROME,
+    headless: true,
+    args: ['--no-sandbox', '--disable-dev-shm-usage']
+  });
+  t.after(async () => {
+    await browser.close();
+    await new Promise(resolve => server.close(resolve));
+    fs.rmSync(downloadDir, { recursive: true, force: true });
+  });
+  const page = await browser.newPage();
+  const origin = `http://127.0.0.1:${port}`;
+  await page.setUserAgent(MOBILE_UA);
+  await page.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true });
+  const cdp = await page.createCDPSession();
+  await cdp.send('Page.setDownloadBehavior', { behavior: 'allow', downloadPath: downloadDir });
+  await page.evaluateOnNewDocument(setupShare);
+  await page.goto(origin + '/index.html#2026-12-24', { waitUntil: 'networkidle0' });
+  await page.waitForSelector('#bandCopyBtn');
+  await page.waitForSelector('#cards .card');
+  return { page, downloadDir };
+}
+
+test('mobile band button shares a PNG through navigator.share', { timeout: 120000 }, async (t) => {
+  const { page } = await withMobilePage(t, () => {
+    window.__shareCalls = [];
+    navigator.canShare = (data) => !!(data && data.files && data.files.length && data.files[0] && data.files[0].type === 'image/png');
+    navigator.share = (data) => {
+      window.__shareCalls.push({
+        title: data && data.title,
+        keys: data ? Object.keys(data).sort() : [],
+        fileCount: data && data.files ? data.files.length : 0,
+        fileType: data && data.files && data.files[0] ? data.files[0].type : '',
+        fileName: data && data.files && data.files[0] ? data.files[0].name : '',
+        fileSize: data && data.files && data.files[0] ? data.files[0].size : 0
+      });
+      return Promise.resolve();
+    };
+  });
+
+  assert.equal(await page.$eval('#bandCopyBtn', el => el.textContent), '밴드로 공유');
+  assert.equal(await page.$eval('#bandSaveBtn', el => el.textContent), '이미지 저장');
+  await page.waitForFunction(() => typeof HanmadiBandCard.renderPng === 'function');
+  await page.click('#bandCopyBtn');
+  await page.waitForFunction(() => window.__shareCalls && window.__shareCalls.length === 1);
+  const call = await page.evaluate(() => window.__shareCalls[0]);
+  assert.equal(call.title, '오늘의 한마디');
+  assert.deepEqual(call.keys, ['files', 'title']);
+  assert.equal(call.fileCount, 1);
+  assert.equal(call.fileType, 'image/png');
+  assert.equal(call.fileName, '오늘의한마디_2026-12-24.png');
+  assert.ok(call.fileSize > 20000);
+  await page.waitForFunction(() => document.getElementById('bandCopyBtn').textContent === '공유됨');
+  const toastHidden = await page.evaluate(() => {
+    const el = document.getElementById('bandToast');
+    return !el || el.classList.contains('hidden') || !el.textContent;
+  });
+  assert.equal(toastHidden, true);
+});
+
+test('mobile share cancel stays quiet and restores the button', { timeout: 120000 }, async (t) => {
+  const { page } = await withMobilePage(t, () => {
+    window.__shareCalls = 0;
+    navigator.canShare = (data) => !!(data && data.files && data.files.length);
+    navigator.share = () => {
+      window.__shareCalls += 1;
+      const err = new Error('cancelled');
+      err.name = 'AbortError';
+      return Promise.reject(err);
+    };
+  });
+
+  await page.click('#bandCopyBtn');
+  await page.waitForFunction(() => window.__shareCalls === 1);
+  await page.waitForFunction(() => document.getElementById('bandCopyBtn').textContent === '밴드로 공유');
+  const toast = await page.evaluate(() => {
+    const el = document.getElementById('bandToast');
+    return {
+      hidden: !el || el.classList.contains('hidden'),
+      text: el ? el.textContent : ''
+    };
+  });
+  assert.equal(toast.hidden, true);
+  assert.equal(toast.text.includes('실패'), false);
+  assert.equal(toast.text.includes('저장'), false);
+});
+
+test('mobile canShare false falls back to PNG download', { timeout: 120000 }, async (t) => {
+  const { page, downloadDir } = await withMobilePage(t, () => {
+    window.__shareCalls = 0;
+    navigator.canShare = () => false;
+    navigator.share = () => {
+      window.__shareCalls += 1;
+      return Promise.resolve();
+    };
+  });
+
+  await page.click('#bandCopyBtn');
+  await page.waitForFunction(() => document.getElementById('bandToast') && document.getElementById('bandToast').textContent === '이미지가 저장됐습니다 (밴드에서 사진 첨부)');
+  assert.equal(await page.evaluate(() => window.__shareCalls), 0);
+  assert.equal(await page.$eval('#bandCopyBtn', el => el.textContent), '저장됨');
+  assert.equal(await page.$eval('#bandSaveBtn', el => el.textContent), '이미지 저장');
+
+  const started = Date.now();
+  let saved = '';
+  while (Date.now() - started < 8000) {
+    const names = fs.readdirSync(downloadDir).filter(name => name.endsWith('.png'));
+    if (names.length) {
+      saved = names[0];
+      break;
+    }
+    await new Promise(resolve => setTimeout(resolve, 100));
+  }
+  assert.equal(saved, '오늘의한마디_2026-12-24.png');
+  const buf = fs.readFileSync(path.join(downloadDir, saved));
+  assert.equal(buf.slice(0, 8).toString('hex'), '89504e470d0a1a0a');
+});
+
+test('desktop still copies the PNG to the clipboard', { timeout: 120000 }, async (t) => {
+  if (!CHROME) assert.fail('Chrome is required for the band copy test');
+  const puppeteer = require('puppeteer-core');
+  const { server, port } = await startServer();
+  const browser = await puppeteer.launch({
+    executablePath: CHROME,
+    headless: true,
+    args: ['--no-sandbox', '--disable-dev-shm-usage']
+  });
+  t.after(async () => {
+    await browser.close();
+    await new Promise(resolve => server.close(resolve));
+  });
+  const page = await browser.newPage();
+  const origin = `http://127.0.0.1:${port}`;
+  await page.browser().defaultBrowserContext().overridePermissions(origin, [
+    'clipboard-read',
+    'clipboard-write',
+    'clipboard-sanitized-write'
+  ]);
+  await page.setViewport({ width: 1280, height: 900 });
+  await page.evaluateOnNewDocument(() => {
+    window.__shareCalls = 0;
+    navigator.share = () => {
+      window.__shareCalls += 1;
+      return Promise.resolve();
+    };
+  });
+  await page.goto(origin + '/index.html#2026-12-24', { waitUntil: 'networkidle0' });
+  await page.waitForSelector('#cards .card');
+  assert.equal(await page.$eval('#bandCopyBtn', el => el.textContent), '밴드용 카드 복사');
+  await page.click('#bandCopyBtn');
+  await page.waitForFunction(() => document.getElementById('bandToast') && !document.getElementById('bandToast').classList.contains('hidden'));
+  assert.equal(await page.$eval('#bandToast', el => el.textContent), '밴드용 카드 이미지가 복사됐습니다 (Ctrl+V로 붙여넣기)');
+  assert.equal(await page.evaluate(() => window.__shareCalls), 0);
+  const clip = await page.evaluate(async () => {
+    const items = await navigator.clipboard.read();
+    const png = items.find(item => item.types.includes('image/png'));
+    if (!png) return { types: items.map(item => item.types), size: 0 };
+    const blob = await png.getType('image/png');
+    return { types: png.types, size: blob.size };
+  });
+  assert.ok(clip.types.includes('image/png'));
+  assert.ok(clip.size > 20000);
 });
