@@ -104,7 +104,7 @@ test('rotation starts on config date, no mid-cycle reshuffle', () => {
   assert.equal(new Set(ids).size, n);
   const second = themesForDay(n, THEMES);
   assert.equal(second.theme.id, ids[0]);
-  assert.equal(second.list.length, THEMES.length - 2);
+  assert.equal(second.list.length, THEMES.length - 3);
   assert.equal(themesForDay(0, THEMES).list.some(t => t.id === 'ujeonguiri'), false);
   assert.ok(second.list.some(t => t.id === 'ujeonguiri'));
   assert.equal(themesForDay(n + n, THEMES).theme.id, 'ujeonguiri');
@@ -152,8 +152,11 @@ test('rotation starts on config date, no mid-cycle reshuffle', () => {
   assert.equal(themesForDay(0, THEMES).list.some(t => t.id === 'ttaroganeungaehyeok'), false);
   assert.equal(second.list.some(t => t.id === 'ttaroganeungaehyeok'), false);
   assert.ok(third.list.some(t => t.id === 'ttaroganeungaehyeok'));
+  assert.equal(themesForDay(0, THEMES).list.some(t => t.id === 'naeronambul'), false);
+  assert.equal(second.list.some(t => t.id === 'naeronambul'), false);
+  assert.ok(third.list.some(t => t.id === 'naeronambul'));
   assert.equal(third.list.length, THEMES.length);
-  assert.equal(themesForDay(thirdStart + third.list.length - 1, THEMES).theme.id, 'ttaroganeungaehyeok');
+  assert.equal(themesForDay(thirdStart + third.list.length - 1, THEMES).theme.id, 'naeronambul');
   // a late-added theme waits for the next cycle
   const extra = { id: 'extra-test', title: '추가', order: 99, since: `${sy}-${String(sm).padStart(2, '0')}-${String(sd + 1).padStart(2, '0')}`, items: [{ o: 'x', p: 'y', source: 'z' }] };
   // since = start+1, if start is day 0, since day is 1, still mid first cycle
