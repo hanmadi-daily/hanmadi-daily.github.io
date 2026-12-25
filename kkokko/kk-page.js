@@ -35,7 +35,8 @@
     loadJson('history.json', { entries: [] }),
     loadJson('math.json', { entries: [] }),
     loadJson('math_quiz.json', { entries: [] }),
-    loadJson('history_quiz.json', { entries: [] })
+    loadJson('history_quiz.json', { entries: [] }),
+    loadJson('data/crossword.json', null)
   ]).then(function (pair) {
       var data = pair[0];
       var game = pair[1] || { salt: '', days: {} };
@@ -44,6 +45,7 @@
       var math = pair[4] || { entries: [] };
       var mathQuiz = pair[5] || { entries: [] };
       var historyQuiz = pair[6] || { entries: [] };
+      var crossword = pair[7] || null;
       var entries = Array.isArray(data) ? data : data.entries;
       // 단독 페이지에서는 주소에 해시가 없어도 홈으로 본다.
       var view = KKokko.mount(root, entries, {
@@ -56,6 +58,7 @@
           if (typeof KKokkoMath !== 'undefined') KKokkoMath.attach(el, math, r);
           if (typeof KKokkoMathQuiz !== 'undefined') KKokkoMathQuiz.attach(el, mathQuiz, r);
           if (typeof KKokkoHistoryQuiz !== 'undefined') KKokkoHistoryQuiz.attach(el, historyQuiz, r);
+          if (typeof KKokkoCrossword !== 'undefined') KKokkoCrossword.attach(el, crossword, r);
         }
       });
       window.addEventListener('hashchange', function () { view.draw(); window.scrollTo(0, 0); });
