@@ -135,7 +135,7 @@ test('standalone page: separate sw scope and cache, CSP, no inline script', () =
   assert.ok(/script-src 'self'/.test(html) && !/<script>[^<]/.test(html));
   const sw = fs.readFileSync(path.join(dir, 'sw.js'), 'utf8');
   assert.match(sw, /const CACHE = 'kkokko-\d{8}[a-z]?'/);
-  for (const f of ['kk.js', 'kk-news.js', 'kk-history.js', 'kk-math.js', 'kk-math-quiz.js', 'kk-history-quiz.js', 'kk-game.js', 'kk.css', 'kk-standalone.css', 'kk-page.js', 'entries.json', 'game.json', 'news.json', 'history.json', 'math.json', 'math_quiz.json', 'history_quiz.json']) assert.ok(sw.includes('./' + f), `${f} precached`);
+  for (const f of ['kk.js', 'kk-news.js', 'kk-history.js', 'kk-math.js', 'kk-math-quiz.js', 'kk-history-quiz.js', 'kk-crossword.js', 'kk-game.js', 'kk.css', 'kk-standalone.css', 'kk-page.js', 'entries.json', 'game.json', 'news.json', 'history.json', 'math.json', 'math_quiz.json', 'history_quiz.json', 'data/crossword.json']) assert.ok(sw.includes('./' + f), `${f} precached`);
 });
 
 test('hero and gallery: today shows images, future image alts and words stay hidden', () => {
@@ -830,4 +830,56 @@ test('add_math_quiz.mjs and add_history_quiz.mjs validate committed files and re
   fs.unlinkSync(tmpH);
   assert.notEqual(badH.status, 0);
   assert.match(badH.stderr, /answer/);
+});
+
+const Crossword = require(path.join(dir, 'kk-crossword.js'));
+const crossword = JSON.parse(fs.readFileSync(path.join(dir, 'data', 'crossword.json'), 'utf8'));
+
+test('crossword.json: two 7x7 boards, week 2026-12-19..25, validator passes', () => {
+  const { spawnSync } = require('node:child_process');
+  const ok = spawnSync(process.execPath, [path.join(dir, 'tools', 'validate_crossword.mjs')], { encoding: 'utf8' });
+  assert.equal(ok.status, 0, ok.stderr || ok.stdout);
+  assert.equal(crossword.week_start, '2026-12-19');
+  assert.equal(crossword.week_end, '2026-12-25');
+  assert.equal(crossword.boards.length, 2);
+  const blob = JSON.stringify(crossword);
+  assert.ok(!/2026-12-2[6-9]|2026-12-3[01]|12\/2[6-9]|12\/3[01]/.test(blob), 'crossword must not cite dates after 12/25');
+  for (const board of crossword.boards) {
+    assert.equal(board.size, 7);
+    assert.ok(board.words.length >= 6 && board.words.length <= 8);
+    for (const word of board.words) {
+      assert.match(word.clue, /12\/(19|2[0-5])/);
+      assert.ok(!word.clue.includes(word.answer));
+    }
+  }
+});
+
+test('crossword pick hides future week and past-day views; html has tabs', () => {
+  assert.equal(Crossword.pick(crossword, { today: '2026-12-24', view: 'home' }), null);
+  assert.ok(Crossword.pick(crossword, { today: '2026-12-25', view: 'home' }));
+  assert.equal(Crossword.pick(crossword, { today: '2026-12-25', view: 'day' }), null);
+  const h = Crossword.html(crossword, { today: '2026-12-25' });
+  assert.ok(h.includes('주간 종합 낱말퀴즈'));
+  assert.ok(h.includes('1판') && h.includes('2판'));
+  assert.ok(h.includes('초성 힌트') && h.includes('한 글자 힌트'));
+  assert.equal(Crossword.choseong('한'), 'ㅎ');
+});
+
+test('standalone page places crossword jump with quiz links and loads crossword data', () => {
+  const page = fs.readFileSync(path.join(dir, 'index.html'), 'utf8');
+  assert.ok(page.includes('kk-crossword.js'));
+  assert.ok(page.includes('주간 종합 낱말퀴즈 →'));
+  assert.match(page, /kks-crossword-jump[^>]*\bhidden\b/);
+  assert.ok(page.indexOf('kks-jumps-read') < page.indexOf('kks-jumps-quiz'));
+  assert.ok(page.indexOf('오늘의 수학 상식 →') < page.indexOf('수학 퀴즈 →'));
+  assert.ok(page.indexOf('역사 퀴즈 →') < page.indexOf('주간 종합 낱말퀴즈 →'));
+  const boot = fs.readFileSync(path.join(dir, 'kk-page.js'), 'utf8');
+  assert.ok(boot.includes('data/crossword.json'));
+  assert.ok(boot.includes('KKokkoCrossword.attach'));
+  assert.ok(boot.indexOf('KKokkoHistoryQuiz.attach') < boot.indexOf('KKokkoCrossword.attach'));
+  const css = fs.readFileSync(path.join(dir, 'kk.css'), 'utf8');
+  assert.match(css, /\.kk-cw-intro\{[^}]*font-size:calc\(20px\*var\(--fz,1\)\)/);
+  const shell = fs.readFileSync(path.join(dir, 'kk-standalone.css'), 'utf8');
+  assert.ok(shell.includes('kks-jumps-read') && shell.includes('kks-jumps-quiz'));
+  assert.ok(shell.includes('max-width:560px'));
 });
