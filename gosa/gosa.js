@@ -151,15 +151,67 @@
 
   function helpLevel(state) {
     var n = state && state.help;
-    if (n === 1 || n === 2) return n;
+    if (n === 1 || n === 2 || n === 3) return n;
     return 0;
   }
 
+  /* 힌트 2 · 첫 글자 */
   function revealChar(idiom) {
     var chars = Array.from(compactReading(idiom && idiom.reading));
-    var idx = idiom && Number.isInteger(idiom.hintChar) ? idiom.hintChar : 0;
-    if (idx < 0 || idx >= chars.length) idx = 0;
-    return { index: idx, char: chars[idx] || '' };
+    return { index: 0, char: chars[0] || '' };
+  }
+
+  /* 힌트 3 · 짝구가 없으면 첫 글자를 뺀 나머지 가운데 가장 어려운 한자 */
+  function hardChar(idiom) {
+    var syl = Array.from(compactReading(idiom && idiom.reading));
+    var hj = Array.from(compactHanja(idiom && idiom.hanja));
+    var idx = idiom && Number.isInteger(idiom.hardChar) ? idiom.hardChar : syl.length - 1;
+    if (idx < 1 || idx >= syl.length) idx = syl.length - 1;
+    return { index: idx, char: syl[idx] || '', hanja: hj.length === syl.length ? hj[idx] : '' };
+  }
+
+  /* 함께 보여 줄 성어가 아직 열리지 않은 날의 퀴즈 정답이면 그날이 올 때까지 숨긴다. */
+  function idiomPublic(data, ref, today) {
+    if (!ref) return false;
+    var t = asDate(today);
+    var days = (data && data.days) || [];
+    for (var i = 0; i < days.length; i++) {
+      var day = days[i];
+      var daily = idiomById(data, day.daily);
+      var game = idiomById(data, day.game);
+      var isDaily = daily && ((ref.id && daily.id === ref.id) || daily.reading === ref.reading);
+      var isGame = game && ((ref.id && game.id === ref.id) || game.reading === ref.reading ||
+        (game.aliases || []).some(function (a) { return a.reading === ref.reading; }));
+      if (isDaily && day.date > t) return false;
+      if (isGame && !quizOpen(day.date, t)) return false;
+    }
+    return true;
+  }
+
+  function relatedHtml(data, idiom, today) {
+    var list = (idiom && idiom.related) || [];
+    var pair = idiom && idiom.pairHalf;
+    var html = '';
+    var rows = '';
+    list.forEach(function (r) {
+      if (!idiomPublic(data, r, today)) return;
+      if (pair && pair.reading === r.reading) return;
+      rows += '<li class="pul gosa-related-item"><span class="gosa-rel">' + esc(r.relation || '비슷') + '</span> ' +
+        '<b>' + esc(r.reading) + '</b>' + (r.hanja ? '(' + esc(r.hanja) + ')' : '') + ' · ' + esc(r.meaning || '') + '</li>';
+    });
+    if (rows) {
+      html += '<div class="gosa-related" data-gosa-related><div class="pul"><span class="lab">함께 알아 둘 성어</span></div>' +
+        '<ul class="gosa-related-list">' + rows + '</ul></div>';
+    }
+    if (pair && idiomPublic(data, pair, today)) {
+      var rel = '';
+      list.forEach(function (r) { if (r.reading === pair.reading && r.relation) rel = r.relation; });
+      html += '<div class="pul gosa-pair" data-gosa-pair><span class="lab">짝구' + (rel ? ' · ' + esc(rel) : '') + '</span>' +
+        '이어지는 네 글자는 <b>' + esc(pair.reading) + '</b>' + (pair.hanja ? '(' + esc(pair.hanja) + ')' : '') + '입니다. ' +
+        '여덟 글자로는 <b>' + esc(pair.fullReading || '') + '</b>' + (pair.fullHanja ? '(' + esc(pair.fullHanja) + ')' : '') + '. ' +
+        esc(pair.explain || '') + '</div>';
+    }
+    return html;
   }
 
   function cloneState(state) {
@@ -185,7 +237,7 @@
 
   function useHelp(state) {
     var next = cloneState(state);
-    if (next.phase === 'reveal' || next.help >= 2) return next;
+    if (next.phase === 'reveal' || next.help >= 3) return next;
     next.help += 1;
     return next;
   }
@@ -285,7 +337,7 @@
     return '<figure class="gosa-fig"><img src="' + esc(src) + '" alt="' + esc(idiom.alt || idiom.reading) + '"></figure>';
   }
 
-  function idiomBody(data, idiom, head, no, kind) {
+  function idiomBody(data, idiom, head, no, kind, today) {
     var alias = '';
     (idiom.aliases || []).forEach(function (a) {
       alias += '<p class="gosa-note">' + esc(a.reading) + (a.hanja ? '(' + a.hanja + ')' : '') + '도 같은 말입니다.</p>';
@@ -298,7 +350,7 @@
       '<div class="eum"><span class="lab">음</span>' + esc(idiom.reading) + '</div>' +
       '<div class="pul"><span class="lab">뜻</span>' + esc(idiom.meaning) + '</div>' +
       '<div class="pul"><span class="lab">이야기</span>' + esc(idiom.story) + '</div>' +
-      alias + '</section>';
+      alias + relatedHtml(data, idiom, today || '9999-12-31') + '</section>';
   }
 
   function cellsHtml(chos, marks) {
@@ -339,12 +391,12 @@
     var game = idiomById(data, entry.game);
     if (!daily || !game) return lockedHtml('empty', '이 날은 고사성어가 아직 없습니다.');
     var st = state || initialState();
-    var html = idiomBody(data, daily, '오늘의 고사성어', day, 'daily');
-    html += gameHtml(data, game, st, error || '');
+    var html = idiomBody(data, daily, '오늘의 고사성어', day, 'daily', now);
+    html += gameHtml(data, game, st, error || '', now);
     return html;
   }
 
-  function gameHtml(data, idiom, state, error) {
+  function gameHtml(data, idiom, state, error, today) {
     var chos = choseongOf(idiom.reading);
     var kind = hintKind(data, idiom);
     var labels = HINT_LABEL[kind] || HINT_LABEL.scene;
@@ -357,12 +409,21 @@
     var help = helpLevel(state);
     var hints = '';
     if (help >= 1 && phase !== 'reveal') {
-      var useHint = idiom.hintUse || idiom.hint1;
-      hints += '<div class="gosa-hint" data-help="1"><div class="lab">힌트 1 · 쓰임과 장면</div><div class="pul" style="border:0;padding:0;margin:0">' + esc(useHint) + '</div></div>';
+      hints += '<div class="gosa-hint" data-help="1"><div class="lab">힌트 1 · 초성</div><div class="pul" style="border:0;padding:0;margin:0">정답의 초성은 ‘' + esc(chos.join(' ')) + '’입니다.</div></div>';
     }
     if (help >= 2 && phase !== 'reveal') {
       var one = revealChar(idiom);
-      hints += '<div class="gosa-hint" data-help="2"><div class="lab">힌트 2 · 글자 하나</div><div class="pul" style="border:0;padding:0;margin:0">정답의 ' + (one.index + 1) + '번째 글자는 ‘' + esc(one.char) + '’입니다.</div></div>';
+      hints += '<div class="gosa-hint" data-help="2"><div class="lab">힌트 2 · 첫 글자</div><div class="pul" style="border:0;padding:0;margin:0">정답의 첫 글자는 ‘' + esc(one.char) + '’입니다.</div></div>';
+    }
+    if (help >= 3 && phase !== 'reveal') {
+      var pair = idiom.pairHalf;
+      if (pair && idiomPublic(data, pair, today || '9999-12-31')) {
+        hints += '<div class="gosa-hint" data-help="3" data-help-kind="pair"><div class="lab">힌트 3 · 짝구</div><div class="pul" style="border:0;padding:0;margin:0">원래 여덟 글자가 한 짝인 성어입니다. 이어지는 네 글자는 ‘' + esc(pair.reading) + (pair.hanja ? '(' + esc(pair.hanja) + ')' : '') + '’입니다.</div></div>';
+      } else {
+        var hard = hardChar(idiom);
+        hints += '<div class="gosa-hint" data-help="3" data-help-kind="hard"><div class="lab">힌트 3 · 어려운 한자</div><div class="pul" style="border:0;padding:0;margin:0">정답의 ' + (hard.index + 1) + '번째 글자는 ‘' +
+          (hard.hanja ? esc(hard.hanja) + '(' + esc(hard.char) + ')' : esc(hard.char)) + '’입니다.</div></div>';
+      }
     }
     if (phase === 'hint1' || phase === 'hint2' || phase === 'reveal') {
       hints += '<div class="gosa-hint"><div class="lab">' + esc(labels[0]) + '</div><div class="pul" style="border:0;padding:0;margin:0">' + esc(idiom.hint1) + '</div></div>';
@@ -371,8 +432,8 @@
       hints += '<div class="gosa-hint"><div class="lab">' + esc(labels[1]) + '</div><div class="pul" style="border:0;padding:0;margin:0">' + esc(idiom.hint2) + '</div></div>';
     }
     var helpBtn = '';
-    if (phase !== 'reveal' && help < 2) {
-      helpBtn = '<button type="button" class="gosa-help" data-gosa-help>' + (help === 0 ? '힌트 보기' : '힌트 보기 · 2단계') + '</button>';
+    if (phase !== 'reveal' && help < 3) {
+      helpBtn = '<button type="button" class="gosa-help" data-gosa-help>' + (help === 0 ? '힌트 보기' : '힌트 보기 · ' + (help + 1) + '단계') + '</button>';
     }
     var form = '';
     if (phase !== 'reveal') {
@@ -383,7 +444,7 @@
     var err = error ? '<p class="gosa-msg gosa-err" role="alert">' + esc(ERR[error] || error) + '</p>' : '';
     var reveal = '';
     if (phase === 'reveal') {
-      reveal = '</section>' + idiomBody(data, idiom, '사자성어', state.solved ? '맞힘' : '정답', 'answer') +
+      reveal = '</section>' + idiomBody(data, idiom, '사자성어', state.solved ? '맞힘' : '정답', 'answer', today) +
         '<button type="button" class="gosa-retry" data-gosa-retry>다시 풀기</button>';
     }
     var msgCls = phase === 'reveal' && state.solved ? 'gosa-msg gosa-ok' : 'gosa-msg';
@@ -552,6 +613,9 @@
     initialState: initialState,
     useHelp: useHelp,
     revealChar: revealChar,
+    hardChar: hardChar,
+    idiomPublic: idiomPublic,
+    relatedHtml: relatedHtml,
     submitGuess: submitGuess,
     buttonVisible: buttonVisible,
     visibleDays: visibleDays,

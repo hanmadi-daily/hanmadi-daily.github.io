@@ -75,6 +75,11 @@
 .gosa-review-board{
   display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:8px 0 4px;
 }
+.gosa-related-list{list-style:none;margin:4px 0 0;padding:0}
+.gosa-related-item{margin-top:4px}
+.gosa-rel{
+  display:inline-block;font-size:.8em;padding:0 6px;border:1px solid #c9b48f;border-radius:8px;color:var(--sub);
+}
 .gosa-review-tile{
   position:relative;min-height:52px;aspect-ratio:1;
   display:flex;align-items:center;justify-content:center;
@@ -161,7 +166,7 @@ body.gosa-review-modal-open{overflow:hidden}
 }
 .gosa-review-day:hover,.gosa-review-day:focus{color:var(--accent)}
 @media (min-width:640px){
-  .gosa-review-board{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .gosa-review-board{grid-template-columns:repeat(8,minmax(0,1fr))}
   .gosa-review-tile{min-height:60px;font-size:calc(26px * var(--fz))}
   .gosa-review-dialog{padding:14px 16px 16px}
   .gosa-review-detail{
