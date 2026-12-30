@@ -14,15 +14,16 @@ function idiom(id) {
   return found;
 }
 
-test('schedule runs from 2026-12-16 through 2026-12-31 without repeats', () => {
+test('schedule runs from 2026-12-16 through 2027-01-01 without repeats', () => {
   assert.equal(data.start, Gosa.START);
-  assert.equal(data.days.length, 16);
+  assert.equal(data.days.length, 17);
   const dates = data.days.map(d => d.date);
   assert.deepEqual(dates, [
     '2026-12-16', '2026-12-17', '2026-12-18', '2026-12-19',
     '2026-12-20', '2026-12-21', '2026-12-22', '2026-12-23',
     '2026-12-24', '2026-12-25', '2026-12-26', '2026-12-27',
-    '2026-12-28', '2026-12-29', '2026-12-30', '2026-12-31'
+    '2026-12-28', '2026-12-29', '2026-12-30', '2026-12-31',
+    '2027-01-01'
   ]);
   const used = [];
   for (const day of data.days) {
@@ -37,7 +38,7 @@ test('schedule runs from 2026-12-16 through 2026-12-31 without repeats', () => {
 
 test('received books and later books can both supply idioms', () => {
   const ready = new Set(data.books.filter(b => b.ready !== false).map(b => b.id));
-  assert.deepEqual([...ready].sort(), ['chohanji', 'myeongsim', 'sagi', 'sajasohak', 'samgukji', 'suhoji']);
+  assert.deepEqual([...ready].sort(), ['chohanji', 'hanbija', 'kyosu', 'myeongsim', 'sagi', 'sajasohak', 'samgukji', 'suhoji']);
   const later = data.books.filter(b => b.ready === false).map(b => b.id).sort();
   assert.deepEqual(later, []);
   assert.equal(data.books.find(b => b.id === 'sajasohak').hintKind, 'teaching');
@@ -144,26 +145,93 @@ test('today shows only 2026-12-16 and hides later days and the game answer', () 
   }
 });
 
-test('hint button reveals a use clue, then one character, without spending a guess', () => {
+test('hint button reveals choseong, then the first character, then a third hint, without spending a guess', () => {
   const item = idiom('pabuchimseon');
   let state = Gosa.initialState();
   const first = Gosa.renderDay(data, '2026-12-16', '2026-12-16', state, '');
   assert.match(first, /data-gosa-help/);
   assert.ok(first.includes('힌트 보기'));
-  assert.ok(!first.includes('힌트 1 · 쓰임과 장면'));
+  assert.ok(!first.includes('힌트 1 · 초성'));
   state = Gosa.useHelp(state);
   assert.equal(state.help, 1);
   assert.equal(state.rows.length, 0);
   const second = Gosa.renderDay(data, '2026-12-16', '2026-12-16', state, '');
-  assert.ok(second.includes('힌트 1 · 쓰임과 장면'));
+  assert.ok(second.includes('힌트 1 · 초성'));
+  assert.ok(second.includes(Gosa.choseongOf('파부침선').join(' ')));
   assert.ok(!second.includes('파부침선'));
   state = Gosa.useHelp(state);
   assert.equal(state.help, 2);
   const third = Gosa.renderDay(data, '2026-12-16', '2026-12-16', state, '');
-  assert.ok(third.includes('힌트 2 · 글자 하나'));
-  assert.ok(third.includes('파'));
+  assert.ok(third.includes('힌트 2 · 첫 글자'));
+  assert.ok(third.includes('첫 글자는 ‘파’입니다'));
+  assert.ok(third.includes('힌트 보기 · 3단계'));
   assert.ok(!third.includes('파부침선'));
-  assert.ok(!third.includes('data-gosa-help'));
+  state = Gosa.useHelp(state);
+  assert.equal(state.help, 3);
+  const fourth = Gosa.renderDay(data, '2026-12-16', '2026-12-16', state, '');
+  assert.ok(fourth.includes('힌트 3 · 어려운 한자'));
+  assert.ok(fourth.includes('釜(부)'));
+  assert.ok(!fourth.includes('data-gosa-help'));
+  assert.equal(Gosa.useHelp(state).help, 3);
+});
+
+test('hint 3 shows the paired half when the idiom is half of an eight-character phrase', () => {
+  const item = idiom('geunjujajeok');
+  let state = Gosa.initialState();
+  for (let i = 0; i < 3; i++) state = Gosa.useHelp(state);
+  const page = Gosa.renderDay(data, '2026-12-30', '2026-12-30', state, '');
+  assert.ok(page.includes('data-help-kind="pair"'));
+  assert.ok(page.includes('근묵자흑(近墨者黑)'));
+  const solved = Object.assign({}, state, { phase: 'reveal', solved: true });
+  const answer = Gosa.renderDay(data, '2026-12-30', '2026-12-30', solved, '');
+  assert.ok(answer.includes('근주자적 근묵자흑'));
+  assert.ok(answer.includes('近朱者赤 近墨者黑'));
+});
+
+test('related and paired idioms are shown, but a not-yet-open quiz answer stays hidden', () => {
+  const daily = Gosa.renderDay(data, '2026-12-29', '2026-12-30', Gosa.initialState(), '');
+  assert.ok(daily.includes('<b>구밀복검</b>(口蜜腹劍)'));
+  assert.ok(daily.includes('항장무검 의재패공'));
+  const revealed = { rows: [], phase: 'reveal', solved: true, help: 0 };
+  const before = Gosa.renderDay(data, '2026-12-25', '2026-12-30', revealed, '');
+  assert.ok(before.includes('봉생마중'));
+  assert.ok(!before.includes('불부자직'), 'future 12-31 quiz answer leaked on 봉생마중');
+  assert.ok(!before.includes('不扶自直'));
+  let state = Gosa.initialState();
+  for (let i = 0; i < 3; i++) state = Gosa.useHelp(state);
+  const quizBefore = Gosa.renderDay(data, '2026-12-25', '2026-12-30', state, '');
+  assert.ok(!quizBefore.includes('불부자직'));
+  const after = Gosa.renderDay(data, '2026-12-25', '2026-12-31', revealed, '');
+  assert.ok(!after.includes('불부자직'), 'today unsolved quiz answer leaked');
+  const later = Gosa.renderDay(data, '2026-12-25', '2027-01-01', revealed, '');
+  assert.ok(later.includes('불부자직'));
+  assert.ok(later.includes('봉생마중 불부자직'));
+  const index = Gosa.renderIndex(data, '2026-12-30');
+  for (const word of ['견미지저', '見微知著', '아시타비', '我是他非']) {
+    assert.ok(!index.includes(word), word);
+    assert.ok(!daily.includes(word), word);
+  }
+  const future = Gosa.renderDay(data, '2027-01-01', '2026-12-30', Gosa.initialState(), '');
+  assert.match(future, /data-reason="future"/);
+  assert.ok(!future.includes('견미지저') && !future.includes('아시타비'));
+});
+
+test('every idiom has a hard-character hint away from the first character, and pair halves are four characters', () => {
+  for (const item of data.idioms) {
+    assert.ok(Number.isInteger(item.hardChar) && item.hardChar >= 1 && item.hardChar <= 3, item.id);
+    const hard = Gosa.hardChar(item);
+    assert.equal(hard.index, item.hardChar);
+    assert.ok(hard.hanja, item.id);
+    if (item.pairHalf) {
+      assert.equal(Array.from(item.pairHalf.reading).length, 4, item.id);
+      assert.equal(Array.from(item.pairHalf.hanja).length, 4, item.id);
+      assert.ok(item.pairHalf.fullReading.includes(item.reading) && item.pairHalf.fullReading.includes(item.pairHalf.reading), item.id);
+    }
+    for (const r of item.related || []) {
+      assert.ok(['비슷', '반대'].includes(r.relation), item.id);
+      assert.ok(r.reading && r.hanja && r.meaning, item.id);
+    }
+  }
 });
 
 test('index shows a past quiz idiom and hides an unsolved quiz answer', () => {

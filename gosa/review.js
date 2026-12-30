@@ -9,14 +9,18 @@
   if (typeof module === 'object' && module.exports) module.exports = api;
   if (root) root.GosaReview = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this, function (Gosa) {
-  var NEED = 5;
-  var TILES = 20;
+  /* 32칸 판: 사자성어 여덟 개 × 한글 네 글자, 끼워 넣는 글자 없음 (쌤 2026-12-30) */
+  var NEED = 8;
+  var TILES = 32;
   var COLORS = [
     { id: 'c1', bg: '#1f6b4a', fg: '#ffffff', name: '초록' },
     { id: 'c2', bg: '#1d5f8f', fg: '#ffffff', name: '파랑' },
     { id: 'c3', bg: '#8a3d6d', fg: '#ffffff', name: '자주' },
     { id: 'c4', bg: '#b35a12', fg: '#ffffff', name: '주황' },
-    { id: 'c5', bg: '#4f3d86', fg: '#ffffff', name: '보라' }
+    { id: 'c5', bg: '#4f3d86', fg: '#ffffff', name: '보라' },
+    { id: 'c6', bg: '#8c2f2f', fg: '#ffffff', name: '붉은 갈색' },
+    { id: 'c7', bg: '#3f6212', fg: '#ffffff', name: '올리브' },
+    { id: 'c8', bg: '#0f5f66', fg: '#ffffff', name: '청록' }
   ];
   var session = null;
   var modalEl = null;
@@ -126,9 +130,15 @@
     return arr;
   }
 
+  /* 공개된 성어가 여덟 개가 안 되면 있는 만큼만 쓴다. 미래 성어는 애초에 모음에 들어오지 않는다. */
+  function boardSize(pool) {
+    return Math.min(NEED, (pool && pool.length) || 0);
+  }
+
   function pickEntries(pool, rng) {
-    if (!pool || pool.length < NEED) return [];
-    return shuffle(pool, rng).slice(0, NEED);
+    var n = boardSize(pool);
+    if (n < 1) return [];
+    return shuffle(pool, rng).slice(0, n);
   }
 
   function buildTiles(entries, rng) {
@@ -254,7 +264,7 @@
     next.hint = null;
     next.done = remainingEntries(next).length === 0;
     next.message = next.done
-      ? '다섯 성어를 모두 찾았습니다. 흐린 성어만 뜻을 열어 보세요.'
+      ? (next.entries.length === 1 ? '성어를 찾았습니다.' : koreanCount(next.entries.length) + ' 성어를 모두 찾았습니다.') + ' 성어마다 뜻을 열어 보세요.'
       : '찾았습니다. 같은 색으로 남겨 둡니다.';
     return next;
   }
@@ -336,8 +346,16 @@
       style + '>' + order + esc(tile.ch) + '</button>';
   }
 
-  function exhibitLead() {
-    return '스무 개의 한글 타일에서 오늘까지 배운 사자성어 다섯 개를 찾습니다. ' +
+  function koreanCount(n) {
+    return ['영', '한', '두', '세', '네', '다섯', '여섯', '일곱', '여덟'][n] || String(n);
+  }
+
+  function exhibitLead(count) {
+    var n = count || NEED;
+    var text = n >= NEED
+      ? '서른두 개의 한글 타일에서 오늘까지 배운 사자성어 여덟 개를 찾습니다. '
+      : '한글 타일 ' + (n * 4) + '개에서 오늘까지 배운 사자성어 ' + koreanCount(n) + ' 개를 찾습니다. ';
+    return text +
       '성어가 백 개 넘게 쌓이면 정식으로 열 되새김 게임의 미리보기이며, 지금도 바로 풀어 볼 수 있습니다.';
   }
 
@@ -346,7 +364,7 @@
       '<div class="head"><div class="book">사자성어 되새김<span class="hz">미리보기</span></div>' +
       '<div class="no"><span class="gosa-badge">전시</span></div></div>' +
       '<p class="theme-sub gosa-lead">' + esc(exhibitLead()) + '</p>' +
-      '<p class="gosa-msg">오늘까지 공개된 성어가 다섯 개가 되면 이 판이 열립니다.</p></section>';
+      '<p class="gosa-msg">오늘까지 공개된 성어가 생기면 이 판이 열립니다.</p></section>';
   }
 
   function solvedListHtml(board) {
@@ -363,7 +381,8 @@
   }
 
   function renderBoard(board) {
-    if (!board || !board.entries || board.entries.length < NEED || !board.tiles || board.tiles.length !== TILES) {
+    if (!board || !board.entries || board.entries.length < 1 || board.entries.length > NEED ||
+        !board.tiles || board.tiles.length !== board.entries.length * 4) {
       return renderUnavailable();
     }
     var hint = '';
@@ -376,8 +395,8 @@
     return '<section class="card gosa gosa-review" data-gosa="review" data-review="play">' +
       '<div class="head"><div class="book">사자성어 되새김<span class="hz">미리보기</span></div>' +
       '<div class="no"><span class="gosa-badge">전시</span></div></div>' +
-      '<p class="theme-sub gosa-lead">' + esc(exhibitLead()) + '</p>' +
-      '<div class="gosa-review-board' + shake + '" role="group" aria-label="한글 타일 스무 개">' +
+      '<p class="theme-sub gosa-lead">' + esc(exhibitLead(board.entries.length)) + '</p>' +
+      '<div class="gosa-review-board' + shake + '" role="group" aria-label="한글 타일 ' + board.tiles.length + '개">' +
       board.tiles.map(function (tile) { return tileHtml(board, tile); }).join('') +
       '</div>' +
       '<p class="gosa-msg' + (board.wrong ? ' gosa-err' : board.done ? ' gosa-ok' : '') + '" data-review-msg role="status">' +
@@ -400,6 +419,9 @@
     var story = idiom.story
       ? '<div class="pul gosa-review-story"><span class="lab">이야기</span>' + esc(idiom.story) + '</div>'
       : '';
+    var related = Gosa && typeof Gosa.relatedHtml === 'function'
+      ? Gosa.relatedHtml(data, idiom, (session && session.today) || '9999-12-31')
+      : '';
     return '<div class="gosa-review-modal" data-review-modal="1">' +
       '<div class="gosa-review-backdrop" data-review-close="1" tabindex="-1"></div>' +
       '<div class="gosa-review-dialog" role="dialog" aria-modal="true" aria-labelledby="gosa-review-modal-title">' +
@@ -414,7 +436,7 @@
       (source ? '<div class="eum gosa-review-source"><span class="lab">출처</span>' + esc(source) + '</div>' : '') +
       '<div class="pul"><span class="lab">뜻</span>' + esc(idiom.meaning) + '</div>' +
       '</div></div>' +
-      story +
+      story + related +
       '<a class="gosa-review-day" href="' + esc(href) + '">해당 날짜 페이지에서 보기</a>' +
       '</div></div>';
   }
@@ -495,7 +517,7 @@
       today: today,
       pool: pool,
       data: data,
-      board: pool.length >= NEED ? initialBoard(pool, rng) : null
+      board: pool.length >= 1 ? initialBoard(pool, rng) : null
     };
     return session;
   }
@@ -563,6 +585,7 @@
 
   return {
     NEED: NEED,
+    boardSize: boardSize,
     TILES: TILES,
     COLORS: COLORS,
     eligibleIdioms: eligibleIdioms,

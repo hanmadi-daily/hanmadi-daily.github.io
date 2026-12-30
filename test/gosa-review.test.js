@@ -68,17 +68,17 @@ test('review exhibit sits under the quiz and stays playable', () => {
   assert.match(page, /백 개 넘게/);
   assert.match(page, /바로 풀어 볼 수 있습니다/);
   assert.match(page, /새 판 섞기/);
-  assert.equal((page.match(/data-review-tile=/g) || []).length, 20);
+  assert.equal((page.match(/data-review-tile=/g) || []).length, 32);
   assert.doesNotMatch(page, /[\u4E00-\u9FFF]/);
 });
 
-test('board generation uses five published idioms and twenty hangul tiles', () => {
+test('board generation uses eight published idioms and thirty-two hangul tiles', () => {
   const pool = Review.eligibleIdioms(data, '2026-12-24', []);
-  assert.ok(pool.length >= 5);
+  assert.ok(pool.length >= 8);
   const board = Review.initialBoard(pool, mulberry32(7));
-  assert.equal(board.entries.length, 5);
-  assert.equal(new Set(board.entries.map(e => e.id)).size, 5);
-  assert.equal(board.tiles.length, 20);
+  assert.equal(board.entries.length, 8);
+  assert.equal(new Set(board.entries.map(e => e.id)).size, 8);
+  assert.equal(board.tiles.length, 32);
   const tileChars = board.tiles.map(t => t.ch).sort().join('');
   const entryChars = board.entries.map(e => e.reading).join('').split('').sort().join('');
   assert.equal(tileChars, entryChars);
@@ -88,10 +88,10 @@ test('board generation uses five published idioms and twenty hangul tiles', () =
     assert.equal(tile.color, null);
   }
   const colors = board.entries.map(e => e.color.id);
-  assert.equal(new Set(colors).size, 5);
+  assert.equal(new Set(colors).size, 8);
   const start = Review.renderBoard(board);
   assert.doesNotMatch(start, /gosa-review-tile locked/);
-  assert.equal((start.match(/class="gosa-review-tile"/g) || []).length, 20);
+  assert.equal((start.match(/class="gosa-review-tile"/g) || []).length, 32);
 });
 
 test('future idioms and an unsolved today quiz stay out of the review pool', () => {
@@ -120,7 +120,7 @@ test('future idioms and an unsolved today quiz stay out of the review pool', () 
   }
   const early = Review.eligibleIdioms(data, '2026-12-16', []);
   assert.equal(early.length, 1);
-  assert.match(Review.renderUnavailable(), /다섯 개가 되면/);
+  assert.match(Review.renderUnavailable(), /공개된 성어가 생기면/);
 });
 
 test('exact four-tile order locks a match and keeps a unique color', () => {
@@ -160,10 +160,10 @@ test('completion lists colored idioms with meaning links and no definition dump'
   let board = Review.initialBoard(pool, mulberry32(19));
   for (const entry of board.entries) board = playReading(board, entry.reading);
   assert.equal(board.done, true);
-  assert.equal(Object.keys(board.solved).length, 5);
+  assert.equal(Object.keys(board.solved).length, 8);
   const page = Review.renderBoard(board);
   assert.match(page, /data-review-done="1"/);
-  assert.equal((page.match(/뜻 보러 가기/g) || []).length, 5);
+  assert.equal((page.match(/뜻 보러 가기/g) || []).length, 8);
   for (const entry of board.entries) {
     const item = idiom(entry.id);
     assert.ok(page.includes(entry.reading), entry.reading);
@@ -183,7 +183,7 @@ test('in-place meaning view shows illustration, meaning, and a return to the sol
   for (const entry of board.entries) board = playReading(board, entry.reading);
   const solved = Review.renderBoard(board);
   const locked = (solved.match(/gosa-review-tile locked/g) || []).length;
-  assert.equal(locked, 20);
+  assert.equal(locked, 32);
   for (const entry of board.entries) {
     const item = idiom(entry.id);
     const view = Review.renderMeaning(data, entry);
@@ -204,9 +204,9 @@ test('in-place meaning view shows illustration, meaning, and a return to the sol
   }
   const again = Review.renderBoard(board);
   assert.equal(again, solved);
-  assert.equal((again.match(/gosa-review-tile locked/g) || []).length, 20);
-  assert.equal((again.match(/뜻 보러 가기/g) || []).length, 5);
-  assert.match(again, /다섯 성어를 모두 찾았습니다/);
+  assert.equal((again.match(/gosa-review-tile locked/g) || []).length, 32);
+  assert.equal((again.match(/뜻 보러 가기/g) || []).length, 8);
+  assert.match(again, /여덟 성어를 모두 찾았습니다/);
 });
 
 const CHROME = [
@@ -269,7 +269,8 @@ async function clickReading(page, reading) {
     ids.push(tile.id);
   }
   for (const id of ids) {
-    await page.click('[data-review-tile="' + id + '"]');
+    // 서른두 칸 판은 길어서, 스크롤하면 위쪽 고정 머리글이 타일을 덮을 수 있다. 누름은 요소에 직접 보낸다.
+    await page.$eval('[data-review-tile="' + id + '"]', el => el.click());
   }
   return true;
 }
@@ -324,7 +325,7 @@ test('opening a solved idiom shows an in-place meaning modal and returns to the 
   await solveReviewBoard(page, pool);
   const hashBefore = await page.evaluate(() => location.hash);
   const lockedBefore = await page.$$eval('[data-gosa="review"] .gosa-review-tile.locked', els => els.length);
-  assert.equal(lockedBefore, 20);
+  assert.equal(lockedBefore, 32);
   const first = await page.$eval('[data-review-solved]', el => ({
     id: el.getAttribute('data-review-solved'),
     reading: el.querySelector('.gosa-review-chip').textContent
@@ -354,8 +355,8 @@ test('opening a solved idiom shows an in-place meaning modal and returns to the 
   await page.click('.gosa-review-back');
   await page.waitForSelector('[data-review-modal="1"]', { hidden: true });
   assert.equal(await page.evaluate(() => location.hash), hashBefore);
-  assert.equal(await page.$$eval('[data-gosa="review"] .gosa-review-tile.locked', els => els.length), 20);
-  assert.equal(await page.$$eval('[data-review-mean]', els => els.length), 5);
+  assert.equal(await page.$$eval('[data-gosa="review"] .gosa-review-tile.locked', els => els.length), 32);
+  assert.equal(await page.$$eval('[data-review-mean]', els => els.length), 8);
   const second = await page.$$eval('[data-review-solved]', els => els[1].getAttribute('data-review-solved'));
   const secondItem = idiom(second);
   await page.click('[data-review-mean="' + second + '"]');
@@ -364,7 +365,7 @@ test('opening a solved idiom shows an in-place meaning modal and returns to the 
   assert.ok(secondText.includes(secondItem.meaning), secondItem.meaning);
   await page.keyboard.press('Escape');
   await page.waitForSelector('[data-review-modal="1"]', { hidden: true });
-  assert.equal(await page.$$eval('[data-gosa="review"] .gosa-review-tile.locked', els => els.length), 20);
+  assert.equal(await page.$$eval('[data-gosa="review"] .gosa-review-tile.locked', els => els.length), 32);
   await page.setViewport({ width: 390, height: 844 });
   await page.click('[data-review-mean="' + first.id + '"]');
   await page.waitForSelector('[data-review-modal="1"]');
@@ -380,7 +381,7 @@ test('opening a solved idiom shows an in-place meaning modal and returns to the 
   assert.ok(mobileImg.top >= 0 && mobileMean.bottom <= 844, JSON.stringify({ mobileImg, mobileMean }));
   await page.mouse.click(8, 8);
   await page.waitForSelector('[data-review-modal="1"]', { hidden: true });
-  assert.equal(await page.$$eval('[data-review-mean]', els => els.length), 5);
+  assert.equal(await page.$$eval('[data-review-mean]', els => els.length), 8);
 });
 
 test('hint stays light and a new board can be built from the same pool', () => {
@@ -394,7 +395,7 @@ test('hint stays light and a new board can be built from the same pool', () => {
   assert.match(page, /data-review-hint="1"/);
   assert.ok(!page.includes(target.reading));
   const again = Review.initialBoard(pool, mulberry32(99));
-  assert.equal(again.tiles.length, 20);
+  assert.equal(again.tiles.length, 32);
   assert.equal(again.done, false);
   assert.equal(again.selected.length, 0);
 });
