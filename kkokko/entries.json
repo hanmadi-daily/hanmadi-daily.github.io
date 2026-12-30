@@ -528,6 +528,112 @@
           "url": "https://webs.optics.arizona.edu/gsmith/Rainbow.html"
         }
       ]
+    },
+    {
+      "day": 28,
+      "date": "2027-01-01",
+      "word": "비눗방울",
+      "hero": "img/hero-20270101.webp",
+      "hero_alt": "눈 덮인 겨울 정원에서 아이가 분 비눗방울들이 무지개빛으로 반짝이고, 눈 위에 내려앉은 방울 하나에 얼음 결정이 퍼지는 그림",
+      "text": "비눗방울 겉에 무지개처럼 알록달록한 무늬가 도는 것은, 아주 얇은 비눗물 막의 바깥 면과 안쪽 면에서 반사된 빛이 서로 겹치면서 어떤 색은 세지고 어떤 색은 약해지기 때문이에요. 막의 두께가 조금씩 달라지면 보이는 색도 함께 바뀌어요. 추운 날 비눗방울을 눈이나 얼음 위에 살짝 내려놓으면, 막 위에서 작은 얼음 결정들이 스노글로브 속 반짝이처럼 빙글빙글 돌다가 방울 전체가 얼어붙기도 한답니다.",
+      "link_from": "어제 ‘무지개’에서 이어졌어요 — 비눗방울 겉에도 무지개처럼 알록달록한 빛깔이 돌거든요.",
+      "sources": [
+        {
+          "title": "WIRED · The Secret to Soap Bubbles' Iridescent Rainbows",
+          "url": "https://www.wired.com/story/the-secret-to-soap-bubbles-iridescent-rainbows/"
+        },
+        {
+          "title": "The Verge · The science behind those viral videos of freezing soap bubbles",
+          "url": "https://www.theverge.com/2019/6/18/18682135/freezing-soap-bubbles-science-youtube-temperature"
+        },
+        {
+          "title": "Nature Communications · How soap bubbles freeze",
+          "url": "https://www.nature.com/articles/s41467-019-10021-6"
+        }
+      ]
+    },
+    {
+      "day": 29,
+      "date": "2027-01-02",
+      "word": "빨대",
+      "hero": "img/hero-20270102.webp",
+      "hero_alt": "창가 탁자 위 주스 잔에 기다란 빨대가 꽂혀 있고, 빨대 속으로 주스가 올라와 있는 그림",
+      "text": "빨대로 음료를 마시면 입이 음료를 끌어올린다고 생각하기 쉽지만, 사실은 바깥 공기가 컵 속 음료의 표면을 눌러서 빨대 안으로 밀어 올리는 거예요. 입으로 빨아들이면 빨대 안의 압력이 낮아지고, 더 센 바깥 공기 압력이 음료를 위로 밀어 올리지요. 그래서 빨대가 아주 길면 아무리 힘껏 빨아도 물이 올라오지 않는데, 공기 압력이 물을 밀어 올릴 수 있는 높이가 10미터 안팎이기 때문이에요.",
+      "link_from": "어제 ‘비눗방울’에서 이어졌어요 — 비눗방울을 불 때 빨대를 쓰기도 하거든요.",
+      "sources": [
+        {
+          "title": "tec-science · How does a drinking straw work?",
+          "url": "https://www.tec-science.com/mechanics/gases-and-liquids/how-does-a-drinking-straw-work-principle-maximum"
+        }
+      ]
+    },
+    {
+      "day": 30,
+      "date": "2027-01-03",
+      "word": "플라밍고",
+      "hero": "img/hero-20270103.webp",
+      "hero_alt": "얕은 물가에서 분홍 플라밍고 한 마리가 머리를 거꾸로 물속에 넣고 부리를 좌우로 흔들며 먹이를 거르는 그림",
+      "text": "플라밍고는 얕은 물에서 머리를 거꾸로 처박고 먹이를 찾아요. 부리를 물결과 나란히 두고 좌우로 흔들면서, 혀를 피스톤처럼 1초에 대여섯 번 움직여 물을 들락날락하게 하지요. 그동안 부리 안쪽의 빗살 같은 구조가 작은 갑각류와 조류를 걸러 낸답니다. 게다가 플라밍고는 대부분의 새와 달리 윗부리가 머리에 붙어 있지 않고, 먹이를 거르는 동안 위아래로 움직인대요.",
+      "link_from": "어제 ‘빨대’에서 이어졌어요 — 플라밍고도 혀를 피스톤처럼 움직여 물을 빨아들이듯 먹이를 걸러 먹거든요.",
+      "sources": [
+        {
+          "title": "San Diego Zoo Wildlife Alliance Library · American Flamingo Fact Sheet: Diet & Feeding",
+          "url": "https://ielc.libguides.com/c.php?g=692922&p=4909330"
+        }
+      ]
+    },
+    {
+      "day": 31,
+      "date": "2027-01-04",
+      "word": "당근",
+      "hero": "img/hero-20270104.webp",
+      "hero_alt": "잿빛 솜털을 가진 플라밍고 새끼가 당근과 고구마, 푸른 잎채소가 담긴 바구니 옆에 서 있고, 뒤로 분홍빛 어른 플라밍고들이 보이는 그림",
+      "text": "당근이 주황색인 것은 베타카로틴이라는 색소 때문이에요. 이 색소는 고구마와 시금치 같은 채소에도 들어 있어요. 플라밍고가 즐겨 먹는 조류와 작은 갑각류에도 베타카로틴이 들어 있는데, 플라밍고는 이것을 몸속에서 분해해 깃털과 피부에 쌓아요. 그래서 잿빛 솜털로 태어난 플라밍고 새끼는 자라면서 점점 분홍빛으로 물든답니다.",
+      "link_from": "어제 ‘플라밍고’에서 이어졌어요 — 플라밍고를 분홍빛으로 물들이는 색소가 당근에도 들어 있거든요.",
+      "sources": [
+        {
+          "title": "New Scientist · Why are flamingos pink?",
+          "url": "https://www.newscientist.com/article/2263463-why-are-flamingos-pink/"
+        }
+      ]
+    },
+    {
+      "day": 32,
+      "date": "2027-01-05",
+      "word": "토끼",
+      "hero": "img/hero-20270105.webp",
+      "hero_alt": "풀밭에 앉은 토끼가 앞에 놓인 당근 하나를 먹지 않고 코를 대고 킁킁 냄새를 맡는 그림",
+      "text": "토끼 하면 당근을 오물오물 먹는 모습이 떠오르지만, 야생 토끼는 당근처럼 당분이 많은 식물을 먹지 않고 사람이 기를 때나 조금 먹는대요. 토끼는 성대가 없어서 소리를 내지 못하는 대신, 위험이 다가오면 발달한 뒷다리로 땅을 세게 굴러 동료들에게 알려요. 또 토끼는 토할 수가 없어요. 식도와 위가 만나는 곳의 근육이 음식물이 거꾸로 올라오지 못하게 막고 있기 때문이에요.",
+      "link_from": "어제 ‘당근’에서 이어졌어요 — 당근을 먹는 동물 하면 토끼를 떠올리는 사람이 많거든요.",
+      "sources": [
+        {
+          "title": "한국민족문화대백과사전 · 토끼",
+          "url": "https://encykorea.aks.ac.kr/Article/E0059163"
+        },
+        {
+          "title": "PetMD · Can Rabbits Vomit?",
+          "url": "https://www.petmd.com/rabbit/can-rabbits-vomit"
+        }
+      ]
+    },
+    {
+      "day": 33,
+      "date": "2027-01-06",
+      "word": "달토끼",
+      "hero": "img/hero-20270106.webp",
+      "hero_alt": "밤하늘의 둥근 보름달 그림자에 절구를 찧는 토끼 모양이 보이고, 언덕 위의 토끼 한 마리가 그것을 올려다보는 그림",
+      "text": "옛사람들은 달 속에 토끼가 살면서 계수나무 아래에서 방아를 찧는다고 여겼고, 달을 토끼의 달이라는 뜻의 ‘토월’이라고 부르기도 했어요. 고구려 고분 벽화에도 토끼와 두꺼비, 계수나무가 함께 그려져 있답니다. 그런데 우리가 보는 달은 언제나 같은 쪽 면이에요. 달이 스스로 한 바퀴 도는 시간과 지구를 한 바퀴 도는 시간이 똑같아서, 늘 같은 면만 지구를 향하거든요.",
+      "link_from": "어제 ‘토끼’에서 이어졌어요 — 옛사람들은 달 속에 토끼가 산다고 여겼거든요.",
+      "sources": [
+        {
+          "title": "중앙일보 · 2011, 토끼의 해로 보는 토끼",
+          "url": "https://www.joongang.co.kr/article/4848837"
+        },
+        {
+          "title": "NASA Science · Tidal Locking",
+          "url": "https://science.nasa.gov/moon/tidal-locking/"
+        }
+      ]
     }
   ]
 }
