@@ -253,6 +253,318 @@
         { "title": "Wikipedia · French Revolution", "url": "https://en.wikipedia.org/wiki/French_Revolution" },
         { "title": "Wikipedia · Congress of Vienna", "url": "https://en.wikipedia.org/wiki/Congress_of_Vienna" }
       ]
+    },
+    {
+      "date": "2027-01-01",
+      "kind": "order",
+      "title": "고구려에서 고려의 역사책까지",
+      "prompt": "다음 네 사건을 일어난 차례대로 옳게 묶은 것은 무엇일까요?",
+      "events": [
+        {
+          "label": "가",
+          "text": "고구려에 불교가 전해짐",
+          "year": 372
+        },
+        {
+          "label": "나",
+          "text": "을지문덕이 살수에서 승리함",
+          "year": 612
+        },
+        {
+          "label": "다",
+          "text": "서희가 거란과 담판을 벌임",
+          "year": 993
+        },
+        {
+          "label": "라",
+          "text": "김부식이 삼국사기를 펴냄",
+          "year": 1145
+        }
+      ],
+      "choices": [
+        "가 → 다 → 나 → 라",
+        "나 → 가 → 다 → 라",
+        "가 → 나 → 다 → 라",
+        "가 → 나 → 라 → 다"
+      ],
+      "answer": 2,
+      "hints": [
+        "앞의 두 사건은 고구려, 뒤의 두 사건은 고려 때의 일이에요.",
+        "고려에서 서희의 담판과 김부식의 삼국사기 편찬 가운데 무엇이 먼저였는지 생각해 보세요."
+      ],
+      "explain": "가 372년 고구려에 불교가 전해졌고, 나 612년 을지문덕이 살수에서 승리했어요. 이어 다 993년 서희가 거란과 담판을 벌였고, 라 1145년 김부식이 삼국사기를 펴냈어요. 차례는 가 → 나 → 다 → 라예요.",
+      "sources": [
+        {
+          "title": "위키백과 · 372년",
+          "url": "https://ko.wikipedia.org/wiki/372%EB%85%84"
+        },
+        {
+          "title": "위키백과 · 612년",
+          "url": "https://ko.wikipedia.org/wiki/612%EB%85%84"
+        },
+        {
+          "title": "위키백과 · 993년",
+          "url": "https://ko.wikipedia.org/wiki/993%EB%85%84"
+        },
+        {
+          "title": "위키백과 · 1145년",
+          "url": "https://ko.wikipedia.org/wiki/1145%EB%85%84"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-02",
+      "kind": "years",
+      "title": "끝자리 66으로 기억하는 잉글랜드",
+      "prompt": "세 해 모두 잉글랜드에 있었던 일이에요. 해와 사건을 옳게 짝지은 것은 무엇일까요?",
+      "pairs": [
+        {
+          "year": 1066,
+          "event": "노르만족의 잉글랜드 정복"
+        },
+        {
+          "year": 1666,
+          "event": "런던 대화재"
+        },
+        {
+          "year": 1966,
+          "event": "잉글랜드의 첫 월드컵 우승"
+        }
+      ],
+      "choices": [
+        "1066 런던 대화재 · 1666 노르만족의 잉글랜드 정복 · 1966 잉글랜드의 첫 월드컵 우승",
+        "1066 노르만족의 잉글랜드 정복 · 1666 런던 대화재 · 1966 잉글랜드의 첫 월드컵 우승",
+        "1066 잉글랜드의 첫 월드컵 우승 · 1666 런던 대화재 · 1966 노르만족의 잉글랜드 정복",
+        "1066 노르만족의 잉글랜드 정복 · 1666 잉글랜드의 첫 월드컵 우승 · 1966 런던 대화재"
+      ],
+      "answer": 1,
+      "hints": [
+        "11세기에는 바다 건너에서 온 군대가 잉글랜드를 정복했어요.",
+        "런던 대화재는 17세기의 큰 재난이에요."
+      ],
+      "explain": "1066년 노르만족의 잉글랜드 정복 / 1666년 런던 대화재 / 1966년 잉글랜드의 첫 월드컵 우승.",
+      "sources": [
+        {
+          "title": "Wikipedia · Norman Conquest",
+          "url": "https://en.wikipedia.org/wiki/Norman_Conquest"
+        },
+        {
+          "title": "Wikipedia · Great Fire of London",
+          "url": "https://en.wikipedia.org/wiki/Great_Fire_of_London"
+        },
+        {
+          "title": "Wikipedia · 1966 FIFA World Cup",
+          "url": "https://en.wikipedia.org/wiki/1966_FIFA_World_Cup"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-03",
+      "kind": "order",
+      "title": "대헌장에서 사람의 첫 비행까지",
+      "prompt": "다음 네 사건을 일어난 차례대로 옳게 묶은 것은 무엇일까요?",
+      "events": [
+        {
+          "label": "가",
+          "text": "노르만족이 잉글랜드를 정복함",
+          "year": 1066
+        },
+        {
+          "label": "나",
+          "text": "루터가 95개조 반박문을 내놓음",
+          "year": 1517
+        },
+        {
+          "label": "다",
+          "text": "수에즈 운하가 개통됨",
+          "year": 1869
+        },
+        {
+          "label": "라",
+          "text": "라이트 형제가 동력 비행에 성공함",
+          "year": 1903
+        }
+      ],
+      "choices": [
+        "가 → 나 → 다 → 라",
+        "가 → 다 → 나 → 라",
+        "나 → 가 → 다 → 라",
+        "가 → 나 → 라 → 다"
+      ],
+      "answer": 0,
+      "hints": [
+        "노르망디 정복은 11세기, 루터의 종교개혁은 16세기의 일이에요.",
+        "수에즈 운하는 19세기에 열렸어요."
+      ],
+      "explain": "가 1066년 노르만족이 잉글랜드를 정복했고, 나 1517년 루터가 95개조 반박문을 내놓았어요. 다 1869년 수에즈 운하가 개통됐고, 라 1903년 라이트 형제가 동력 비행에 성공했어요. 차례는 가 → 나 → 다 → 라예요.",
+      "sources": [
+        {
+          "title": "Wikipedia · Norman Conquest",
+          "url": "https://en.wikipedia.org/wiki/Norman_Conquest"
+        },
+        {
+          "title": "Wikipedia · Ninety-five Theses",
+          "url": "https://en.wikipedia.org/wiki/Ninety-five_Theses"
+        },
+        {
+          "title": "Wikipedia · Suez Canal",
+          "url": "https://en.wikipedia.org/wiki/Suez_Canal"
+        },
+        {
+          "title": "Wikipedia · Wright Flyer",
+          "url": "https://en.wikipedia.org/wiki/Wright_Flyer"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-04",
+      "kind": "years",
+      "title": "1880년대 조선의 격변과 파리의 탑",
+      "prompt": "1880년대에 조선과 프랑스에서 일어난 일이에요. 해와 사건을 옳게 짝지은 것은 무엇일까요?",
+      "pairs": [
+        {
+          "year": 1882,
+          "event": "임오군란"
+        },
+        {
+          "year": 1884,
+          "event": "갑신정변"
+        },
+        {
+          "year": 1889,
+          "event": "에펠탑 완공"
+        }
+      ],
+      "choices": [
+        "1882 갑신정변 · 1884 임오군란 · 1889 에펠탑 완공",
+        "1882 에펠탑 완공 · 1884 갑신정변 · 1889 임오군란",
+        "1882 임오군란 · 1884 에펠탑 완공 · 1889 갑신정변",
+        "1882 임오군란 · 1884 갑신정변 · 1889 에펠탑 완공"
+      ],
+      "answer": 3,
+      "hints": [
+        "임오군란은 구식 군인들이 일으킨 사건이에요.",
+        "에펠탑은 프랑스 혁명 100주년을 기념하는 만국박람회를 위해 지어졌어요."
+      ],
+      "explain": "1882년 임오군란 / 1884년 갑신정변 / 1889년 에펠탑 완공.",
+      "sources": [
+        {
+          "title": "위키백과 · 임오군란",
+          "url": "https://ko.wikipedia.org/wiki/%EC%9E%84%EC%98%A4%EA%B5%B0%EB%9E%80"
+        },
+        {
+          "title": "위키백과 · 갑신정변",
+          "url": "https://ko.wikipedia.org/wiki/%EA%B0%91%EC%8B%A0%EC%A0%95%EB%B3%80"
+        },
+        {
+          "title": "Wikipedia · Eiffel Tower",
+          "url": "https://en.wikipedia.org/wiki/Eiffel_Tower"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-05",
+      "kind": "order",
+      "title": "화성과 달, 그리고 거리의 외침",
+      "prompt": "다음 네 사건을 일어난 차례대로 옳게 묶은 것은 무엇일까요?",
+      "events": [
+        {
+          "label": "가",
+          "text": "수원 화성이 완공됨",
+          "year": 1796
+        },
+        {
+          "label": "나",
+          "text": "일본에서 메이지 유신이 시작됨",
+          "year": 1868
+        },
+        {
+          "label": "다",
+          "text": "아폴로 11호가 달에 착륙함",
+          "year": 1969
+        },
+        {
+          "label": "라",
+          "text": "한국에서 6월 민주 항쟁이 일어남",
+          "year": 1987
+        }
+      ],
+      "choices": [
+        "가 → 나 → 라 → 다",
+        "나 → 가 → 다 → 라",
+        "가 → 나 → 다 → 라",
+        "가 → 다 → 나 → 라"
+      ],
+      "answer": 2,
+      "hints": [
+        "수원 화성은 조선 정조 때 완성됐어요.",
+        "사람이 처음 달에 발을 디딘 것은 6월 민주 항쟁보다 앞서요."
+      ],
+      "explain": "가 1796년 수원 화성이 완공됐고, 나 1868년 일본에서 메이지 유신이 시작됐어요. 다 1969년 아폴로 11호가 달에 착륙했고, 라 1987년 한국에서 6월 민주 항쟁이 일어났어요. 차례는 가 → 나 → 다 → 라예요.",
+      "sources": [
+        {
+          "title": "위키백과 · 1796년",
+          "url": "https://ko.wikipedia.org/wiki/1796%EB%85%84"
+        },
+        {
+          "title": "Wikipedia · Meiji Restoration",
+          "url": "https://en.wikipedia.org/wiki/Meiji_Restoration"
+        },
+        {
+          "title": "위키백과 · 1969년",
+          "url": "https://ko.wikipedia.org/wiki/1969%EB%85%84"
+        },
+        {
+          "title": "위키백과 · 1987년",
+          "url": "https://ko.wikipedia.org/wiki/1987%EB%85%84"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-06",
+      "kind": "years",
+      "title": "연달아 이어진 1987년부터 1989년까지",
+      "prompt": "1987년, 1988년, 1989년에 일어난 일을 옳게 짝지은 것은 무엇일까요?",
+      "pairs": [
+        {
+          "year": 1987,
+          "event": "6월 민주 항쟁"
+        },
+        {
+          "year": 1988,
+          "event": "서울 올림픽 개막"
+        },
+        {
+          "year": 1989,
+          "event": "베를린 장벽 붕괴"
+        }
+      ],
+      "choices": [
+        "1987 서울 올림픽 개막 · 1988 6월 민주 항쟁 · 1989 베를린 장벽 붕괴",
+        "1987 6월 민주 항쟁 · 1988 베를린 장벽 붕괴 · 1989 서울 올림픽 개막",
+        "1987 베를린 장벽 붕괴 · 1988 서울 올림픽 개막 · 1989 6월 민주 항쟁",
+        "1987 6월 민주 항쟁 · 1988 서울 올림픽 개막 · 1989 베를린 장벽 붕괴"
+      ],
+      "answer": 3,
+      "hints": [
+        "대통령 직선제를 요구한 시민들의 항쟁이 가장 먼저 일어났어요.",
+        "독일에서 일어난 일은 이 세 사건 중 마지막이에요."
+      ],
+      "explain": "1987년 6월 민주 항쟁 / 1988년 서울 올림픽 개막 / 1989년 베를린 장벽 붕괴.",
+      "sources": [
+        {
+          "title": "위키백과 · 6월 민주 항쟁",
+          "url": "https://ko.wikipedia.org/wiki/6%EC%9B%94_%EB%AF%BC%EC%A3%BC_%ED%95%AD%EC%9F%81"
+        },
+        {
+          "title": "위키백과 · 1988년 하계 올림픽",
+          "url": "https://ko.wikipedia.org/wiki/1988%EB%85%84_%ED%95%98%EA%B3%84_%EC%98%AC%EB%A6%BC%ED%94%BD"
+        },
+        {
+          "title": "Wikipedia · Fall of the Berlin Wall",
+          "url": "https://en.wikipedia.org/wiki/Fall_of_the_Berlin_Wall"
+        }
+      ]
     }
   ]
 }

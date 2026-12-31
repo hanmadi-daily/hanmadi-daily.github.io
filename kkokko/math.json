@@ -258,6 +258,66 @@
       "diagram_alt": "한 해 달력과 윤년을 떠올리게 하는 그림",
       "source_name": "Wikipedia · Leap year",
       "source_url": "https://en.wikipedia.org/wiki/Leap_year"
+    },
+    {
+      "date": "2027-01-01",
+      "kind": "trivia",
+      "title": "한 번 꼬아 붙인 종이띠를 자르면",
+      "body": "종이띠의 한쪽 끝을 반 바퀴 꼬아서 다른 끝과 붙이면 뫼비우스 띠가 돼요. 이 띠의 가운데에 연필로 선을 그으면, 손을 떼지 않고도 종이의 양쪽을 모두 지나 처음 자리로 돌아와요. 가운데 선을 따라 가위로 자르면 두 조각으로 나뉘지 않고 더 긴 고리 하나가 만들어진답니다.",
+      "diagram": "img/math-20270101.webp",
+      "diagram_alt": "뫼비우스 띠 모양과 가운데를 자르는 점선",
+      "source_name": "Wikipedia · Möbius strip",
+      "source_url": "https://en.wikipedia.org/wiki/M%C3%B6bius_strip"
+    },
+    {
+      "date": "2027-01-02",
+      "kind": "trivia",
+      "title": "어두운 서랍에서 양말을 꺼내는 법",
+      "body": "서랍에 검은 양말과 흰 양말이 섞여 있다고 해 봐요. 양말 세 짝만 꺼내면, 그중에 같은 색 양말 두 짝이 반드시 있어요. 처음 두 짝의 색이 서로 달랐다면 세 번째 양말은 둘 중 한 색과 같을 수밖에 없거든요.",
+      "diagram": "img/math-20270102.webp",
+      "diagram_alt": "검은 양말과 흰 양말을 꺼내 같은 색 두 짝이 생기는 그림",
+      "source_name": "Wikipedia · Pigeonhole principle",
+      "source_url": "https://en.wikipedia.org/wiki/Pigeonhole_principle"
+    },
+    {
+      "date": "2027-01-03",
+      "kind": "trivia",
+      "title": "한 사람이 바꿔 놓는 평균과 중앙값",
+      "body": "다섯 사람이 각각 1만 원, 2만 원, 3만 원, 4만 원, 5만 원을 가지고 있으면 평균도 중앙값도 3만 원이에요. 마지막 사람의 돈이 85만 원으로 늘어나면 평균은 19만 원으로 뛰지만, 순서대로 세웠을 때 가운데인 3만 원은 그대로예요. 그래서 유난히 큰 값이 섞인 자료를 볼 때는 평균과 중앙값을 함께 살펴보면 좋아요.",
+      "diagram": "img/math-20270103.webp",
+      "diagram_alt": "마지막 값이 커져도 가운데 값은 변하지 않는 두 줄의 숫자",
+      "source_name": "Wikipedia · Median",
+      "source_url": "https://en.wikipedia.org/wiki/Median"
+    },
+    {
+      "date": "2027-01-04",
+      "kind": "trivia",
+      "title": "일곱 개 다리를 모두 한 번씩만 건널 수 있을까",
+      "body": "18세기 쾨니히스베르크 사람들은 도시의 다리 일곱 개를 각각 한 번씩만 건너는 산책길을 찾으려 했어요. 수학자 오일러는 1736년에 그런 길이 없다는 것을 밝혀냈어요. 땅의 모양 대신 땅이 다리로 어떻게 연결됐는지만 따졌는데, 이 생각은 점과 선으로 연결을 연구하는 그래프 이론의 바탕이 되었어요.",
+      "diagram": "img/math-20270104.webp",
+      "diagram_alt": "네 개의 땅과 그 사이를 잇는 일곱 개의 다리를 나타낸 그림",
+      "source_name": "Wikipedia · Seven Bridges of Königsberg",
+      "source_url": "https://en.wikipedia.org/wiki/Seven_Bridges_of_K%C3%B6nigsberg"
+    },
+    {
+      "date": "2027-01-05",
+      "kind": "trivia",
+      "title": "아무것도 없다는 0이 숫자를 바꿔요",
+      "body": "25와 205에서 쓰인 숫자는 비슷하지만 값은 크게 달라요. 205의 0은 십의 자리가 비어 있다는 것을 알려 줘서 2가 백의 자리라는 사실을 나타내요. 이렇게 빈자리를 표시하는 0의 쓰임은 인도에서 이슬람권을 거쳐 유럽으로 전해졌어요.",
+      "diagram": "img/math-20270105.webp",
+      "diagram_alt": "25와 205에서 0이 빈자리를 표시하는 그림",
+      "source_name": "Wikipedia · 0",
+      "source_url": "https://en.wikipedia.org/wiki/0"
+    },
+    {
+      "date": "2027-01-06",
+      "kind": "trivia",
+      "title": "거북 등딱지에 새겨졌다는 마법의 숫자판",
+      "body": "중국에는 홍수가 났을 때 강에서 거북이 나타나 등딱지의 숫자 무늬를 보여 주었다는 전설이 있어요. 1부터 9까지를 세 줄로 배열한 이 무늬는 가로, 세로, 대각선 어느 줄이나 더하면 15가 돼요. 거북 이야기는 전설이지만, 이런 수 배열을 마방진이라고 부르며 지금도 수학 놀이로 즐기고 있어요.",
+      "diagram": "img/math-20270106.webp",
+      "diagram_alt": "가로와 세로, 대각선의 합이 모두 15인 3×3 마방진",
+      "source_name": "Wikipedia · Magic square",
+      "source_url": "https://en.wikipedia.org/wiki/Magic_square"
     }
   ]
 }
