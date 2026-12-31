@@ -13,6 +13,9 @@ body{font-family:"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Noto San
 .kks-nav{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:start;gap:4px 10px;margin-top:2px}
 .kks-back,.kks-news-jump,.kks-history-jump,.kks-math-jump,.kks-math-quiz-jump,.kks-history-quiz-jump,.kks-crossword-jump{display:inline-block;padding:6px 8px;font-size:16px;line-height:1.35;color:#b9e8e2;text-decoration:none;word-break:keep-all}
 .kks-back{justify-self:start;text-align:left}
+.kks-back-group{display:flex;flex-direction:column;align-items:flex-start;justify-self:start}
+.kks-owner{display:inline-block;padding:0 8px 4px;font-family:inherit;font-size:12px;line-height:1.4;color:#8fbdb7;text-decoration:none;word-break:keep-all}
+.kks-owner:hover,.kks-owner:focus-visible{color:#b9e8e2;text-decoration:underline}
 .kks-jumps{display:flex;flex-direction:column;gap:0}
 .kks-jumps-read{justify-self:center;align-items:center;text-align:center}
 .kks-jumps-quiz{justify-self:end;align-items:flex-end;text-align:right}
@@ -25,6 +28,7 @@ body{font-family:"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Noto San
 @media (max-width:560px){
   .kks-nav{grid-template-columns:1fr 1fr;align-items:start}
   .kks-back{grid-column:1 / -1;justify-self:start}
+  .kks-back-group{grid-column:1 / -1}
   .kks-jumps-read{justify-self:start;align-items:flex-start;text-align:left}
   .kks-jumps-quiz{justify-self:end;align-items:flex-end;text-align:right}
 }
