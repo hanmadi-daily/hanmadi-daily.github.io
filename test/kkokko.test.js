@@ -626,10 +626,10 @@ function yearKey(e) {
   return years.slice().sort((a, b) => a - b).join('-');
 }
 
-test('math_quiz.json: 9 days from 2026-12-23, schema, answer index, unique prompts and kinds', () => {
-  assert.equal(mathQuizEntries.length, 9);
+test('math_quiz.json: 15 days from 2026-12-23, schema, answer index, unique prompts and kinds', () => {
+  assert.equal(mathQuizEntries.length, 15);
   assert.equal(mathQuizEntries[0].date, '2026-12-23');
-  assert.equal(mathQuizEntries[8].date, '2026-12-31');
+  assert.equal(mathQuizEntries[14].date, '2027-01-06');
   const dates = new Set();
   const titles = new Set();
   const prompts = new Set();
@@ -657,16 +657,19 @@ test('math_quiz.json: 9 days from 2026-12-23, schema, answer index, unique promp
     assert.ok(String(e.explain).trim());
     assert.ok(e.title.length <= 40);
   }
-  assert.equal(new Set(kinds).size, kinds.length, 'math quiz kinds should not repeat in these 9 days');
+  assert.equal(new Set(kinds.slice(0, 9)).size, 9, 'math quiz kinds should not repeat in the first 9 days');
+  for (let i = 1; i < kinds.length; i++) {
+    assert.notEqual(kinds[i], kinds[i - 1], 'math quiz kinds should differ on consecutive days');
+  }
   for (let i = 1; i < mathQuizEntries.length; i++) {
     assert.equal(mathQuizEntries[i].date, addDay(mathQuizEntries[i - 1].date));
   }
 });
 
-test('history_quiz.json: 9 days, alternating kinds, answer index, unique year pairs, https sources', () => {
-  assert.equal(historyQuizEntries.length, 9);
+test('history_quiz.json: 15 days, alternating kinds, answer index, unique year pairs, https sources', () => {
+  assert.equal(historyQuizEntries.length, 15);
   assert.equal(historyQuizEntries[0].date, '2026-12-23');
-  assert.equal(historyQuizEntries[8].date, '2026-12-31');
+  assert.equal(historyQuizEntries[14].date, '2027-01-06');
   const dates = new Set();
   const titles = new Set();
   const keys = new Set();
